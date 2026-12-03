@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#102335">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23102335'/%3E%3Cpath d='M8 7h16v4H12v3h10v4H12v3h12v4H8z' fill='%23eea66b'/%3E%3C/svg%3E">
+<title>EngineCore Café · Live WorkSpace Demo</title>
+<link rel="stylesheet" href="/showcase/cafe.css">
+<script type="module" src="/showcase/cafe.js"></script>
+</head>
+<body>
+<a class="skip" href="#record">Skip to the current record</a>
+<header class="mast"><div class="width"><a class="wordmark" href="https://enginecore.org/fire-protection.html"><span class="symbol" aria-hidden="true">E</span>EngineCore</a><span class="division">Fire protection</span><a class="return" href="https://enginecore.org/fire-protection.html">Product overview</a></div></header>
+<main class="width">
+<div class="introduction"><div><div class="kicker">Fictional demonstration site</div><h1>EngineCore Café</h1><p>Visit the kitchen with a technician, then follow the finding back to the office.</p></div><div class="session-actions"><button id="guide" class="primary" hidden>Start guided visit</button><button id="reset" hidden>Reset demo</button></div></div>
+<div id="guide-panel" class="guide-panel" hidden><div><span id="step-count" class="kicker"></span><h2 id="step-title"></h2><p id="step-copy"></p></div><div class="guide-actions"><button id="step-next" class="primary"></button><button id="leave-guide">Explore freely</button></div></div>
+<div class="body-grid" id="workbench" hidden><aside><label for="mobile-route">Open a tool</label><select id="mobile-route"></select><nav id="routes" aria-label="Café records and tools"></nav><div class="aside-note" id="session-info"></div></aside>
+<section class="record-pane" aria-label="Selected record"><div id="record" tabindex="-1"></div></section></div>
+<div class="status" id="status" role="status" aria-live="polite">Opening your private demo session…</div>
+<div class="recovery"><button id="restart" class="primary" hidden>Start a fresh visit</button></div>
+</main>
+<footer class="width demo-foot"><p>Explore this workflow with your own company’s sites and team.</p><a href="https://workspace.enginecore.org/companies/apply" referrerpolicy="no-referrer">Request company access</a></footer>
+<dialog id="confirm-reset"><h2>Reset this visit?</h2><p>Your entries will be cleared and the original Café records will reopen.</p><div class="session-actions"><button id="keep">Keep exploring</button><button id="confirm" class="primary">Reset this visit</button></div></dialog>
+<noscript><p>Enable JavaScript to use the interactive forms. <a href="https://enginecore.org/fire-protection.html">Return to the fire protection page</a>.</p></noscript>
+<div class="demo-print-label">ENGINECORE DEMONSTRATION — NOT A VALID INSPECTION OR SERVICE DOCUMENT</div>
+</body></html>

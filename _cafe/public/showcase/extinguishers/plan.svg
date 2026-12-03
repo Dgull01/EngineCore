@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" preserveAspectRatio="none">
+  <title>EngineCore Café ground floor, illustrative layout</title>
+  <rect width="1000" height="520" fill="#f3f5f5"/>
+  <path d="M44 42H956V475H44Z" fill="#fff" stroke="#415463" stroke-width="9"/>
+  <path d="M44 330V398M906 42H946" stroke="#fff" stroke-width="12"/>
+  <path d="M545 42V198M545 254V475M545 135H706M768 135H955M705 135V218" fill="none" stroke="#7c8c96" stroke-width="6"/>
+  <rect x="290" y="246" width="155" height="40" rx="7" fill="#e0e9eb" stroke="#92a3a8" stroke-width="3"/>
+  <g fill="#e6edef" stroke="#9babb0" stroke-width="3">
+    <rect x="105" y="128" width="69" height="49" rx="8"/><rect x="235" y="128" width="69" height="49" rx="8"/>
+    <rect x="282" y="345" width="69" height="49" rx="8"/><rect x="407" y="345" width="69" height="49" rx="8"/>
+    <rect x="775" y="268" width="113" height="100"/><path d="M788 294h88m-88 24h88m-88 24h88"/>
+  </g>
+  <g fill="#294453" font-family="Arial, sans-serif" font-weight="600" font-size="23">
+    <text x="84" y="93">Dining room</text><text x="725" y="405">Kitchen</text>
+    <text x="577" y="93">Service corridor</text><text x="303" y="272" font-size="18">Counter</text>
+  </g>
+</svg>
