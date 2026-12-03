@@ -126,6 +126,8 @@ See [COPYRIGHT.md](COPYRIGHT.md) for permitted use.
 
 ## Public website
 
+The [commercial founding principles](COMMERCIAL_PRINCIPLES.md) guide company onboarding, pricing, product development and marketing.
+
 The public site remains a static GitHub Pages website at `enginecore.org`, using the existing `CNAME`. The service, pricing, review intake, and founding material remain in their existing pages. `tools-and-forms.html` introduces the six tools and links to their authenticated workspaces; `portal.css` supplies the shared navigation and catalogue styles.
 
 The free-demo form uses the separate public demo-interest endpoint on the EngineCore workspace. It does not create an account, collect payment, or submit a paid technical-review request. Publishing the form requires the workspace endpoint to accept the public site's origin and all six tool interest values.
