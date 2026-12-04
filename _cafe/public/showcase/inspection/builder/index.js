@@ -8,17 +8,7 @@ const presets={'straight-down':'Nozzle','duct-up':'Duct nozzle','plenum-right':'
 const fieldId={nozzle:'N',link:'L',firestat:'F'};
 const clone=rows=>rows.map(row=>({...row}));
 
-function loadStyle() {
-  if (document.querySelector('link[data-system-builder]')) return;
-  const link=document.createElement('link');
-  link.rel='stylesheet';
-  link.href=new URL('./workbench.css',import.meta.url);
-  link.dataset.systemBuilder='';
-  document.head.append(link);
-}
-
 export function mountSystemBuilder(root,ctx) {
-  loadStyle();
   const destination=!ctx.views || ctx.views.includes('inspection')?'inspection':'site';
   const host=document.createElement('section');
   host.id='fieldBuilder';

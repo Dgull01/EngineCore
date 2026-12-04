@@ -109,6 +109,8 @@ async function exercise(browser,origin,target) {
     assert.equal(new URL(page.url()).searchParams.get('view'),'system-builder');
     assert.equal(new URL(page.url()).searchParams.get('guide'),'1');
     await waitForFit(page);
+    const dock=await page.$eval('#fieldWorkTabs',el=>getComputedStyle(el).display);
+    assert.equal(dock,'grid','Builder controls must have their final styles as soon as the view opens.');
     passed('Guided site and Semi-Annual inspection open the builder with a saved checklist result');
     await page.$eval('.cafe-builder',el=>el.scrollIntoView({block:'start',behavior:'instant'}));
     await page.screenshot({path:path.join(receiptDirectory,name+'-open.png')});
