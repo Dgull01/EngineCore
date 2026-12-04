@@ -1,6 +1,6 @@
 # Operating EngineCore Café
 
-The marketing page and four current product captures are served by the existing EngineCore GitHub Pages site. The public invitation opens a dedicated single-replica Railway project, **EngineCore Café Showcase**, service **enginecore-cafe**. Its build root is `/_cafe`. The container runs Node as an unprivileged user and serves only the small public asset directory and its own session API. It has no database, volume, production credentials, SSO client, notification integration, billing integration or model key. The private Field Lab remains an authenticated qualification environment.
+The marketing page and current product captures are served by the existing EngineCore GitHub Pages site. The public invitation opens a dedicated single-replica Railway project, **EngineCore Café Showcase**, service **enginecore-cafe**. Its build root is `/_cafe`. The container runs Node as an unprivileged user and serves only the small public asset directory and its own session API. It has no database, volume, production credentials, SSO client, notification integration, billing integration or model key. The private Field Lab remains an authenticated qualification environment.
 
 ## Founder controls
 
@@ -26,6 +26,12 @@ Open service logs for aggregate minute-level `cafe_usage` entries covering start
 
 1. Pin the intended upstream product versions. Review source changes before using the refresh tools here. They extract selected renderers and safety-reviewed form controls. The synthetic seed is held in the site, inspection, extinguisher and submittal modules under `_cafe/public/showcase/`.
 2. Rebuild and render the sample documents. Check the warning on every page, changed observations in a current-session export, and the legibility of the photographs and sheet preview. The coordinated service and submittal examples have distinct source records.
-3. Recapture WorkSpace, Semi-Annual, DEEB and Builder from the reviewed interfaces using the isolated synthetic capture scripts. Put only the reviewed WebPs in `showcase/media/`.
+3. Recapture WorkSpace, the Semi-Annual checklist and its System Builder, DEEB and Submittal Builder from the reviewed interfaces using the isolated synthetic capture scripts. Put only the reviewed WebPs in `showcase/media/`.
 4. Run `node --test _cafe/tests/session.test.mjs tests/demo-request.test.cjs`, `node _showcase-qa/verify-landing.cjs` and `node _showcase-qa/product-dyno.mjs PATH_TO_PUPPETEER_CHECKOUT RECEIPT_DIRECTORY`. See `cafe-records.md` for component and PDF qualification. Verify a browser sample of each offered role and the company application link. Preserve the founder-approved wording and commercial terms.
 5. Deploy the qualifying revision to Railway and repeat the browser Dyno against the exact public demo origin as its last argument. Then publish the matching landing page through GitHub Pages main. Keep Railway pinned to the reviewed commit. On a regression, repin the last qualified commit or close sessions with DEMO_ENABLED. Roll back linked marketing claims together with the offered feature.
+
+### Semi-Annual System Builder
+
+The inspection form and the interactive builder render the same fictional hood and the same visit’s device positions. The `system-builder` view can also be opened directly. Saving stores up to 16 device records for the visit. Each stores its identity, kind, preset, sketch position and field note. A nozzle can also carry a marking. The visitor can separately assign a straight-down nozzle to either of the two appliances. Reset restores the Café seed.
+
+Run `node _showcase-qa/refresh-system-builder.cjs SEMIANNUAL_CHECKOUT` against the reviewed upstream source. The refresh checks component fingerprints. Run `node _showcase-qa/system-builder-dyno.mjs PUPPETEER_CHECKOUT RECEIPT_DIRECTORY` locally, then repeat with the exact Café origin as the final argument to qualify the hosted release.

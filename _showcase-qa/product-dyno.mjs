@@ -34,7 +34,7 @@ try {
     const pdf=await page.$eval('a[download]',a=>a.href);const documentResponse=await fetch(pdf);assert.equal(documentResponse.status,200);assert.match(documentResponse.headers.get('content-type'),/pdf/);
     await click('#step-next');await textIn('#record','This session · Repair quote draft');await click('#step-next');await textIn('#status','Guided visit complete');
     const guidedClicks=clicks;const tools=[];
-    for (const [name,selector] of [['site','.site-drawer'],['inspection','[data-oim-item]'],['finding','[data-sample]'],['evidence','.cafe-figure svg'],['quote','[name=quoteOption]'],['package','a[download]'],['history','.cafe-record'],['drawing','[name=projection]'],['studio','#cafe-elevation g'],['lighting','[data-add]'],['extinguishers','.fe-fields, .fe-map-pin, [data-fe-number], .fe-cafe'],['odek','#record details'],['academy','#record legend'],['submittal','#record :is(h2,h3)']]) {
+    for (const [name,selector] of [['site','.site-drawer'],['inspection','[data-oim-item]'],['system-builder','#fieldBuilderSvg'],['finding','[data-sample]'],['evidence','.cafe-figure svg'],['quote','[name=quoteOption]'],['package','a[download]'],['history','.cafe-record'],['drawing','[name=projection]'],['studio','#cafe-elevation g'],['lighting','[data-add]'],['extinguishers','.fe-fields, .fe-map-pin, [data-fe-number], .fe-cafe'],['odek','#record details'],['academy','#record legend'],['submittal','#record :is(h2,h3)']]) {
       if (width>720) await click('#routes [data-view="'+name+'"]');
       else await page.select('#mobile-route',name);
       if(name==='extinguishers') await textIn('#record','extinguisher');
@@ -42,6 +42,7 @@ try {
       else await page.waitForSelector(selector,{visible:true});
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
       assert.equal(overflow,false,'Horizontal overflow '+width+' '+name);tools.push(name);
+      if(name==='system-builder') {await click('#fieldSaveClose');await page.waitForSelector('[data-open-system-builder]',{visible:true});}
       if(name==='studio') {await click('#save-drawing');await textIn('#drawing-status','saved');}
       if(name==='academy') {await click('#record fieldset button');await page.waitForSelector('.answer-feedback');}
     }

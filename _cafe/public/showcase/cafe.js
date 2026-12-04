@@ -1,13 +1,13 @@
 const $ = id => document.getElementById(id);
 const sections = [
   ['WorkSpace',[['site','Site overview'],['history','Service history'],['package','Document package']]],
-  ['Field tools',[['inspection','Semi-Annual Inspection'],['finding','Inspection finding'],['extinguishers','Fire extinguishers'],['lighting','Exit & emergency lights']]],
+  ['Field tools',[['inspection','Semi-Annual Inspection'],['system-builder','System Builder'],['finding','Inspection finding'],['extinguishers','Fire extinguishers'],['lighting','Exit & emergency lights']]],
   ['Office tools',[['evidence','Deficiency evidence'],['quote','Repair quotation'],['drawing','Site drawing'],['studio','Drawing & pipe layouts'],['submittal','Submittal Builder']]],
   ['Technician learning',[['odek','ODEK reference'],['academy','Academy practice']]]
 ];
 const steps = [
   ['site','Open the site record','Locate Hood H-1 and the kitchen service history. This site stays with the customer across visits.','Start inspection'],
-  ['inspection','Inspect the installed system','Choose a result for the appliance layout or a change since the prior visit, then continue to the finding.',''],
+  ['inspection','Inspect the installed system','Open System Builder to place a device on Hood H-1. Back in the inspection, choose a checklist result and continue to the finding.',''],
   ['finding','Record what changed','Enter your observation or use the Café example. Attach the site photograph and save the finding.',''],
   ['evidence','Prepare the supporting evidence','Open the drawing reference, position a callout or edit the review note. Your finding travels with the document.','Review repair quote'],
   ['quote','Review the proposed scope','Compare the illustrative options and adjust the labor allowance. A reviewer still needs to confirm the scope.','Review package'],
@@ -20,6 +20,7 @@ const requested=params.get('view');
 function notice(text='') {$('status').textContent=text;}
 function loseSession(message) {
   session=null;renderId++;clearTimeout(timer);teardown?.();teardown=null;$('record').replaceChildren();
+  delete document.body.dataset.activeView;
   for (const id of ['workbench','guide-panel','guide','reset']) $(id).hidden=true;
   if ($('confirm-reset').open) $('confirm-reset').close();
   $('restart').hidden=false;notice(message);
@@ -52,7 +53,8 @@ function controls() {
     else button.removeAttribute('aria-current');
   }
   $('mobile-route').value=current;
-  const index=steps.findIndex(s=>s[0]===current);
+  const inBuilder=current==='system-builder';
+  const index=steps.findIndex(s=>s[0]===(inBuilder?'inspection':current));
   const canGuide=session.config.guided && steps.every(s=>session.config.views.includes(s[0]));
   $('guide').hidden=guided || !canGuide;$('guide-panel').hidden=!guided;
   if (guided && index<0) {
@@ -63,7 +65,9 @@ function controls() {
   }
   if (guided && index>=0) {
     $('step-count').textContent='Guided visit · '+(index+1)+' of '+steps.length;
-    $('step-title').textContent=steps[index][1];$('step-copy').textContent=steps[index][2];
+    $('step-title').textContent=inBuilder?'Place a device on Hood H-1':steps[index][1];
+    $('step-copy').textContent=inBuilder?'Choose a device, tap its position on the hood, then save the layout to return to the inspection.':steps[index][2];
+    if (current==='inspection' && !session.config.views.includes('system-builder')) $('step-copy').textContent='Choose a checklist result for the appliance layout and continue to the finding.';
     $('step-next').textContent=steps[index][3];$('step-next').hidden=!steps[index][3];
   }
 }
@@ -85,12 +89,13 @@ async function show(name,focus=true) {
   const view=routeName(name);
   if (!session.config.views.includes(view)) {notice('That tool is currently closed in the public demo.');return;}
   const ticket=++renderId;
-  teardown?.();teardown=null;current=view;
-  if (!steps.some(s=>s[0]===view) && !['drawing','studio'].includes(view)) guided=false;
+  teardown?.();teardown=null;current=view;document.body.dataset.activeView=view;
+  if (!steps.some(s=>s[0]===view) && !['drawing','studio','system-builder'].includes(view)) guided=false;
   controls();notice();
   try {
     let mount;
     if (['inspection','finding','lighting'].includes(view)) ({mountInspection:mount}=await import('./inspection/inspection.js'));
+    else if (view==='system-builder') ({mountSystemBuilder:mount}=await import('./inspection/builder/index.js'));
     else if (view==='extinguishers') ({mountExtinguishers:mount}=await import('./extinguishers/index.js'));
     else if (view==='submittal') ({mountSubmittal:mount}=await import('./submittal/index.js'));
     else if (['academy','odek','studio'].includes(view)) ({mountExtra:mount}=await import('./tools.js'));
@@ -98,11 +103,11 @@ async function show(name,focus=true) {
     if (ticket!==renderId || !session) return;
     const record=$('record');
     record.replaceChildren();
-    const cleanup=mount(record,{view,state:session.state,update,navigate});
+    const cleanup=mount(record,{view,state:session.state,views:session.config.views,update,navigate});
     if (typeof cleanup==='function') teardown=cleanup;
     if (focus) {
       record.focus({preventScroll:true});
-      (guided?$('guide-panel'):record).scrollIntoView({block:'start',behavior:'instant'});
+      (guided && view!=='system-builder'?$('guide-panel'):record).scrollIntoView({block:'start',behavior:'instant'});
     }
   } catch {if (ticket===renderId) {notice('This view could not open. Choose another tool or reload the demo.');$('record').replaceChildren();}}
 }

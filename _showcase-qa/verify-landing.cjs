@@ -22,7 +22,7 @@ assert(mission.includes('Explore EngineCore Café</a>'));
 const demoOrigin='https://enginecore-cafe-production.up.railway.app';
 const links=[...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(match=>match[1]);
 const views=links.filter(url=>url.startsWith(demoOrigin)).map(url=>new URL(url).searchParams.get('view') || 'entry');
-for(const view of ['entry','site','inspection','evidence','quote','history','documents','extinguishers','lighting','academy','odek','studio','submittal']) {
+for(const view of ['entry','site','inspection','system-builder','evidence','quote','history','documents','extinguishers','lighting','academy','odek','studio','submittal']) {
   assert(views.includes(view),'Missing demonstration route: '+view);
 }
 assert(links.filter(url=>url==='https://workspace.enginecore.org/companies/apply').length>=2);
@@ -31,9 +31,12 @@ assert(links.includes('/tools-and-forms.html#request-demo'));
 for(const price of ['$50–$150','$99']) assert(html.includes(price),'Missing approved price '+price);
 for(const principle of ['Open Product','Open Pricing','Open Software','Open Feedback','Sustainable Revenue']) assert(html.includes(principle));
 const captures=[...html.matchAll(/<img\b[^>]*src="(\/showcase\/media\/[\w.-]+\.webp)"/g)].map(match=>match[1]);
-assert.deepEqual(new Set(captures),new Set(['site','inspection','evidence','submittal'].map(name=>'/showcase/media/'+name+'.webp')));
-for(const capture of captures) {
+assert.deepEqual(new Set(captures),new Set(['site','inspection','system-builder','evidence','submittal'].map(name=>'/showcase/media/'+name+'.webp')));
+const builder=html.match(/<article id="system-builder"[\s\S]*?<\/article>/)?.[0];
+assert(builder?.includes('?view=system-builder') && builder.includes('Try tap-to-place'));
+assert(builder.includes('srcset="/showcase/media/system-builder-phone.webp"'));
+for(const capture of [...captures,'/showcase/media/system-builder-phone.webp']) {
   const buffer=fs.readFileSync(path.join(directory,...capture.split('/').filter(Boolean)));
   assert(buffer.toString('ascii',0,4)==='RIFF' && buffer.toString('ascii',8,12)==='WEBP','Invalid WebP: '+capture);
 }
-console.log('Passed: approved founder mission, commercial terms, clean onboarding, all public showcase links and four product captures.');
+console.log('Passed: approved founder mission, commercial terms, clean onboarding, all public showcase links and five product captures.');
