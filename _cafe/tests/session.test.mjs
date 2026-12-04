@@ -63,3 +63,23 @@ test('Full session reads are rate-limited and share the delivery allowance',asyn
   assert.equal((await h.req('GET','/api/session',undefined,s.token)).status,429);
   h.advance(60001);assert.equal((await h.req('GET','/api/session',undefined,s.token)).status,200);
 });
+
+test('System Builder preserves a bounded list of placed and unplaced devices in the inspection visit',async t=>{
+  const h=await harness(t),a=await h.start(),b=await h.start();
+  const nozzle={id:'cafe-nozzle-1',kind:'nozzle',preset:'straight-down',x:40,notes:'Café schematic',marking:'Café sample',protects:'F-1'};
+  const link={id:'cafe-link-1',kind:'link',preset:'',x:null,notes:''};
+  const save=(devices,revision=0)=>h.req('PATCH','/api/session',{revision,patch:{systemBuilder:{devices}}},a.token);
+  assert(a.config.views.includes('system-builder'));
+  for (const devices of [[nozzle,nozzle],[{...nozzle,x:121}],[{...link,preset:'duct-up'}],
+    [{...nozzle,notes:'a'.repeat(161)}],[{...nozzle,marking:'X'.repeat(33)}],[{...link,marking:'X'}],
+    [{...nozzle,protects:'G-2'}],[{...nozzle,preset:'plenum-left'}],[{...link,extra:true}],Array.from({length:17},(_,i)=>({...link,id:'d-'+i}))]) {
+    assert.equal((await save(devices)).status,422);
+  }
+  const saved=await save([nozzle,link]);assert.equal(saved.status,200);
+  assert.deepEqual((await saved.json()).state.systemBuilder.devices,[nozzle,link]);
+  assert.deepEqual((await (await h.req('GET','/api/session',undefined,b.token)).json()).state,{});
+  assert.equal((await save([],1)).status,200);
+  assert.deepEqual((await (await h.req('POST','/api/reset',{revision:2},a.token)).json()).state,{});
+  const noBuilder=await harness(t,{DEMO_VIEWS:'site,inspection'}),s=await noBuilder.start();
+  assert.equal((await noBuilder.req('PATCH','/api/session',{revision:0,patch:{systemBuilder:{devices:[nozzle]}}},s.token)).status,422);
+});

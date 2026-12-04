@@ -6,8 +6,8 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const publicDir = fileURLToPath(new URL('./public/', import.meta.url));
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.json':'application/json','.pdf':'application/pdf','.woff2':'font/woff2'};
-const allViews = ['site','inspection','finding','evidence','quote','package','history','drawing','lighting','extinguishers','studio','submittal','academy','odek'];
-const fields = {finding:'finding',inspection:'inspection',lighting:'lighting',annotation:'evidence',annotationX:'evidence',annotationY:'evidence',evidenceNote:'evidence',quoteOption:'quote',laborHours:'quote',academyAnswer:'academy',studio:'studio',feEntries:'extinguishers'};
+const allViews = ['site','inspection','system-builder','finding','evidence','quote','package','history','drawing','lighting','extinguishers','studio','submittal','academy','odek'];
+const fields = {finding:'finding',inspection:'inspection',systemBuilder:'system-builder',lighting:'lighting',annotation:'evidence',annotationX:'evidence',annotationY:'evidence',evidenceNote:'evidence',quoteOption:'quote',laborHours:'quote',academyAnswer:'academy',studio:'studio',feEntries:'extinguishers'};
 const blockedKeys = new Set(['__proto__','constructor','prototype']);
 const failure = (code,message) => Object.assign(new Error(message),{code});
 const jsonObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -22,6 +22,7 @@ function boundedTree(value,depth=0) {
     /^[\w.-]{1,60}$/.test(k) && !blockedKeys.has(k) && boundedTree(v,depth+1));
 }
 function validField(k,v) {
+  if (k === 'systemBuilder') return validSystemBuilder(v);
   if (k === 'annotation') return ['arrow','highlight','dimension'].includes(v);
   if (k === 'quoteOption') return ['review','survey'].includes(v);
   if (k === 'laborHours') return typeof v === 'number' && v >= .25 && v <= 8 && Number.isInteger(v*4);
@@ -37,6 +38,21 @@ function validField(k,v) {
   if (k === 'inspection') return v.saved===true && Object.keys(v).length===2 && jsonObject(v.answers) && Object.entries(v.answers).every(([key,val])=>['approved-layout','changes-since-service','nozzle-position','appliance-lineup'].includes(key) && ['Pass','Deficient','N/A','Not Tested'].includes(val));
   if (k === 'finding') return typeof v.observedCondition==='string' && Boolean(v.observedCondition.trim()) && Object.entries(v).every(([key,val])=> key==='photo' ? typeof val==='boolean' : ['observedCondition','measurement','component','location','classification','correctiveAction','status'].includes(key) && typeof val==='string');
   return false;
+}
+
+function validSystemBuilder(layout) {
+  if (!jsonObject(layout) || Object.keys(layout).length!==1 || !Array.isArray(layout.devices) || layout.devices.length>16) return false;
+  const ids=new Set();
+  return layout.devices.every(device=>{
+    if (!jsonObject(device) || Object.keys(device).some(key=>!['id','kind','preset','x','notes','marking','protects'].includes(key))) return false;
+    const {id,kind,preset,x,notes,marking,protects}=device;
+    if (typeof id!=='string' || !/^[A-Za-z0-9-]{1,48}$/.test(id) || ids.has(id)) return false;
+    ids.add(id);
+    const validPreset=kind==='nozzle'?['straight-down','duct-up','plenum-right','plenum-left'].includes(preset):['link','firestat'].includes(kind) && preset==='';
+    if (marking!==undefined && (kind!=='nozzle' || typeof marking!=='string' || marking.length>32 || !boundedTree(marking))) return false;
+    if (protects!==undefined && (kind!=='nozzle' || preset!=='straight-down' || !['','G-1','F-1'].includes(protects))) return false;
+    return validPreset && (x===null || (Number.isInteger(x) && x>=0 && x<=120)) && typeof notes==='string' && notes.length<=160 && boundedTree(notes);
+  });
 }
 function numberSetting(env,key,defaultValue,min,max) {
   const n=Number(env[key] ?? defaultValue);

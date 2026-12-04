@@ -34,6 +34,12 @@
 .cafe-field-module .cafe-field-primary {background:#205a7b;border-color:#205a7b;color:white}
 .cafe-field-module button:disabled {opacity:.55;cursor:default}
 .cafe-field-source {margin:.9rem 0 0!important;line-height:1.45}
+.inspection-builder {display:grid;grid-template-columns:minmax(0,1fr) minmax(185px,.78fr);align-items:center;gap:1rem;margin:1rem 0;padding:clamp(.85rem,2vw,1.3rem);border:1px solid #a9bdc9;border-radius:.7rem;background:#f4f8fa}
+.inspection-builder h3 {font-size:1.2rem}.inspection-builder p {margin:.35rem 0 .8rem;color:#425e73}.inspection-builder figure {min-width:0}
+.inspection-builder [data-builder-preview] {display:grid;place-items:center;background:#fff;border-radius:.35rem;overflow:hidden}
+.inspection-builder [data-builder-preview] svg {display:block;max-width:100%;width:100%;height:8rem;pointer-events:none}
+.inspection-builder figcaption {font-size:.81rem;color:#35576d;line-height:1.4;margin-top:.25rem}
+@media(max-width:620px){.inspection-builder{grid-template-columns:1fr;gap:.65rem}.inspection-builder [data-builder-preview] svg{height:6.5rem}}
 .cafe-field-finding {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(200px,.85fr);gap:1rem;align-items:start}
 .cafe-field-form {display:grid;gap:.9rem;margin:1rem 0 0}
 .cafe-field-form label {display:block;margin:0;color:var(--ink);font-size:.9rem;font-weight:650}

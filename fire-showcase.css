@@ -81,6 +81,13 @@ h1 em { color: var(--flame); font-style: normal; }
 .record-strip a + a { margin-left: clamp(.7rem, 2.3vw, 2rem); }
 .record-strip a + a::before { content: ""; flex: 0 0 auto; border: solid #8499a3; border-width: 1px 1px 0 0; width: .43rem; height: .43rem; transform: rotate(45deg); margin-right: clamp(.7rem, 2.3vw, 2rem); }
 .stories { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.6rem, 4vw, 3.75rem); }
+.system-story { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); gap: clamp(1.35rem,3.6vw,3.25rem); align-items: center; margin-bottom: clamp(2.1rem,4.5vw,4rem); }
+.system-story h3 { margin: .5rem 0 .75rem; max-width: 23ch; }
+.system-story p:not(.kicker) { color: var(--muted); max-width: 43ch; }
+.system-story .text-link { margin-top: .25rem; }
+.system-capture { display: block; border: 1px solid #aebec6; border-radius: .25rem; overflow: hidden; background: #edf2f3; }
+.system-capture img { width: 100%; height: auto; }
+.system-story figcaption { margin-top: .45rem; font-size: .9rem; color: var(--muted); }
 .stories article { min-width: 0; }
 .capture { display: block; background: #e4ecef; padding: clamp(.65rem, 1.7vw, 1.55rem); border-top: 2px solid #4b6776; }
 .capture img { width: 100%; height: auto; aspect-ratio: 1.45; object-fit: contain; object-position: center top; }
@@ -140,7 +147,7 @@ footer p { color: #aabdc7; font-size: .86rem; max-width: 118ch; margin-top: .8re
   .collection-grid, .hosting-grid { gap: 2rem; }
 }
 @media (max-width: 44rem) {
-  .hero-grid, .section-heading, .stories, .collection-grid, .hosting-grid { grid-template-columns: 1fr; }
+  .hero-grid, .section-heading, .stories, .system-story, .collection-grid, .hosting-grid { grid-template-columns: 1fr; }
   .mission-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .mission-heading h2 { max-width: 16ch; }
   .brand-statement { margin-top: 1.15rem; max-width: 24ch; }
@@ -162,6 +169,8 @@ footer p { color: #aabdc7; font-size: .86rem; max-width: 118ch; margin-top: .8re
   .record-strip a + a { margin: 0; }
   .record-strip a + a::before { display: none; }
   .record-strip a::after { content: ""; width: .36rem; height: .36rem; transform: rotate(45deg); border: solid #617e8b; border-width: 1px 1px 0 0; margin-left: .5rem; }
+  .system-story > div { grid-row: 1; }
+  .system-story figure { max-width: 36rem; }
   .stories { gap: 2.25rem; }
   .stories h3 { max-width: 28ch; }
   .explore-row { margin-top: 1.5rem; gap: 1.4rem; }

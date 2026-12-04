@@ -1,5 +1,6 @@
 import {escapeHtml, findingFields, itemMarkup, sections, sourceRecord, title} from './native-semiannual.js';
 import {mountLighting} from './lighting.js';
+import {builderSummary} from './builder/seed.js';
 
 const record = Object.freeze({
   site: 'EngineCore Café', customer: 'Ember Table Hospitality',
@@ -41,15 +42,32 @@ export function mountInspection(root, context) {
   return mountChecklist(host, context);
 }
 
-function mountChecklist(host, {state,update,navigate}) {
+function builderEntry(state) {
+  const {placed,unplaced} = builderSummary(state);
+  return '<section class="inspection-builder" aria-labelledby="inspection-builder-title"><div>' +
+    '<h3 id="inspection-builder-title">System Builder</h3><p>Choose a nozzle, fusible link or firestat and tap its position on the hood drawing.</p>' +
+    '<button class="cafe-field-primary" type="button" data-open-system-builder>Open System Builder</button></div>' +
+    '<figure><div data-builder-preview></div><figcaption>Hood H-1 · ' +
+    placed+' placed · '+unplaced+' awaiting placement</figcaption></figure></section>';
+}
+
+function mountChecklist(host, {state,views,update,navigate}) {
+  const hasBuilder=!views || views.includes('system-builder');
   const answers = {...state.inspection?.answers};
   const savedItems = () => [...items.keys()].filter(id => answers[id]).length;
   host.innerHTML = header('Kitchen suppression inspection','Field record · Café H-1') + siteStrip() +
+    (hasBuilder?builderEntry(state):'') +
     '<section class="cafe-field-panel"><h3>'+html(title)+'</h3>' +
     '<p class="cafe-field-hint">Choose a result on the technician’s checklist. The Café’s prior layout places fryer F-1 under Hood H-1. On this visit the fryer has moved to the right.</p>' +
     '<div class="cafe-field-checks"></div><p class="cafe-field-source">Checklist reference · '+html(sourceRecord.manufacturer)+' '+html(sourceRecord.document)+' · Rev. '+html(sourceRecord.revision)+'</p></section>' +
     '<div class="cafe-field-actions"><span aria-live="polite" data-count></span><button class="cafe-field-primary" type="button" data-next>Continue to finding</button></div><p role="status" class="cafe-field-status"></p>';
   const checks = host.querySelector('.cafe-field-checks');
+  const preview = host.querySelector('[data-builder-preview]');
+  if (preview) {
+    import('./builder/preview.js').then(({renderSystemPreview})=>{
+      if (preview.isConnected) renderSystemPreview(preview,state);
+    }).catch(()=>{preview.textContent='Open System Builder to view the hood drawing.';});
+  }
   checks.innerHTML = sections.map(section=>'<details '+(section.id==='configuration'?'open':'')+'><summary>'+html(section.title)+'</summary>'+
     section.items.map(item=>itemMarkup(item,{status:answers[item.id]},Boolean(state.finding?.observedCondition))).join('')+'</details>').join('');
   const count = host.querySelector('[data-count]');
@@ -70,17 +88,21 @@ function mountChecklist(host, {state,update,navigate}) {
       revised.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
       refreshCount();
     }
-    if (button.matches('[data-next],[data-oim-create-finding]')) {
+    if (button.matches('[data-next],[data-oim-create-finding],[data-open-system-builder]')) {
       saving = true;
       button.disabled = true;
       try {
-        await update({inspection:{answers,saved:true}});
-        navigate('finding');
+        const openingBuilder=button.hasAttribute('data-open-system-builder');
+        if (!openingBuilder || itemsChanged()) await update({inspection:{answers,saved:true}});
+        navigate(openingBuilder?'system-builder':'finding');
       } catch {
         host.querySelector('[role=status]').textContent = 'The checklist could not be saved. Try again.';
       } finally {saving = false;button.disabled = false;}
     }
   });
+  function itemsChanged() {
+    return [...items.keys()].some(id=>answers[id]!==state.inspection?.answers?.[id]);
+  }
 }
 
 function mountFinding(host, {state,update,navigate}) {
