@@ -1,33 +1,28 @@
 'use strict';
 
 (() => {
+  // The native disclosure and its CSS work even before this script loads.
   const header = document.querySelector('.ec-head');
-  const button = header.querySelector('.ec-toggle');
-  const nav = header.querySelector('#main-nav');
+  const menu = header.querySelector('.ec-menu');
+  const button = menu.querySelector('summary');
   const narrow = window.matchMedia('(max-width: 61rem)');
 
-  function toggle(open) {
-    button.setAttribute('aria-expanded', String(open));
-    button.querySelector('span').textContent = open ? 'Close' : 'Menu';
-    nav.hidden = narrow.matches && !open;
-    button.hidden = !narrow.matches;
+  function closeMenu() {
+    if (menu.open) menu.open = false;
   }
-
-  toggle(false);
-  button.addEventListener('click', () => toggle(nav.hidden));
   document.addEventListener('click', event => {
-    if (!header.contains(event.target) || event.target.closest('a')) toggle(false);
+    if (!header.contains(event.target) || event.target.closest('a')) closeMenu();
   });
   header.addEventListener('focusout', event => {
-    if (event.relatedTarget && !header.contains(event.relatedTarget)) toggle(false);
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) closeMenu();
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && narrow.matches && !nav.hidden) {
-      toggle(false);
+    if (event.key === 'Escape' && menu.open) {
+      closeMenu();
       button.focus();
     }
   });
-  narrow.addEventListener('change', () => toggle(false));
+  narrow.addEventListener('change', closeMenu);
 
   // Preserve deep links into expandable sections, including back/forward.
   function revealAnchor() {
