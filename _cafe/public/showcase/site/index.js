@@ -12,7 +12,7 @@ const heading = (tool,title,description='') => '<header class="cafe-heading"><sp
 const sitePhoto = '<img class="cafe-site-photo" width="1080" height="720" src="'+esc(site.photo)+'" alt="Fictional Café cooking line with griddle and fryer under Hood H-1">';
 const historical = '<details class="cafe-record"><summary><span>Jun 10, 2026 · WO-C024</span><strong>Emergency-light battery replacement</strong></summary><p>Casey Reed replaced the battery in L2 after the June service visit. Morgan Vale provided access. A separate reviewer recorded the return test and closed the lighting finding on June 12.</p>'+row('Related equipment','L2 · Kitchen corridor')+row('Work order','Completed · Historical example')+row('Verification','Return test reviewed · Jun 12, 2026')+'</details>';
 function bindGo(host,navigate) {
-  host.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>navigate(b.dataset.go));
+  host.querySelectorAll('[data-go]').forEach(b=>b.onclick??=()=>navigate(b.dataset.go));
 }
 function item(title,body) {return '<details class="cafe-record"><summary>'+esc(title)+'</summary>'+body+'</details>';}
 function renderSite(host,ctx,data) {
@@ -69,6 +69,53 @@ function picture(){
 function sourceBanner(data){
   return '<p class="cafe-trace">'+(data.current?'From your semi-annual inspection':'Seeded inspection example')+' · CFE-F01 · Hood H-1</p>';
 }
+// The sketch, guided Next and in-form preview must carry the same saved draft.
+// Only an explicitly labelled save action writes to the temporary Café visit.
+function reviewForm(host,ctx,values,savedMessage) {
+  const form=host.querySelector('form');
+  const submit=form.querySelector('[type=submit]');
+  const status=host.querySelector('.cafe-status');
+  const labels={quote:'Save & open quotation',package:'Save & preview package',drawing:'Save & inspect drawing'};
+  const links=[...host.querySelectorAll('[data-go]')].filter(b=>labels[b.dataset.go]);
+  const initial=links.map(b=>b.textContent);
+  let version=0,dirty=false;
+  function change() {
+    version++;
+    if (dirty) return;
+    dirty=true;
+    status.textContent='Unsaved changes. Save before switching tools.';
+    links.forEach(b=>{b.textContent=labels[b.dataset.go];});
+    ctx.setAdvance?.(save);
+  }
+  async function save(next) {
+    if (submit.disabled || !form.reportValidity()) return;
+    const fields=host.querySelectorAll('[name^="annotation"]');
+    for (const field of fields) if (!field.reportValidity()) return;
+    const pending=version;
+    submit.disabled=true;
+    status.textContent='Saving to this visit…';
+    try {
+      await ctx.update(values());
+      if (!host.isConnected) return;
+      if (pending!==version) {
+        status.textContent='There are newer changes. Save again to include them.';
+        return;
+      }
+      dirty=false;
+      links.forEach((b,i)=>{b.textContent=initial[i];});
+      ctx.setAdvance?.(null);
+      status.textContent=savedMessage;
+      if (next) ctx.navigate(next);
+    } catch (error) {
+      status.textContent=error.message;
+      if (next) status.scrollIntoView({block:'center'});
+    } finally {submit.disabled=false;}
+  }
+  host.addEventListener('input',change);
+  form.onsubmit=e=>{e.preventDefault();save();};
+  links.forEach(b=>{b.onclick=()=>dirty?save(b.dataset.go):ctx.navigate(b.dataset.go);});
+  return change;
+}
 function evidence(host,ctx,data){
   let draft={annotation:ctx.state.annotation||'arrow',annotationX:ctx.state.annotationX??62,annotationY:ctx.state.annotationY??49};
   host.innerHTML=heading('Deficiency Explanation & Evidence Builder','Cooking-line position review')+sourceBanner(data)+
@@ -76,7 +123,7 @@ function evidence(host,ctx,data){
     section('Photographic evidence',data.finding.photo?'<div class="cafe-figure" aria-live="off">Loading field photograph…</div><div class="cafe-controls"><label>Annotation<select name="annotation"><option value="arrow">Arrow</option><option value="highlight">Highlight</option><option value="dimension">Measurement notation</option></select></label><label>Horizontal position (%)<input type="number" name="annotationX" min="0" max="100" step="1"></label><label>Vertical position (%)<input type="number" name="annotationY" min="0" max="100" step="1"></label></div><p class="cafe-meta">Tap the photograph or use the position fields to place the annotation.</p>':'<p>This inspection has no attached photograph.</p>'+action('Return to inspection','inspection'))+
     section('Evidence & applicability','<p>'+esc(reference)+'</p>'+action('Inspect source drawing','drawing')+'<p>Sketch E-01 identifies the recorded appliance positions. Manufacturer criteria, installed coverage and jurisdictional requirements still need qualified review.</p>')+
     '<form class="cafe-form"><label>Reviewer note<textarea name="evidenceNote" maxlength="400" rows="3">'+esc(data.evidenceNote)+'</textarea></label><div class="cafe-actions"><button type="submit" class="cafe-button cafe-primary">Save evidence review</button>'+action('Open repair quotation','quote')+'</div><p class="cafe-status" role="status"></p></form>';
-  const status=host.querySelector('.cafe-status');
+  const changed=reviewForm(host,ctx,()=>({...draft,evidenceNote:host.querySelector('[name=evidenceNote]').value.trim()}),'Evidence review saved to this session.');
   if(data.finding.photo){
     const figure=host.querySelector('.cafe-figure'),fields=[...host.querySelectorAll('[name^="annotation"]')];
     let src;
@@ -84,12 +131,8 @@ function evidence(host,ctx,data){
     function syncFields(){for(const f of fields)f.value=draft[f.name];}
     syncFields();fields.forEach(f=>{f.oninput=()=>{if(!f.checkValidity()||!f.value)return;draft[f.name]=f.name==='annotation'?f.value:Number(f.value);draw();};});
     picture().then(v=>{if(figure.isConnected){src=v;draw();}}).catch(e=>{figure.textContent=e.message;});
-    figure.onclick=e=>{const svg=e.target.closest('svg');if(!svg)return;const rect=svg.getBoundingClientRect();draft.annotationX=Math.round(100*(e.clientX-rect.left)/rect.width);draft.annotationY=Math.round(100*(e.clientY-rect.top)/rect.height);syncFields();draw();};
+    figure.onclick=e=>{const svg=e.target.closest('svg');if(!svg)return;const rect=svg.getBoundingClientRect();draft.annotationX=Math.round(100*(e.clientX-rect.left)/rect.width);draft.annotationY=Math.round(100*(e.clientY-rect.top)/rect.height);syncFields();draw();changed();};
   }
-  host.querySelector('form').onsubmit=async e=>{
-    e.preventDefault();const invalid=[...host.querySelectorAll('[name^="annotation"]')].find(f=>!f.reportValidity());if(invalid)return;
-    const button=e.submitter;button.disabled=true;try{await ctx.update({...draft,evidenceNote:e.target.elements.evidenceNote.value.trim()});status.textContent='Evidence review saved to this session.';}catch(err){status.textContent=err.message;}finally{button.disabled=false;}
-  };
 }
 function quote(host,ctx,data){
   host.innerHTML=heading('Repair quotation','Corrective scope and quote','Illustrative prices in USD. Office review is pending.')+sourceBanner(data)+section('Inherited corrective scope','<p>'+esc(data.scope)+'</p>')+
@@ -101,7 +144,7 @@ function quote(host,ctx,data){
   const changes=()=>({laborHours:Number(hours.value),quoteOption:option.value});
   const refresh=()=>{if(!hours.validity.valid){summary.textContent='Enter a quarter-hour increment between 0.25 and 8.';return;}summary.innerHTML=estimateTable(records({...ctx.state,...changes()}));};
   f.oninput=refresh;refresh();
-  f.onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{await ctx.update(changes());host.querySelector('.cafe-status').textContent='Draft saved to this session.';}catch(err){host.querySelector('.cafe-status').textContent=err.message;}finally{b.disabled=false;}};
+  reviewForm(host,ctx,changes,'Draft saved to this session.');
 }
 function estimateTable(data){
   return '<table><caption>Illustrative estimate</caption><thead><tr><th>Scope item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>'+data.estimate.lineItems.map(l=>'<tr><td>'+esc(l.description)+'</td><td>'+esc(l.quantity)+'</td><td>'+dollars(Number(l.unitPrice)*100)+'</td><td>'+dollars(l.line_total_cents)+'</td></tr>').join('')+'</tbody><tfoot><tr><th colspan="3">Draft total · USD</th><td>'+dollars(data.estimate.total_cents)+'</td></tr></tfoot></table>';

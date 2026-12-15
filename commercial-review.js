@@ -105,10 +105,14 @@
     const ready = completed === 3 && !busy;
     submitPanel.classList.toggle('ready', ready);
     document.querySelector('#readiness-meter').style.width = `${Math.round(completed / 3 * 100)}%`;
-    document.querySelector('#readiness-title').textContent = ready ? 'Ready to submit' : !emailReady ? 'Add a valid reply email' : !requestReady ? 'Describe what you need reviewed' : 'Confirm file authorization';
+    document.querySelector('#readiness-title').textContent = busy ? 'Sending your request' : ready ? 'Ready to submit' : !emailReady ? 'Add a valid reply email' : !requestReady ? 'Describe what you need reviewed' : 'Confirm file authorization';
     document.querySelector('#readiness-copy').textContent = `${totalFiles().length} file${totalFiles().length === 1 ? '' : 's'} selected. Files and project details are optional.`;
     submitButton.disabled = busy;
-    submitButton.querySelector('span').textContent = busy ? 'Submitting review…' : 'Submit review request';
+    // A change event on blur can land between pointer down and click in WebKit.
+    // Keep the original label node until the button actually changes state.
+    const label = submitButton.querySelector('span');
+    const text = busy ? 'Submitting review…' : 'Submit review request';
+    if (label.textContent !== text) label.textContent = text;
   }
 
   function payload() {
@@ -160,11 +164,16 @@
     progressMeter.value = percent;
   }
 
-  form.addEventListener('input', event => { event.target.classList?.remove('invalid'); updateReadiness(); });
+  form.addEventListener('input', event => {
+    if (event.target === form.elements.reviewRequest) event.target.setCustomValidity('');
+    event.target.classList?.remove('invalid');
+    updateReadiness();
+  });
   form.addEventListener('change', () => { updateReadiness(); updateServiceSummary(); });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (busy) return;
+    form.elements.reviewRequest.setCustomValidity(form.elements.reviewRequest.value.trim() ? '' : 'Describe what you need reviewed.');
     if (!form.checkValidity()) {
       for (const field of form.querySelectorAll(':invalid')) field.classList.add('invalid');
       form.reportValidity();
@@ -198,12 +207,12 @@
       const success = document.querySelector('#success-panel');
       success.hidden = false;
       success.focus();
-      success.scrollIntoView({ behavior:'smooth', block:'start' });
+      success.scrollIntoView({ behavior:'auto', block:'start' });
     } catch (error) {
       showError(error.message);
       progress.hidden = true;
       for (const control of form.querySelectorAll('input,textarea,select,button')) control.disabled = false;
-      submitPanel.scrollIntoView({ behavior:'smooth', block:'center' });
+      submitPanel.scrollIntoView({ behavior:'auto', block:'center' });
     } finally {
       busy = false;
       form.removeAttribute('aria-busy');

@@ -8,6 +8,7 @@
   const interests = [...form.querySelectorAll('input[name="interests"]')];
   const selectedTool = document.querySelector('#demo-selected-tool');
   let pending = false;
+  submit.disabled = false;
 
   for (const link of document.querySelectorAll('[data-demo-tool]')) {
     link.addEventListener('click', () => {
@@ -67,7 +68,7 @@
       message.textContent = 'Thank you. Your free-demo request has been received. We’ll follow up using the contact details you provided.';
     } catch (error) {
       message.textContent = error instanceof TypeError || ['TimeoutError', 'AbortError'].includes(error.name)
-        ? 'We could not connect. Your entries are still here; please try again or use the demo request form in the EngineCore dashboard.'
+        ? 'We could not connect. Your entries are still here. Please try again or use the demo request form in the EngineCore dashboard.'
         : error.message;
     } finally {
       pending = false;

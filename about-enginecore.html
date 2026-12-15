@@ -1,677 +1,144 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta
-        name="description"
-        content="EngineCore is a governance architecture for evidence-based, transparent, reviewable, and continuously improving decisions."
-    >
-
-    <title>About EngineCore | Building Justified Trust</title>
-
-    <style>
-        :root {
-            --background: #0b0e12;
-            --surface: #121720;
-            --surface-light: #171e29;
-            --text: #f3f5f7;
-            --muted: #aab3bf;
-            --accent: #65c9ff;
-            --accent-soft: rgba(101, 201, 255, 0.12);
-            --border: rgba(255, 255, 255, 0.1);
-            --max-width: 1100px;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background:
-                radial-gradient(
-                    circle at top,
-                    rgba(101, 201, 255, 0.08),
-                    transparent 34rem
-                ),
-                var(--background);
-            color: var(--text);
-            font-family:
-                Inter,
-                ui-sans-serif,
-                system-ui,
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                sans-serif;
-            line-height: 1.7;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .container {
-            width: min(calc(100% - 2rem), var(--max-width));
-            margin: 0 auto;
-        }
-
-        .site-header {
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav {
-            min-height: 72px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        .brand {
-            font-size: 1rem;
-            font-weight: 700;
-            letter-spacing: 0.18em;
-        }
-
-        .nav-link {
-            color: var(--muted);
-            font-size: 0.95rem;
-        }
-
-        .nav-link:hover,
-        .nav-link:focus-visible {
-            color: var(--text);
-        }
-
-        .hero {
-            min-height: 76vh;
-            display: flex;
-            align-items: center;
-            padding: 6rem 0;
-            text-align: center;
-        }
-
-        .hero-content {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .eyebrow {
-            display: inline-block;
-            margin-bottom: 1.5rem;
-            padding: 0.45rem 0.85rem;
-            border: 1px solid rgba(101, 201, 255, 0.35);
-            border-radius: 999px;
-            background: var(--accent-soft);
-            color: var(--accent);
-            font-size: 0.82rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-
-        h1 {
-            font-size: clamp(3rem, 10vw, 6.5rem);
-            line-height: 0.98;
-            letter-spacing: 0.08em;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero h2 {
-            color: var(--accent);
-            font-size: clamp(1.35rem, 4vw, 2.2rem);
-            font-weight: 500;
-            margin-bottom: 1.75rem;
-        }
-
-        .hero-description {
-            max-width: 760px;
-            margin: 0 auto;
-            color: var(--muted);
-            font-size: clamp(1.05rem, 2vw, 1.25rem);
-        }
-
-        .hero-description strong {
-            color: var(--text);
-            font-weight: 600;
-        }
-
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.85rem;
-            margin-top: 2.5rem;
-        }
-
-        .button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 48px;
-            padding: 0.75rem 1.25rem;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            background: var(--surface);
-            color: var(--text);
-            font-weight: 650;
-            transition:
-                transform 160ms ease,
-                border-color 160ms ease,
-                background 160ms ease;
-        }
-
-        .button:hover,
-        .button:focus-visible {
-            transform: translateY(-2px);
-            border-color: rgba(101, 201, 255, 0.65);
-            background: var(--surface-light);
-        }
-
-        .button-primary {
-            border-color: var(--accent);
-            background: var(--accent);
-            color: #071018;
-        }
-
-        .button-primary:hover,
-        .button-primary:focus-visible {
-            background: #8bd8ff;
-        }
-
-        section {
-            padding: 5.5rem 0;
-            border-top: 1px solid var(--border);
-        }
-
-        .section-heading {
-            max-width: 760px;
-            margin-bottom: 2.75rem;
-        }
-
-        .section-heading h2 {
-            margin-bottom: 1rem;
-            font-size: clamp(2rem, 5vw, 3rem);
-            line-height: 1.15;
-        }
-
-        .section-heading p {
-            color: var(--muted);
-            font-size: 1.08rem;
-        }
-
-        .definition {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.25rem;
-        }
-
-        .panel {
-            padding: 1.75rem;
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            background: var(--surface);
-        }
-
-        .panel h3 {
-            margin-bottom: 0.75rem;
-            font-size: 1.12rem;
-        }
-
-        .panel p {
-            color: var(--muted);
-        }
-
-        .principles {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
-        }
-
-        .principle {
-            min-height: 145px;
-            padding: 1.4rem;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            background: var(--surface);
-        }
-
-        .principle-number {
-            display: block;
-            margin-bottom: 0.7rem;
-            color: var(--accent);
-            font-size: 0.78rem;
-            font-weight: 800;
-            letter-spacing: 0.1em;
-        }
-
-        .principle h3 {
-            margin-bottom: 0.5rem;
-            font-size: 1.05rem;
-        }
-
-        .principle p {
-            color: var(--muted);
-            font-size: 0.95rem;
-        }
-
-        .statement {
-            max-width: 880px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .statement blockquote {
-            margin-bottom: 1.25rem;
-            font-size: clamp(1.7rem, 5vw, 3.25rem);
-            font-weight: 650;
-            line-height: 1.25;
-        }
-
-        .statement p {
-            color: var(--muted);
-            font-size: 1.05rem;
-        }
-
-        .path {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1rem;
-        }
-
-        .path-step {
-            padding: 1.35rem;
-            border-top: 2px solid var(--accent);
-            background: var(--surface);
-        }
-
-        .path-step span {
-            display: block;
-            margin-bottom: 0.65rem;
-            color: var(--accent);
-            font-size: 0.78rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-        }
-
-        .path-step h3 {
-            margin-bottom: 0.45rem;
-            font-size: 1rem;
-        }
-
-        .path-step p {
-            color: var(--muted);
-            font-size: 0.92rem;
-        }
-
-        .closing {
-            text-align: center;
-        }
-
-        .closing h2 {
-            margin-bottom: 0.9rem;
-            font-size: clamp(2.2rem, 6vw, 4.2rem);
-        }
-
-        .closing p {
-            color: var(--muted);
-            font-size: 1.1rem;
-        }
-
-        .standard {
-            margin-top: 2.2rem;
-            color: var(--accent);
-            font-size: 1.15rem;
-            font-weight: 750;
-            letter-spacing: 0.04em;
-        }
-
-        footer {
-            padding: 2.5rem 0;
-            border-top: 1px solid var(--border);
-            color: var(--muted);
-            font-size: 0.9rem;
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        @media (max-width: 800px) {
-            .definition,
-            .principles,
-            .path {
-                grid-template-columns: 1fr;
-            }
-
-            .hero {
-                min-height: auto;
-                padding: 5rem 0;
-            }
-
-            .nav {
-                min-height: 64px;
-            }
-
-            .footer-content {
-                flex-direction: column;
-            }
-        }
-
-        @media (max-width: 520px) {
-            .nav-link {
-                display: none;
-            }
-
-            .actions {
-                flex-direction: column;
-            }
-
-            .button {
-                width: 100%;
-            }
-
-            section {
-                padding: 4.25rem 0;
-            }
-        }
-    </style>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
-  <link rel="stylesheet" href="/portal.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#111212">
+  <title>About EngineCore | Field Experience &amp; Justified Trust</title>
+  <meta name="description" content="See how David Gull’s field experience shaped EngineCore, why evidence matters and how the team measures improvements to everyday workflows.">
+  <link rel="canonical" href="https://enginecore.org/about-enginecore.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="About EngineCore | Field Experience &amp; Justified Trust">
+  <meta property="og:description" content="See how David Gull’s field experience shaped EngineCore, why evidence matters and how the team measures improvements to everyday workflows.">
+  <meta property="og:url" content="https://enginecore.org/about-enginecore.html">
+  <meta property="og:image" content="https://enginecore.org/assets/workbench-1260.webp">
+  <meta property="og:image:alt" content="Illustration of a kitchen equipment drawing with measuring tools on a workbench">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/public.css?v=1">
+  <link rel="stylesheet" href="/assets/directory.css?v=1">
+  <script src="/assets/public.js?v=1" defer></script>
 </head>
-
-<body>
-  <header class="ec-header">
-    <div class="ec-shell">
-      <div class="ec-masthead">
-        <a class="ec-brand" href="/" aria-label="EngineCore home"><svg viewBox="0 0 31 35" aria-hidden="true"><path d="M15.5 2 29 9.5v16L15.5 33 2 25.5v-16z" fill="none" stroke="#e7854c" stroke-width="1.8"/><path d="m15.5 10 7 4v8l-7 4-7-4v-8z" fill="none" stroke="#d8e7ef" stroke-width="1.6"/></svg><span>EngineCore<small>Evidence. Fieldwork. Clear decisions.</small></span></a>
-        <div class="ec-account"><span class="ec-account-note">Your account.<br>Your working tools.</span><a class="ec-login" href="https://workspace.enginecore.org/portal"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>Dashboard Login <span aria-hidden="true">↗</span></a></div>
-      </div>
-      <nav class="ec-nav" aria-label="Main navigation">
-        <a href="/#services">Services</a>
-        <a href="/site-compliance-review.html">Site Review</a>
-        <a href="/submittal-preparation.html">Submittals</a>
-        <a href="/pipe-verification.html">Pipe Verification</a>
-        <a href="/tools-and-forms.html">Tools &amp; Forms</a>
-        <a aria-current="page" href="/about-enginecore.html">About</a>
-        <a class="ec-review-link" href="/review.html">Start a Review</a>
+<body class="discover">
+  <a class="ec-skip" href="#main">Skip to content</a>
+  <header class="ec-top">
+    <div class="ec-wrap ec-head">
+      <a class="ec-word" href="/" aria-label="EngineCore home"><svg viewBox="0 0 36 40" fill="none" aria-hidden="true" width="36" height="40"><path d="M18 2 34 11v18L18 38 2 29V11z" stroke="#ff833e" stroke-width="3"/><path d="m18 11 8 4.5v9L18 29l-8-4.5v-9z" stroke="#fff6e8" stroke-width="2.5"/></svg>EngineCore</a>
+      <button class="ec-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span>Menu</span><i aria-hidden="true"></i></button>
+      <nav class="ec-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/fire-protection.html">Fire Protection</a>
+        <a href="/tools-and-forms.html">Tools &amp; forms</a>
+        <a href="/costs.html">Costs</a>
+        <a href="/#web-services">Services</a>
+        <a href="/about-enginecore.html" aria-current="page">About</a>
+        <a class="ec-small-access" href="https://workspace.enginecore.org/companies/apply">Request company access</a>
       </nav>
+      <div class="ec-accounts">
+        <a class="ec-login-link" href="https://workspace.enginecore.org/portal">Sign in <span aria-hidden="true">↗</span></a>
+        <a class="ec-request" href="https://workspace.enginecore.org/companies/apply">Request access</a>
+      </div>
     </div>
   </header>
-
-    <main id="top">
-        <section class="hero">
-            <div class="container hero-content">
-                <div class="eyebrow">Under Active Development</div>
-
-                <h1>ENGINECORE</h1>
-
-                <h2>Building Justified Trust</h2>
-
-                <p class="hero-description">
-                    EngineCore is a governance architecture for better
-                    decisions. It helps people and organizations evaluate
-                    evidence, expose reasoning, identify uncertainty,
-                    challenge conclusions, and preserve verified experience.
-                    <strong>
-                        Trust is earned one justified conclusion at a time.
-                    </strong>
-                </p>
-
-                <div class="actions">
-                    <a
-                        class="button button-primary"
-                        href="https://github.com/Dgull01/EngineCore/blob/main/FOUNDING_CHARTER.md"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Read the Founding Charter
-                    </a>
-
-                    <a
-                        class="button"
-                        href="https://github.com/Dgull01/EngineCore"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        View the Documentation
-                    </a>
-
-                    <a
-                        class="button"
-                        href="https://github.com/Dgull01/EngineCore"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        View on GitHub
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div class="container">
-                <div class="section-heading">
-                    <h2>What is EngineCore?</h2>
-
-                    <p>
-                        EngineCore governs the process by which information,
-                        experience, and intelligent reasoning become justified
-                        organizational knowledge.
-                    </p>
-                </div>
-
-                <div class="definition">
-                    <article class="panel">
-                        <h3>It does not ask for blind trust.</h3>
-
-                        <p>
-                            A conclusion should not be accepted merely because
-                            a person, organization, or intelligent system
-                            produced it. EngineCore is designed to make the
-                            supporting evidence, assumptions, reasoning,
-                            limitations, and confidence visible.
-                        </p>
-                    </article>
-
-                    <article class="panel">
-                        <h3>It strengthens human judgment.</h3>
-
-                        <p>
-                            EngineCore does not seek to replace experienced
-                            professionals. It helps preserve, examine, teach,
-                            challenge, and extend verified expertise while
-                            keeping final judgment accountable.
-                        </p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div class="container">
-                <div class="section-heading">
-                    <h2>Core Principles</h2>
-
-                    <p>
-                        Every future implementation is expected to remain
-                        accountable to the same governing foundation.
-                    </p>
-                </div>
-
-                <div class="principles">
-                    <article class="principle">
-                        <span class="principle-number">01</span>
-                        <h3>Evidence Before Assertion</h3>
-                        <p>
-                            Unknowns are identified rather than hidden behind
-                            manufactured certainty.
-                        </p>
-                    </article>
-
-                    <article class="principle">
-                        <span class="principle-number">02</span>
-                        <h3>Verification Before Certification</h3>
-                        <p>
-                            A conclusion cannot be represented as certified
-                            when the required verification has not occurred.
-                        </p>
-                    </article>
-
-                    <article class="principle">
-                        <span class="principle-number">03</span>
-                        <h3>Transparent Reasoning</h3>
-                        <p>
-                            The path from evidence to conclusion should remain
-                            understandable and independently reviewable.
-                        </p>
-                    </article>
-
-                    <article class="principle">
-                        <span class="principle-number">04</span>
-                        <h3>Qualified Challenge</h3>
-                        <p>
-                            Every conclusion remains open to evidence-supported
-                            dispute and accountable review.
-                        </p>
-                    </article>
-
-                    <article class="principle">
-                        <span class="principle-number">05</span>
-                        <h3>Verified Experience</h3>
-                        <p>
-                            Experience becomes institutional knowledge only
-                            after it survives documentation, evidence, and
-                            review.
-                        </p>
-                    </article>
-
-                    <article class="principle">
-                        <span class="principle-number">06</span>
-                        <h3>Continuous Improvement</h3>
-                        <p>
-                            Knowledge should improve without allowing the
-                            governing principles to drift.
-                        </p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div class="container statement">
-                <blockquote>
-                    “Once you know the governing principle, everything else
-                    falls into place.”
-                </blockquote>
-
-                <p>
-                    EngineCore is built from principles outward. Technology,
-                    models, applications, and industries may change. The
-                    governing process remains accountable to evidence,
-                    transparency, review, and integrity.
-                </p>
-            </div>
-        </section>
-
-        <section>
-            <div class="container">
-                <div class="section-heading">
-                    <h2>Explore the Project</h2>
-
-                    <p>
-                        Start with the plain-language overview, then go as deep
-                        into the governing architecture and implementation as
-                        you choose.
-                    </p>
-                </div>
-
-                <div class="path">
-                    <a class="path-step" href="#top">
-                        <span>01</span>
-                        <h3>Our approach</h3>
-                        <p>
-                            Understand the purpose of EngineCore in about
-                            thirty seconds.
-                        </p>
-                    </a>
-
-                    <a
-                        class="path-step"
-                        href="https://github.com/Dgull01/EngineCore/blob/main/FOUNDING_CHARTER.md"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <span>02</span>
-                        <h3>Founding Charter</h3>
-                        <p>
-                            Read the mission, North Star, commitments, and
-                            foundational principles.
-                        </p>
-                    </a>
-
-                    <a
-                        class="path-step"
-                        href="https://github.com/Dgull01/EngineCore"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <span>03</span>
-                        <h3>Documentation</h3>
-                        <p>
-                            Review governance, architecture, Active Scope,
-                            stress tests, and the roadmap.
-                        </p>
-                    </a>
-
-                    <a
-                        class="path-step"
-                        href="https://github.com/Dgull01/EngineCore"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <span>04</span>
-                        <h3>Implementation</h3>
-                        <p>
-                            Follow the public repository, engineering history,
-                            modules, and source code.
-                        </p>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div class="container closing">
-                <h2>Trust is not assumed.</h2>
-
-                <p>
-                    Trust is earned—one justified conclusion at a time.
-                </p>
-
-                <div class="standard">
-                    The Standard: Higher than yesterday.
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container footer-content">
-            <span>© 2026 EngineCore. All rights reserved.</span>
-            <span>Evidence. Transparency. Accountability.</span>
+  <main id="main">
+    <section class="band identity" id="top" aria-labelledby="about-title">
+      <div class="ec-wrap split">
+        <div>
+          <p class="eyebrow">Why EngineCore exists</p>
+          <h1 id="about-title">Better tools.<br>Lower costs.<br><em>A fighting chance.</em></h1>
+          <p class="lead">David Gull founded EngineCore after more than 20 years in field service. If the equipment is already on file, why should a technician start every inspection with a blank form?</p>
         </div>
-    <nav class="ec-footer-links" aria-label="More EngineCore pages"><a href="/tools-and-forms.html">Tools &amp; Forms</a><a href="https://workspace.enginecore.org/portal">Dashboard Login</a></nav></footer>
+        <img src="/assets/workbench-1260.webp" srcset="/assets/workbench-700.webp 700w, /assets/workbench-1260.webp 1260w" sizes="(max-width: 768px) 92vw, 44vw" width="1260" height="840" fetchpriority="high" alt="Illustration of a field sketch, measuring tools and a tablet on a workbench">
+      </div>
+    </section>
+    <section class="band graphite" aria-labelledby="trust-heading">
+      <div class="ec-wrap split top">
+        <div class="section-copy">
+          <p class="eyebrow">Justified trust</p>
+          <h2 id="trust-heading">Show the work behind the answer.</h2>
+          <p>Installers need the drawings. Technicians need the history. A service manager needs to know what changed, and the customer deserves to know why a repair is on the quote.</p>
+          <p>That experience shaped the software. The site keeps the observations and evidence together so someone else can check the work, challenge a conclusion or ask for what’s missing.</p>
+          <div class="actions"><a class="btn hot" href="/fire-protection.html#evidence">See a real workflow <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+        </div>
+        <div class="disclosures">
+          <details open><summary>Evidence before a conclusion</summary><p>A site photo can document an appliance position. A qualified reviewer still needs the approved drawing, applicable instructions and measurements before reaching a technical conclusion. <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=evidence">Review the Café finding</a>.</p></details>
+          <details><summary>A source you can check</summary><p>Trace an ODEK answer to a document, edition and section. Check applicability and keep unresolved questions visible. Human judgment, required inspections and the authority having jurisdiction still matter. <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=odek">Read a cited example</a>.</p></details>
+          <details><summary>A business that can keep supporting you</summary><p>Core software is free. EngineCore earns revenue from managed hosting, onboarding, support, websites and custom development. Compare costs and check what you can run independently before committing. <a href="/costs.html">Review the model</a>.</p></details>
+          <details><summary>The founding charter</summary><p>EngineCore’s principles cover traceable reasoning, verified experience, qualified challenges and continuous improvement. <a href="https://github.com/Dgull01/EngineCore/blob/main/FOUNDING_CHARTER.md">Read the founding charter</a> or <a href="https://github.com/Dgull01/EngineCore">visit the public project</a>.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="band light" id="measured" aria-labelledby="test-title">
+      <div class="ec-wrap">
+        <p class="eyebrow">Measured improvements · December 2026</p>
+        <h2 id="test-title">Count the steps we took out.</h2>
+        <p class="lead">A corridor with fifty similar lights shouldn’t mean typing the same make, model and location fifty times. In Field Mode the technician can reuse those details. Every fixture still gets its own results.</p>
+        <div class="measures">
+          <table>
+            <caption>FE Inspection · Scripted browser comparisons</caption>
+            <thead><tr><th scope="col">Task</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">50 similar lights <small>Text fields entered</small></th><td>150</td><td>3</td></tr>
+              <tr><th scope="row">50 similar lights <small>Modeled touches</small></th><td>650</td><td>210</td></tr>
+              <tr><th scope="row">10 previously recorded lights <small>Modeled touches</small></th><td>70</td><td>41</td></tr>
+              <tr><th scope="row">900 existing extinguisher visits <small>Modeled repetitive actions</small></th><td>4,500</td><td>2,705</td></tr>
+            </tbody>
+          </table>
+          <div class="method">
+            <h3>What the numbers mean</h3>
+            <p>These tests used fictional records. They measure software interactions. Field labor time was outside the tests. The ten existing lights took about the same time in automation despite the lower action count.</p>
+            <details><summary>How the tests worked</summary><div>
+              <p>On December 3, a browser set to tablet dimensions ran the same lighting tasks on both versions, starting in inventory. Each button or text field activation counted once and a native selection counted twice. Typing was counted separately. Scrolling, keyboard dismissal and physical testing were outside the count.</p>
+              <p>The December 14 extinguisher comparison used sets of 10, 50, 100, 250 and 500 existing visits per version. It counted repetitive actions, with two for a native selection, and checked the saved records. It was a separate test with a different workflow.</p>
+            </div></details>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="band" aria-labelledby="development-heading">
+      <div class="ec-wrap split top">
+        <div>
+          <p class="eyebrow">Still in development</p>
+          <h2 id="development-heading">What slows your crew down?</h2>
+          <p>Tell David which step gets in your way, what you need to see and how you work around it today. Please leave out private customer information.</p>
+          <a class="text-link" href="mailto:david.gull@enginecore.org?subject=EngineCore%20field%20feedback">Send field feedback <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <div class="disclosures">
+          <details><summary>Finding the right site</summary><p>WorkSpace lets an authorized team search by address, equipment or work order. A browser test used 500 fictional sites and 996 orders, including separate locations with the same name.</p></details>
+          <details><summary>Keeping an interrupted visit</summary><p>Open the inspection online first. Cached field work can continue through a connection loss. Pending changes wait to sync and conflicting edits need review. Keep the device and browser data intact until sync finishes. <a href="/tools-and-forms.html#semiannual">Read the offline limits</a>.</p></details>
+          <details><summary>Fewer accidental edits on a tablet</summary><p>Semi-Annual’s drawing controls distinguish placing a device from scrolling the page. Browser checks used touch layouts and sample reports. Physical tablet behavior can vary.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="ec-end">
+    <div class="ec-wrap">
+      <div class="ec-foot-main">
+        <div><a class="ec-word" href="/" aria-label="EngineCore home"><svg viewBox="0 0 36 40" fill="none" aria-hidden="true" width="36" height="40"><path d="M18 2 34 11v18L18 38 2 29V11z" stroke="#ff833e" stroke-width="3"/><path d="m18 11 8 4.5v9L18 29l-8-4.5v-9z" stroke="#fff6e8" stroke-width="2.5"/></svg>EngineCore</a><p>Field service software by David Gull.<br>Under active development.</p></div>
+        <nav aria-label="Explore EngineCore"><strong>Explore</strong>
+          <a href="/fire-protection.html">Fire Protection</a>
+          <a href="https://enginecore-cafe-production.up.railway.app/showcase/">EngineCore Café ↗</a>
+          <a href="/tools-and-forms.html">Tools &amp; forms</a>
+          <a href="/costs.html#calculator">Compare costs</a>
+          <a href="/costs.html#licensing">Licensing &amp; self-hosting</a>
+        </nav>
+        <nav aria-label="Services"><strong>Services</strong>
+          <a href="/site-compliance-review.html">Site Compliance Review</a>
+          <a href="/submittal-preparation.html">Submittal services</a>
+          <a href="/pipe-verification.html">Pipe verification</a>
+          <a href="/review.html">Start a review</a>
+          <a href="/#web-services">Websites &amp; hosting</a>
+        </nav>
+        <nav aria-label="Contact and access"><strong>Get in touch</strong>
+          <a href="/about-enginecore.html">About EngineCore</a>
+          <a href="/?topic=request-tool#request-demo">Request a custom tool</a>
+          <a href="mailto:david.gull@enginecore.org?subject=EngineCore%20feedback">Give feedback</a>
+          <a href="/#request-demo">Contact David</a>
+          <a href="https://workspace.enginecore.org/companies/apply">Request company access ↗</a>
+        </nav>
+      </div>
+      <div class="ec-colophon"><span>© 2026 David Gull</span><a href="mailto:david.gull@enginecore.org">david.gull@enginecore.org</a><a href="https://workspace.enginecore.org/portal">Dashboard login ↗</a></div>
+    </div>
+  </footer>
 </body>
 </html>
