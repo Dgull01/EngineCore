@@ -16,9 +16,9 @@
   <meta property="og:image:alt" content="Illustration of the EngineCore Café cooking line with a hood, griddle and fryer">
   <link rel="icon" href="/assets/mark.svg">
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/public.css?v=1">
+  <link rel="stylesheet" href="/assets/public.css?v=3">
   <link rel="stylesheet" href="/assets/fire.css?v=1">
-  <script src="/assets/public.js?v=1" defer></script>
+  <script src="/assets/public.js?v=3" defer></script>
   <script src="/assets/kitchen.js?v=1" defer></script>
 </head>
 <body class="discover">
@@ -26,7 +26,9 @@
   <header class="ec-top">
     <div class="ec-wrap ec-head">
       <a class="ec-word" href="/" aria-label="EngineCore home"><svg viewBox="0 0 36 40" fill="none" aria-hidden="true" width="36" height="40"><path d="M18 2 34 11v18L18 38 2 29V11z" stroke="#ff833e" stroke-width="3"/><path d="m18 11 8 4.5v9L18 29l-8-4.5v-9z" stroke="#fff6e8" stroke-width="2.5"/></svg>EngineCore</a>
-      <button class="ec-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span>Menu</span><i aria-hidden="true"></i></button>
+      <details class="ec-menu">
+        <summary class="ec-toggle" aria-controls="main-nav"><span class="menu-show">Menu</span><span class="menu-close">Close</span><i aria-hidden="true"></i></summary>
+      </details>
       <nav class="ec-nav" id="main-nav" aria-label="Main navigation">
         <a href="/fire-protection.html" aria-current="page">Fire Protection</a>
         <a href="/tools-and-forms.html">Tools &amp; forms</a>

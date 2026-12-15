@@ -9,7 +9,7 @@ const cafe = 'https://enginecore-cafe-production.up.railway.app/showcase/';
 const apply = 'https://workspace.enginecore.org/companies/apply';
 assert.ok(/^http:\/\/127\.0\.0\.1:\d+$/.test(origin) || origin === 'https://enginecore.org');
 fs.mkdirSync(folder, { recursive: true });
-const receipts = [];
+const receipts = [], noScriptRoutes = [];
 
 async function experience(browser, width, height) {
   const mobile = width < 1200;
@@ -245,18 +245,31 @@ async function experience(browser, width, height) {
  const browser=engine==='chrome'?await chromium.launch({channel:'chrome'}):await ({webkit,firefox})[engine].launch();
  try{
    for (const [width,height] of [[1440,960],[390,844],[820,1180],[1180,820]]) await experience(browser,width,height);
-   const page=await browser.newPage({javaScriptEnabled:false,viewport:{width:375,height:812}});
-   for(const key of ['/','/fire-protection.html','/tools-and-forms.html','/costs.html','/submittal-preparation.html']){
+   const page=await browser.newPage({javaScriptEnabled:false,viewport:{width:375,height:812},hasTouch:true,isMobile:engine!=='firefox'});
+   page.setDefaultTimeout(9000);
+   for(const key of ['/','/fire-protection.html','/tools-and-forms.html','/costs.html','/about-enginecore.html',
+                     '/hvac.html','/fire-alarm.html','/submittal-preparation.html','/review.html',
+                     '/site-compliance-review.html','/pipe-verification.html']){
      await page.goto(origin+key);
-     assert(await page.locator('#main-nav').isVisible());
+     assert(!(await page.locator('#main-nav').isVisible()));
+     const toggle=page.locator('.ec-toggle');
+     await toggle.tap();
+     assert(await page.locator('#main-nav').isVisible(),key+' menu');
+     await toggle.tap();
+     assert(!(await page.locator('#main-nav').isVisible()),key+' close');
      assert(await page.locator('a[href^="'+cafe+'"]').first().isVisible());
-     if(key.includes('fire-')) assert.equal(await page.locator('.role-panel:visible').count(),6);
+     if(key.includes('fire-protection')) assert.equal(await page.locator('.role-panel:visible').count(),6);
      if(key.includes('costs')) assert(await page.locator('#calc-fallback').isVisible());
      if(key.includes('submittal')) assert.equal(await page.locator('.trace-records p:visible').count(),5);
+     const next=key==='/fire-protection.html'?'/tools-and-forms.html':'/fire-protection.html';
+     await toggle.tap();
+     await page.locator('#main-nav a[href="'+next+'"]').tap();
+     await page.waitForURL(origin+next);
+     noScriptRoutes.push(key);
    }
    console.log('No-script routes and calculator explanation passed');
  }finally{
-   fs.writeFileSync(path.join(folder,'journeys-'+engine+'.json'),JSON.stringify({origin,engine,time:new Date(),receipts},null,2));
+   fs.writeFileSync(path.join(folder,'journeys-'+engine+'.json'),JSON.stringify({origin,engine,time:new Date(),receipts,noScriptRoutes},null,2));
    await browser.close();
  }
 })().catch(e=>{console.error(e);process.exitCode=1});

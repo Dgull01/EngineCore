@@ -32,7 +32,10 @@
 .ec-nav,.ec-accounts{font-size:.95rem;font-weight:550;gap:clamp(1.2rem,2.35vw,2.65rem)}
 .ec-nav{color:#dddedb}
 .ec-nav a,.ec-login-link,.ec-request{display:inline-flex;align-items:center;min-height:2.8rem}
-.ec-nav .ec-small-access,.ec-toggle{display:none}
+.ec-nav .ec-small-access,.ec-menu{display:none}
+.ec-menu .ec-toggle{cursor:pointer;list-style:none}
+.ec-menu .ec-toggle::-webkit-details-marker{display:none}
+.ec-menu[open] .menu-show,.ec-menu:not([open]) .menu-close{display:none}
 .ec-accounts{gap:1.5rem}
 .ec-login-link{gap:.4rem}
 .ec-login-link span{color:var(--orange)}
@@ -55,13 +58,17 @@
   .ec-head{min-height:4.25rem;flex-wrap:wrap;gap:.75rem}
   .ec-head>.ec-word{margin-right:auto}
   .ec-accounts{margin-left:auto}
-  .ec-toggle{display:flex;align-items:center;gap:.65rem;background:transparent;color:inherit;font:550 .94rem/1 var(--ec-font);border:0;order:3;padding:.75rem 0 .75rem .6rem;min-height:2.8rem}
+  .ec-menu{display:block;order:3}
+  .ec-nav{display:none}
+  .ec-menu[open]+.ec-nav{display:flex}
+  /* WebKit can miss the sibling invalidation when scripts are disabled. */
+  .ec-head:has(.ec-menu[open]) .ec-nav{display:flex}
+  .ec-menu .ec-toggle{display:flex;align-items:center;gap:.65rem;background:transparent;color:inherit;font:550 .94rem/1 var(--ec-font);border:0;order:3;padding:.75rem 0 .75rem .6rem;min-height:2.8rem}
   .ec-toggle i{display:block;width:1.25rem;height:.56rem;border-block:2px solid}
-  .ec-toggle[aria-expanded="true"] i{border-color:var(--orange)}
+  .ec-menu[open] .ec-toggle i{border-color:var(--orange)}
   .ec-nav{flex-basis:100%;order:4;align-items:stretch;gap:0;flex-direction:column;padding:0 0 1rem;font-size:1rem}
   .ec-nav a,.ec-nav .ec-small-access{display:flex;border-top:1px solid var(--hair);padding:.7rem .1rem}
   .ec-request{display:none}
-  .ec-head:has(.ec-toggle[hidden]){padding-top:.6rem}
   .ec-foot-main{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ec-foot-main>div{grid-column:1/-1}
 }
@@ -105,7 +112,7 @@
 .discover img{display:block;max-width:100%;height:auto}
 .ico{flex:none;width:1.25rem;height:1.25rem;vertical-align:middle}
 .discover button,.discover input,.discover select,.discover textarea{font:inherit;color:inherit}
-.discover button,.discover summary{cursor:pointer}
+.discover button,.discover main summary{cursor:pointer}
 .discover .actions,.route-links{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-top:1.85rem}
 .discover .btn,.discover .inquiry-submit,.discover .tools-button,.discover .text-link,.measurement a,.route-links a{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;letter-spacing:-.008em;text-decoration:none;font-size:1rem;line-height:1.25;font-weight:625;min-height:2.75rem}
 .discover .btn,.discover .inquiry-submit,.discover .tools-button{padding:.94rem 1.3rem;border:1px solid transparent;border-radius:.38rem;min-height:3.3rem}
@@ -139,11 +146,11 @@
 .rows>a .ico:first-child{width:1.55rem;height:1.55rem;margin-right:.55rem}
 .rows>a .ico:last-child,.services-list>a .ico:last-child{width:1.3rem}
 .services-list>a .ico:last-child{margin-left:auto}
-.rows>a:is(:hover,:focus-visible) strong,.discover summary:hover,.disclosures details[open]>summary,.rows details[open]>summary{color:var(--accent)}
-.discover summary{list-style:none;font-size:1.15rem;font-weight:600;line-height:1.4;display:flex;align-items:center;gap:1rem;justify-content:space-between}
-.discover summary::-webkit-details-marker{display:none}
-.discover summary::after{content:"+";font:400 1.65rem/1 var(--ec-font);color:var(--accent);width:1.3rem;flex:none;text-align:center}
-.discover details[open]>summary::after{content:"−"}
+.rows>a:is(:hover,:focus-visible) strong,.discover main summary:hover,.disclosures details[open]>summary,.rows details[open]>summary{color:var(--accent)}
+.discover main summary{list-style:none;font-size:1.15rem;font-weight:600;line-height:1.4;display:flex;align-items:center;gap:1rem;justify-content:space-between}
+.discover main summary::-webkit-details-marker{display:none}
+.discover main summary::after{content:"+";font:400 1.65rem/1 var(--ec-font);color:var(--accent);width:1.3rem;flex:none;text-align:center}
+.discover main details[open]>summary::after{content:"−"}
 .discover details>div:last-child,.discover details>p:last-child{padding-bottom:1.5rem}
 .route-links{gap:.6rem 1.6rem;margin-top:.7rem}
 .ledger>div{display:flex;align-items:baseline;gap:1.15rem;justify-content:space-between;padding:1.7rem 0}
@@ -156,7 +163,14 @@
 /* Homepage */
 .home-hero{position:relative;isolation:isolate;background:#10100f;overflow:hidden}
 .discover .field-photo,.home-hero::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 7%;z-index:-2}
-.home-hero::after{content:"";z-index:-1;background:linear-gradient(90deg,#0f1010f2,#101010b0 34%,transparent 67%),linear-gradient(0deg,#090a0abe,transparent 26%)}
+.home-hero::after{content:"";z-index:-1;background:linear-gradient(90deg,#10100ff2,#10100fbb 34%,#10100fae 49%,transparent 67%),linear-gradient(0deg,#090a0abe,transparent 26%)}
+/* Keep the technician and tablet in frame on ultrawide displays. */
+@media(min-width:115rem){
+  .discover .field-photo,.home-hero::after{
+    width:115rem;margin-inline:auto;
+    mask-image:linear-gradient(90deg,transparent,black 14%,black 89%,transparent)
+  }
+}
 .hero-content{position:relative;display:flex;align-items:center;min-height:clamp(36rem,46.2vw,48rem);padding-block:4.75rem}
 .hero-writing{max-width:58%}
 .discover .home-hero .eyebrow{margin-bottom:1.5rem}
@@ -295,7 +309,7 @@
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 @media print{
-  .ec-toggle,.ec-nav,.ec-accounts,.ec-end,.ec-skip,.field-photo,.photo-link{display:none!important}
+  .ec-menu,.ec-nav,.ec-accounts,.ec-end,.ec-skip,.field-photo,.photo-link{display:none!important}
   .ec-wrap{width:100%}
   .ec-top,.discover,.discover .band{background:white;color:black;--mist:#333;--muted:#333;--accent:#333}
   .home-hero::after{display:none}
