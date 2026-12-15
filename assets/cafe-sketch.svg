@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title">
+  <title id="title">Fictional equipment layout comparison for EngineCore Café. The current position of the fryer is to the right of its recorded position.</title>
+  <defs>
+    <pattern id="paper" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32V0h32" fill="none" stroke="#434848"/></pattern>
+    <pattern id="baffles" width="17" height="22" patternUnits="userSpaceOnUse"><path d="m3 0 8 22" stroke="#b6c0bd" stroke-width="2"/></pattern>
+  </defs>
+  <rect width="900" height="600" rx="6" fill="#1b1f1f"/>
+  <rect x="18" y="18" width="864" height="564" fill="url(#paper)" stroke="#626967"/>
+  <g stroke="#d1dbd6" stroke-width="3" fill="#222626" stroke-linejoin="round">
+    <path d="M92 165v-47h716v47l-25 37H117z"/>
+    <path d="M92 165h716l-25 37H117z" fill="url(#baffles)"/>
+    <path d="M110 204v278h690V204M82 482h735" fill="none" stroke-width="1.4"/>
+    <path d="M170 393v87h9v-87m243 0v87h9v-87m-265 46h263v7H166z"/>
+    <path d="M162 346h280v52H162zm3-1v-34l12-23h252l12 23v34m-276-28h276"/>
+    <circle cx="222" cy="373" r="10"/><circle cx="302" cy="373" r="10"/><circle cx="382" cy="373" r="10"/>
+    <path d="M483 280h172v187H483z" fill="none" stroke="#f6f5ef" stroke-width="4" stroke-dasharray="10 9"/>
+    <g stroke="#ff934c" stroke-width="4">
+      <path d="M573 345h172v122H573zm0-2v-63h172v63m-172 15h172m-77 20h-23M590 467v13m138-13v13" fill="#332a24" fill-opacity=".7"/>
+      <path d="m595 303 7 27h43l6-27m14 0 8 27h42l6-27m-103 1v-16m74 16v-16M502 241h135l-13-12m13 12-13 12" fill="none"/>
+    </g>
+  </g>
+  <g fill="#edf1ed" font-family="Arial,sans-serif" font-size="28">
+    <text x="52" y="74">E-01 · Rev A · Sheet 1</text><text x="848" y="74" text-anchor="end">Illustration</text>
+    <text x="450" y="151" text-anchor="middle">H-1  /  Hood</text>
+    <text x="300" y="265" text-anchor="middle">G-1  /  Griddle</text><text x="658" y="421" text-anchor="middle" fill="#ffb27e">F-1  /  Fryer</text>
+    <path d="M62 541h68" stroke="#edf1ed" stroke-width="4" stroke-dasharray="9 6"/>
+    <text x="146" y="550">Recorded position</text>
+    <path d="M469 541h68" stroke="#ff934c" stroke-width="4"/>
+    <text x="553" y="550">Visit observation</text>
+  </g>
+</svg>

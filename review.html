@@ -4,44 +4,60 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Request an independent audit of your fire-suppression provider’s work, a second opinion on deficiencies or repair quotes, or a submittal technical review.">
-  <meta name="theme-color" content="#0A1B26">
+  <meta name="theme-color" content="#101111">
   <title>Start a Review | EngineCore</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/review.css">
-  <link rel="stylesheet" href="/portal.css?v=20261024-free-tools">
+  <link rel="canonical" href="https://enginecore.org/review.html">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Start a Review | EngineCore">
+  <meta property="og:description" content="Request an independent audit of your fire-suppression provider’s work, a second opinion on deficiencies or repair quotes, or a submittal technical review.">
+  <meta property="og:url" content="https://enginecore.org/review.html">
+  <meta property="og:image" content="https://enginecore.org/assets/workbench-1260.webp">
+  <meta property="og:image:alt" content="Illustration of a kitchen equipment drawing with measuring tools on a workbench">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/assets/public.css?v=1">
+  <link rel="stylesheet" href="/assets/service.css?v=1">
+  <script src="/assets/public.js?v=1" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#review-form">Skip to the review form</a>
-
-    <header class="ec-header">
-    <div class="ec-shell">
-      <div class="ec-masthead">
-        <a class="ec-brand" href="/" aria-label="EngineCore home"><svg viewBox="0 0 31 35" aria-hidden="true"><path d="M15.5 2 29 9.5v16L15.5 33 2 25.5v-16z" fill="none" stroke="#e7854c" stroke-width="1.8"/><path d="m15.5 10 7 4v8l-7 4-7-4v-8z" fill="none" stroke="#d8e7ef" stroke-width="1.6"/></svg><span>EngineCore<small>Evidence. Fieldwork. Clear decisions.</small></span></a>
-        <div class="ec-account"><span class="ec-account-note">Your account.<br>Your working tools.</span><a class="ec-login" href="https://workspace.enginecore.org/portal"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>Dashboard Login <span aria-hidden="true">↗</span></a></div>
-      </div>
-      <nav class="ec-nav" aria-label="Main navigation">
-        <a href="/#services">Services</a>
-        <a href="/site-compliance-review.html">Site Review</a>
-        <a href="/submittal-preparation.html">Submittals</a>
-        <a href="/pipe-verification.html">Pipe Verification</a>
-        <a href="/tools-and-forms.html">Tools &amp; Forms</a>
+<body class="service-page">
+  <a class="ec-skip" href="#main">Skip to content</a>
+  <header class="ec-top">
+    <div class="ec-wrap ec-head">
+      <a class="ec-word" href="/" aria-label="EngineCore home"><svg viewBox="0 0 36 40" fill="none" aria-hidden="true" width="36" height="40"><path d="M18 2 34 11v18L18 38 2 29V11z" stroke="#ff833e" stroke-width="3"/><path d="m18 11 8 4.5v9L18 29l-8-4.5v-9z" stroke="#fff6e8" stroke-width="2.5"/></svg>EngineCore</a>
+      <button class="ec-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span>Menu</span><i aria-hidden="true"></i></button>
+      <nav class="ec-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/fire-protection.html">Fire Protection</a>
+        <a href="/tools-and-forms.html">Tools &amp; forms</a>
+        <a href="/costs.html">Costs</a>
+        <a href="/#web-services">Services</a>
         <a href="/about-enginecore.html">About</a>
-        <a aria-current="page" class="ec-review-link" href="/review.html">Start a Review</a>
+        <a class="ec-small-access" href="https://workspace.enginecore.org/companies/apply">Request company access</a>
       </nav>
+      <div class="ec-accounts">
+        <a class="ec-login-link" href="https://workspace.enginecore.org/portal">Sign in <span aria-hidden="true">↗</span></a>
+        <a class="ec-request" href="https://workspace.enginecore.org/companies/apply">Request access</a>
+      </div>
     </div>
   </header>
-
-  <main>
+  <nav class="service-bar" aria-label="Technical services">
+    <div class="ec-wrap">
+      <a href="/site-compliance-review.html">Site review</a>
+      <a href="/submittal-preparation.html">Submittals</a>
+      <a href="/pipe-verification.html">Pipe verification</a>
+      <a href="/review.html" aria-current="page">Start a review</a>
+    </div>
+  </nav>
+  <main id="main">
     <section class="review-hero">
       <div class="shell review-hero-in">
         <div>
           <span class="tag hero-eyebrow">Independent fire-protection review</span>
-          <h1>Bring us the site or project.</h1>
+          <h1>Request a technical review.</h1>
           <p>Choose the review you need and tell us what prompted it. Send a service report, deficiency list, repair quote, site photos, or submittal documents. A short description is enough to start.</p>
         </div>
-        <div class="hero-status" aria-label="Review service summary">
+        <div class="hero-status" role="status" aria-label="Review service summary">
           <div><span class="tag">Selected review</span><strong id="selected-review-price">$99 · submittal technical review</strong></div>
           <div><span class="tag">Next step</span><strong id="selected-review-next">Scope confirmed before work begins</strong></div>
           <div><span class="tag">Payment today</span><strong>Not collected here</strong></div>
@@ -54,13 +70,27 @@
         <div class="section-head">
           <span class="tag">Start a review</span>
           <h2>Tell us what needs a second set of eyes.</h2>
-          <p>Your email and a short description are the only required project details. Add files and everything else you have; missing information can follow.</p>
+          <p>Choose a service, enter your email and explain your question. Files are optional. Confirm your authorization before sending.</p>
         </div>
 
-        <form id="commercial-review-form" novalidate>
+        <noscript><p>JavaScript is required for secure intake. Please <a href="mailto:david.gull@enginecore.org">contact David</a> for assistance.</p></noscript>
+        <form id="commercial-review-form" method="post" novalidate>
+          <section class="panel" aria-labelledby="request-title">
+            <div class="panel-head"><div><span class="step-no">01</span><h3 id="request-title">Your request</h3></div><span class="limit">Two required fields</span></div>
+            <div class="field-grid">
+              <label class="field full"><span>Review service</span><select name="reviewService" id="review-service"><option value="submittal">Submittal Technical Review · $99</option><option value="site-compliance">Site Compliance Review · by request</option></select></label>
+              <label class="field"><span>Email <b>Required</b></span><input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required></label>
+              <label class="field"><span>Contact name</span><input name="contactName" type="text" autocomplete="name" maxlength="160" placeholder="Your name"></label>
+              <label class="field full"><span>What do you need reviewed? <b>Required</b></span><textarea name="reviewRequest" rows="5" maxlength="4500" placeholder="Tell us about your provider’s findings, a repair quote, a compliance concern, or submittal comments. For a multi-store audit, include the number of locations." required></textarea></label>
+              <label class="field"><span>Company</span><input name="companyName" type="text" autocomplete="organization" maxlength="160"></label>
+              <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Optional"></label>
+              <fieldset class="request-options"><legend>Optional piping scope</legend><label class="check-row"><input name="pipeVerification" type="checkbox"><span>I want a quote for measured isometric pipe verification.</span></label><label class="check-row"><input name="repairIsometric" type="checkbox"><span>I want a separate proposed repair isometric with tags and a parts list.</span></label><p>These services are quoted after the system and field measurements are reviewed.</p></fieldset>
+            </div>
+          </section>
+
           <section class="panel upload-panel" aria-labelledby="documents-title">
             <div class="panel-head">
-              <div><span class="step-no">01</span><h3 id="documents-title">Project documents</h3></div>
+              <div><span class="step-no">02</span><h3 id="documents-title">Project documents · Optional</h3></div>
               <span class="limit">PDF, PNG or JPEG · 250 MB each · 500 MB total</span>
             </div>
             <p class="panel-copy">Choose the closest category. You may add more than one file to any slot, and no particular file is required to submit.</p>
@@ -104,19 +134,6 @@
             </div>
           </section>
 
-          <section class="panel" aria-labelledby="request-title">
-            <div class="panel-head"><div><span class="step-no">02</span><h3 id="request-title">Your request</h3></div><span class="limit">Two required fields</span></div>
-            <div class="field-grid">
-              <label class="field full"><span>Review service</span><select name="reviewService" id="review-service"><option value="submittal">Submittal Technical Review · $99</option><option value="site-compliance">Site Compliance Review · by request</option></select></label>
-              <label class="field"><span>Email <b>Required</b></span><input name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required></label>
-              <label class="field"><span>Contact name</span><input name="contactName" type="text" autocomplete="name" maxlength="160" placeholder="Your name"></label>
-              <label class="field full"><span>What do you need reviewed? <b>Required</b></span><textarea name="reviewRequest" rows="5" maxlength="4500" placeholder="Tell us about your provider’s findings, a repair quote, a compliance concern, or submittal comments. For a multi-store audit, include the number of locations." required></textarea></label>
-              <label class="field"><span>Company</span><input name="companyName" type="text" autocomplete="organization" maxlength="160"></label>
-              <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Optional"></label>
-              <fieldset class="request-options"><legend>Optional piping scope</legend><label class="check-row"><input name="pipeVerification" type="checkbox"><span>I want a quote for measured isometric pipe verification.</span></label><label class="check-row"><input name="repairIsometric" type="checkbox"><span>I want a separate proposed repair isometric with tags and a parts list.</span></label><p>These services are quoted after the system and field measurements are reviewed.</p></fieldset>
-            </div>
-          </section>
-
           <section class="panel" aria-labelledby="project-title">
             <div class="panel-head"><div><span class="step-no">03</span><h3 id="project-title">Project details</h3></div><span class="limit">Add whatever you know</span></div>
             <div class="field-grid">
@@ -147,7 +164,7 @@
 
           <section class="submit-panel" id="submit-panel">
             <div class="readiness"><span class="tag">Submission check</span><strong id="readiness-title">Add your email and review question</strong><p id="readiness-copy">Files and project details are optional.</p><div class="meter"><span id="readiness-meter"></span></div></div>
-            <button class="btn btn-flame" id="submit-review" type="submit"><span>Submit review request</span><b aria-hidden="true">→</b></button>
+            <button class="btn btn-flame" id="submit-review" type="submit" disabled><span>Submit review request</span><b aria-hidden="true">→</b></button>
             <p class="payment-copy" id="payment-copy">No payment is collected on this screen. EngineCore will confirm scope and arrange payment before work begins.</p>
             <p class="form-message" id="form-message" role="alert" aria-live="polite"></p>
             <div class="progress" id="upload-progress" hidden><div><span id="progress-label">Preparing secure intake…</span><strong id="progress-percent">0%</strong></div><progress id="progress-meter" max="100" value="0"></progress></div>
@@ -171,8 +188,38 @@
       </section>
     </section>
   </main>
-
-  <footer class="foot"><div class="shell foot-in"><a class="mark" href="/">EngineCore</a><p>Independent system audits, repair second opinions, and submittal preparation.</p><small>A Site Compliance Review does not replace required semiannual inspection, testing, maintenance, or certification. EngineCore does not seal drawings, perform installation, pull permits, or guarantee approval by an authority having jurisdiction.</small></div><nav class="ec-footer-links" aria-label="More EngineCore pages"><a href="/tools-and-forms.html">Tools &amp; Forms</a><a href="https://workspace.enginecore.org/portal">Dashboard Login</a></nav></footer>
-  <script src="/commercial-review.js?v=20261024-request-only" defer></script>
+  <div class="ec-legal" role="region" aria-label="Service scope and limits">
+    <div class="ec-wrap"><p>A Site Compliance Review does not replace required semiannual inspection, testing, maintenance, or certification. EngineCore does not seal drawings, perform installation, pull permits, or guarantee approval by an authority having jurisdiction.</p></div>
+  </div>
+  <footer class="ec-end">
+    <div class="ec-wrap">
+      <div class="ec-foot-main">
+        <div><a class="ec-word" href="/" aria-label="EngineCore home"><svg viewBox="0 0 36 40" fill="none" aria-hidden="true" width="36" height="40"><path d="M18 2 34 11v18L18 38 2 29V11z" stroke="#ff833e" stroke-width="3"/><path d="m18 11 8 4.5v9L18 29l-8-4.5v-9z" stroke="#fff6e8" stroke-width="2.5"/></svg>EngineCore</a><p>Field service software by David Gull.<br>Under active development.</p></div>
+        <nav aria-label="Explore EngineCore"><strong>Explore</strong>
+          <a href="/fire-protection.html">Fire Protection</a>
+          <a href="https://enginecore-cafe-production.up.railway.app/showcase/">EngineCore Café ↗</a>
+          <a href="/tools-and-forms.html">Tools &amp; forms</a>
+          <a href="/costs.html#calculator">Compare costs</a>
+          <a href="/costs.html#licensing">Licensing &amp; self-hosting</a>
+        </nav>
+        <nav aria-label="Services"><strong>Services</strong>
+          <a href="/site-compliance-review.html">Site Compliance Review</a>
+          <a href="/submittal-preparation.html">Submittal services</a>
+          <a href="/pipe-verification.html">Pipe verification</a>
+          <a href="/review.html">Start a review</a>
+          <a href="/#web-services">Websites &amp; hosting</a>
+        </nav>
+        <nav aria-label="Contact and access"><strong>Get in touch</strong>
+          <a href="/about-enginecore.html">About EngineCore</a>
+          <a href="/?topic=request-tool#request-demo">Request a custom tool</a>
+          <a href="mailto:david.gull@enginecore.org?subject=EngineCore%20feedback">Give feedback</a>
+          <a href="/#request-demo">Contact David</a>
+          <a href="https://workspace.enginecore.org/companies/apply">Request company access ↗</a>
+        </nav>
+      </div>
+      <div class="ec-colophon"><span>© 2026 David Gull</span><a href="mailto:david.gull@enginecore.org">david.gull@enginecore.org</a><a href="https://workspace.enginecore.org/portal">Dashboard login ↗</a></div>
+    </div>
+  </footer>
+  <script src="/commercial-review.js?v=20261215" defer></script>
 </body>
 </html>

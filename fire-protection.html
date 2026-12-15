@@ -4,59 +4,96 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#0b202c">
-  <meta name="description" content="Try EngineCore’s free fire protection software at a fictional restaurant. Open a site, record an inspection finding and follow it through to a repair proposal.">
+  <meta name="theme-color" content="#111212">
+  <title>Fire Protection Software &amp; Interactive Café Demo | EngineCore</title>
+  <meta name="description" content="Inspect a fictional kitchen, open System Builder, follow the finding into a proposal and check the evidence. Explore EngineCore Café without registration.">
   <link rel="canonical" href="https://enginecore.org/fire-protection.html">
-  <link rel="stylesheet" href="/fire-showcase.css">
-  <title>Fire Protection Software &amp; Live Demo | EngineCore</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fire Protection Software &amp; Interactive Café Demo | EngineCore">
+  <meta property="og:description" content="Inspect a fictional kitchen, open System Builder, follow the finding into a proposal and check the evidence. Explore EngineCore Café without registration.">
+  <meta property="og:url" content="https://enginecore.org/fire-protection.html">
+  <meta property="og:image" content="https://enginecore.org/assets/kitchen-1536.webp">
+  <meta property="og:image:alt" content="Illustration of the EngineCore Café cooking line with a hood, griddle and fryer">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/public.css?v=1">
+  <link rel="stylesheet" href="/assets/fire.css?v=1">
+  <script src="/assets/public.js?v=1" defer></script>
+  <script src="/assets/kitchen.js?v=1" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead">
-    <div class="wrap masthead-inner">
-      <a class="brand" href="/" aria-label="EngineCore home">
-        <svg viewBox="0 0 31 35" width="31" height="35" aria-hidden="true"><path d="M15.5 2 29 9.5v16L15.5 33 2 25.5v-16z" fill="none" stroke="#ed945e" stroke-width="1.8"/><path d="m15.5 10 7 4v8l-7 4-7-4v-8z" fill="none" stroke="#d8e7ef" stroke-width="1.6"/></svg>
-        <span>EngineCore</span>
-      </a>
-      <nav class="masthead-nav" aria-label="Main navigation">
-        <a href="#free-tools">The workflow</a>
-        <a href="#community-hosting">Hosting &amp; services</a>
+<body class="discover">
+  <a class="ec-skip" href="#main">Skip to content</a>
+  <header class="ec-top">
+    <div class="ec-wrap ec-head">
+      <a class="ec-word" href="/" aria-label="EngineCore home"><svg viewBox="0 0 36 40" fill="none" aria-hidden="true" width="36" height="40"><path d="M18 2 34 11v18L18 38 2 29V11z" stroke="#ff833e" stroke-width="3"/><path d="m18 11 8 4.5v9L18 29l-8-4.5v-9z" stroke="#fff6e8" stroke-width="2.5"/></svg>EngineCore</a>
+      <button class="ec-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span>Menu</span><i aria-hidden="true"></i></button>
+      <nav class="ec-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/fire-protection.html" aria-current="page">Fire Protection</a>
         <a href="/tools-and-forms.html">Tools &amp; forms</a>
+        <a href="/costs.html">Costs</a>
+        <a href="/#web-services">Services</a>
+        <a href="/about-enginecore.html">About</a>
+        <a class="ec-small-access" href="https://workspace.enginecore.org/companies/apply">Request company access</a>
       </nav>
-      <a class="dashboard" href="https://workspace.enginecore.org/portal">Dashboard login</a>
+      <div class="ec-accounts">
+        <a class="ec-login-link" href="https://workspace.enginecore.org/portal">Sign in <span aria-hidden="true">↗</span></a>
+        <a class="ec-request" href="https://workspace.enginecore.org/companies/apply">Request access</a>
+      </div>
     </div>
   </header>
-
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="kicker">Fire protection software</p>
-          <h1 id="hero-title">Your company.<br>Your workflow.<br><em>One WorkSpace.</em></h1>
-          <p class="intro">Open a restaurant’s site record, tap a device into its kitchen hood layout, and follow an inspection finding into a repair proposal.</p>
+      <div class="ec-wrap kitchen-hero">
+        <div class="kitchen-intro">
+          <p class="eyebrow">Fire protection software</p>
+          <h1 id="hero-title">The fryer moved.<br><em>Now what?</em></h1>
+          <p class="lead">Walk into EngineCore Café. Compare today’s kitchen with the site drawing, record what changed and show the customer why it needs a closer look.</p>
           <div class="actions">
-            <a class="button primary" href="https://enginecore-cafe-production.up.railway.app/showcase/">Enter the Live Demo</a>
-            <a class="button secondary" href="https://workspace.enginecore.org/companies/apply">Request Company Access</a>
+            <a class="btn hot" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=site&amp;guide=1">Start a guided visit <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a class="btn outline" href="#free-tools">Choose your role <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
           </div>
-          <p class="access-note">No sign-up to try it. Core software is free. <a href="#community-hosting">Hosting and optional services</a> are quoted separately.</p>
+          <p class="micro">Fictional records. No registration. <a href="https://enginecore-cafe-production.up.railway.app/showcase/">Explore freely</a>.</p>
         </div>
-        <figure class="featured-site">
-          <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=site" aria-label="Open the fictional EngineCore Café site record">
-            <img src="/showcase/media/site.webp" width="1200" height="850" fetchpriority="high" alt="EngineCore Café site record in WorkSpace">
-          </a>
-          <figcaption><strong>EngineCore Café</strong><span>WorkSpace · Fictional site</span></figcaption>
+        <figure id="kitchen" class="kitchen" aria-label="Interactive kitchen and related Café tools">
+          <div class="view-switch" hidden>
+            <span class="tiny-label">EngineCore Café</span>
+            <div role="group" aria-label="Compare kitchen views">
+              <button type="button" data-scene="today" aria-pressed="true"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-5 9 5v10l-9 5-9-5zm0 0 9 5 9-5m-9 5v10"/></svg> Kitchen</button>
+              <button type="button" data-scene="drawing" aria-pressed="false"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg> Sketch</button>
+            </div>
+          </div>
+          <div class="stage" id="today">
+            <img class="kitchen-image" src="/assets/kitchen-1536.webp" srcset="/assets/kitchen-768.webp 768w, /assets/kitchen-1536.webp 1536w" sizes="(max-width: 960px) 92vw, 50vw" width="1536" height="1024" fetchpriority="high" alt="Illustration of the Café cook line with griddle G-1, fryer F-1, hood H-1, extinguisher and light. Select a marker to explore a tool.">
+            <a class="pin pin-hood" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=system-builder" aria-label="Hood H-1 · System Builder" data-pin="hood" data-tool="System Builder" data-caption="Place a device on the hood layout and save it with the inspection." data-action="Open System Builder"><span><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><b aria-hidden="true">Hood H-1</b></a>
+            <a class="pin pin-griddle" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=inspection" aria-label="Griddle G-1 · Semi-Annual Inspection" data-pin="griddle" data-tool="Semi-Annual Inspection" data-caption="Check the appliance lineup against the last recorded layout." data-action="Try the inspection"><span><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><b aria-hidden="true">Griddle G-1</b></a>
+            <a class="pin pin-fryer" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=finding" aria-label="Fryer F-1 · Inspection finding" data-pin="fryer" data-tool="Inspection finding" data-caption="Record the change in position and attach the Café photo for review." data-action="Document the finding"><span><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><b aria-hidden="true">Fryer F-1</b></a>
+            <a class="pin pin-unit" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=extinguishers" aria-label="Fire extinguisher · FE Inspection" data-pin="unit" data-tool="FE Inspection" data-caption="Find a tagged unit on the floor plan and enter a sample observation." data-action="Open the floor plan"><span><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><b aria-hidden="true">Fire extinguisher</b></a>
+            <a class="pin pin-light" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=lighting" aria-label="Emergency light · Lighting inspection" data-pin="light" data-tool="Lighting inspection" data-caption="Open a fixture and record separate visual and functional results." data-action="Inspect a fixture"><span><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><b aria-hidden="true">Emergency light</b></a>
+          </div>
+          <div class="stage" id="drawing" hidden>
+            <img src="/assets/cafe-sketch.svg" width="900" height="600" alt="Interpretation of the fictional E-01 layout, revision A, sheet 1. A dashed outline marks the recorded fryer position to the left of the current one. No dimensions or coverage are inferred.">
+          </div>
+          <figcaption class="selection">
+            <div role="status">
+              <strong id="selected-tool">Fryer F-1 · Inspection finding</strong>
+              <span id="selected-caption">Record the change in position and attach the Café photo for review.</span>
+            </div>
+            <a class="text-link" id="selected-link" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=finding"><span>Document the finding</span> <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </figcaption>
+          <p class="illustration-note">Illustrative only. No scale, system design or performance assessment.</p>
         </figure>
       </div>
     </section>
 
-    <section class="mission" id="founder-mission" aria-labelledby="mission-title">
-      <div class="wrap mission-grid">
-        <div class="mission-heading">
-          <p class="kicker">From the founder</p>
-          <h2 id="mission-title">Built for the people who do the work.</h2>
-          <p class="brand-statement"><strong>Better tools. Lower costs. A fighting chance.</strong></p>
-        </div>
-        <div class="mission-copy">
+    <section class="mission" id="founder-mission" aria-label="From the founder">
+      <div class="ec-wrap">
+        <details>
+          <summary><span>Why open the tools to everyone?</span> <span class="author">David Gull · Founder</span></summary>
+          <div class="founder-note">
+            <div><h2 id="mission-title">Built for the people who do the work.</h2>
+              <p class="lead"><strong>Better tools. Lower costs. A fighting chance.</strong></p>
+            </div>
+            <div class="mission-copy">
           <p>Small businesses shouldn't need enterprise-sized software budgets to access enterprise-quality tools.</p>
           <p>EngineCore was built from over 20 years of actual field service experience, with a simple objective: provide better tools, reduce administrative workload and give businesses greater control over their operating costs.</p>
           <p>Our core software is free. Managed hosting, support and custom services are available based on what your company actually needs.</p>
@@ -65,113 +102,207 @@
           <p>No sales pressure. No registration required for the demonstration. No hidden software licensing fees.</p>
           <p>Your business deserves better tools, not another expensive obligation.</p>
           <p><strong>Explore it. Test it. Decide for yourself.</strong></p>
-          <div class="mission-invite">
-            <a class="button primary" href="https://enginecore-cafe-production.up.railway.app/showcase/">Explore EngineCore Café</a>
-            <p>No registration. No sales presentation. Experience it for yourself.</p>
+              <div class="mission-invite"><a class="text-link" href="https://enginecore-cafe-production.up.railway.app/showcase/">Explore EngineCore Café</a></div>
+            </div>
           </div>
-        </div>
+        </details>
       </div>
     </section>
 
-    <section class="workflow" id="free-tools" aria-labelledby="workflow-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <div><p class="kicker">Inside the demo</p><h2 id="workflow-title">Follow one service visit.</h2></div>
-          <p>Start with a guided visit, or open any record below. The fictional café has its own equipment, contacts and service history.</p>
+    <section class="workflow" id="free-tools" aria-labelledby="role-title">
+      <div class="ec-wrap band-inner">
+        <div class="section-head">
+          <div><p class="eyebrow">Explore by role</p><h2 id="role-title">Where do you start?</h2></div>
+          <p>Six ways into the same fictional restaurant. Open a tool, then use the Café menu to move between records in the same visit.</p>
         </div>
-        <nav class="record-strip" aria-label="Explore linked café records">
-          <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=site">Site record</a>
-          <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=inspection">Inspection &amp; finding</a>
-          <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=system-builder">System Builder</a>
-          <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=evidence">Evidence</a>
-          <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=quote">Repair quote</a>
-          <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=history">Site history</a>
-        </nav>
-        <article id="system-builder" class="system-story" aria-labelledby="system-story-title">
-          <figure>
-            <a class="system-capture" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=system-builder" aria-label="Open the System Builder for Hood H-1">
-              <picture>
-                <source media="(max-width: 32rem)" srcset="/showcase/media/system-builder-phone.webp" width="780" height="1688">
-                <img src="/showcase/media/system-builder.webp" width="1300" height="1105" loading="lazy" decoding="async" alt="Semi-Annual System Builder showing the Tap to Place controls and a nozzle on the Café hood drawing">
-              </picture>
-            </a>
-            <figcaption>Semi-Annual Inspection · Full form with fictional Café equipment</figcaption>
-          </figure>
-          <div>
-            <p class="kicker">Semi-Annual Inspection · System Builder</p>
-            <h3 id="system-story-title">Tap to place a device on the hood.</h3>
-            <p>Open Hood H-1, choose a nozzle, then tap its position above the cooking line. Save the layout and reopen it from the same inspection.</p>
-            <a class="text-link" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=system-builder">Try tap-to-place</a>
-          </div>
-        </article>
-        <div class="stories">
-          <article>
-            <a class="capture" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=inspection" aria-label="Try the semi-annual inspection">
-              <img src="/showcase/media/inspection.webp" width="1000" height="710" loading="lazy" decoding="async" alt="The café’s representative Semi-Annual Inspection form">
-            </a>
-            <p class="kicker">Field technician · Semi-Annual Inspection</p>
-            <h3>Pick up where the site record leaves off.</h3>
-            <p>The customer, site and system are already there. Open the inspection, document what you observe and save your finding for the office.</p>
-            <a class="text-link" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=inspection">Try the inspection</a>
+        <div class="role-picker" role="group" aria-label="Choose your role" hidden>
+          <button type="button" data-role-target="field-tech" aria-controls="field-tech" aria-pressed="true">Field technician</button>
+          <button type="button" data-role-target="service-manager" aria-controls="service-manager" aria-pressed="false">Service manager</button>
+          <button type="button" data-role-target="company-owner" aria-controls="company-owner" aria-pressed="false">Company owner</button>
+          <button type="button" data-role-target="dispatcher" aria-controls="dispatcher" aria-pressed="false">Dispatcher or office admin</button>
+          <button type="button" data-role-target="system-builder" aria-controls="system-builder" aria-pressed="false">Installer or designer</button>
+          <button type="button" data-role-target="trainer" aria-controls="trainer" aria-pressed="false">Technical trainer</button>
+        </div>
+        <div class="role-panels">
+          <article id="field-tech" class="role-panel" aria-labelledby="title-field-tech">
+            <div>
+              <span class="kicker">Field technician</span>
+              <h3 id="title-field-tech">Record what you can see.</h3>
+              <p>Open the prefilled site and hood. Choose a result, use the sample finding and attach the kitchen photo.</p>
+              <a class="btn hot" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=inspection">Try the inspection <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+            <figure>
+              <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=inspection" aria-label="Try the inspection at EngineCore Café">
+                <img src="/showcase/media/inspection.webp" width="923" height="910" alt="Semi-Annual Inspection checklist for the Café" loading="lazy" decoding="async">
+              </a>
+              <figcaption>Semi-Annual Inspection · Fictional data</figcaption>
+            </figure>
           </article>
-          <article>
-            <a class="capture" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=evidence" aria-label="Review the café’s deficiency evidence">
-              <img src="/showcase/media/evidence.webp" width="1000" height="710" loading="lazy" decoding="async" alt="Deficiency documentation linked to the café’s inspection">
-            </a>
-            <p class="kicker">Service manager · Evidence &amp; repair</p>
-            <h3>Give the customer the basis for a repair.</h3>
-            <p>Review the finding in the Deficiency Explanation &amp; Evidence Builder, then open its proposed corrective scope. All repair prices in the café are illustrative.</p>
-            <a class="text-link" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=quote">Review the repair proposal</a>
+          <article id="service-manager" class="role-panel" aria-labelledby="title-service-manager">
+            <div>
+              <span class="kicker">Service manager</span>
+              <h3 id="title-service-manager">Show the reason for the work.</h3>
+              <p>Place a callout on the photo. Compare it with the recorded drawing before recommending any corrective work.</p>
+              <a class="btn hot" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=evidence">Review the evidence <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+            <figure>
+              <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=evidence" aria-label="Review the evidence at EngineCore Café">
+                <img src="/showcase/media/evidence.webp" width="1280" height="870" alt="Café photo annotated in the evidence editor" loading="lazy" decoding="async">
+              </a>
+              <figcaption>DEEB · Evidence review · Fictional data</figcaption>
+            </figure>
+          </article>
+          <article id="company-owner" class="role-panel" aria-labelledby="title-company-owner">
+            <div>
+              <span class="kicker">Company owner</span>
+              <h3 id="title-company-owner">See what stayed open.</h3>
+              <p>Compare the lighting repair with the kitchen observation. One has a reviewed return test. The other still needs a decision.</p>
+              <a class="btn hot" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=history">Read the site history <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+            <figure>
+              <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=history" aria-label="Read the site history at EngineCore Café">
+                <img src="/assets/history.webp" width="1147" height="577" alt="Visit history showing a scheduled review and prior repair" loading="lazy" decoding="async">
+              </a>
+              <figcaption>WorkSpace · Site history · Fictional data</figcaption>
+            </figure>
+          </article>
+          <article id="dispatcher" class="role-panel" aria-labelledby="title-dispatcher">
+            <div>
+              <span class="kicker">Dispatcher or office admin</span>
+              <h3 id="title-dispatcher">Know who to call.</h3>
+              <p>Find the site contact, upcoming design review and equipment list. Check service notes before assigning the next visit.</p>
+              <a class="btn hot" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=site">Open the site record <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+            <figure>
+              <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=site" aria-label="Open the site record at EngineCore Café">
+                <img src="/showcase/media/site.webp" width="1260" height="674" alt="WorkSpace site drawer with contacts and service records" loading="lazy" decoding="async">
+              </a>
+              <figcaption>WorkSpace · Site overview · Fictional data</figcaption>
+            </figure>
+          </article>
+          <article id="system-builder" class="role-panel" aria-labelledby="title-system-builder">
+            <div>
+              <span class="kicker">Installer or designer</span>
+              <h3 id="title-system-builder">Place a device on Hood H-1.</h3>
+              <p>Choose a device, tap the drawing and save the layout. Return to the inspection to see the same device in context.</p>
+              <a class="btn hot" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=system-builder">Try tap-to-place <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+            <figure>
+              <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=system-builder" aria-label="Try tap-to-place at EngineCore Café">
+                <picture><source media="(max-width: 32rem)" srcset="/showcase/media/system-builder-phone.webp" width="780" height="1688"><img src="/showcase/media/system-builder.webp" width="1300" height="1105" alt="System Builder showing tap-to-place controls on the Café hood layout" loading="lazy" decoding="async"></picture>
+              </a>
+              <figcaption>Semi-Annual · System Builder · Fictional data</figcaption>
+            </figure>
+          </article>
+          <article id="trainer" class="role-panel" aria-labelledby="title-trainer">
+            <div>
+              <span class="kicker">Technical trainer</span>
+              <h3 id="title-trainer">Which record identifies the unit?</h3>
+              <p>Try the inventory question with a new technician. Review the feedback together and discuss how to identify equipment that has moved.</p>
+              <a class="btn hot" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=academy">Try a practice question <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            </div>
+            <figure>
+              <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=academy" aria-label="Try a practice question at EngineCore Café">
+                <img src="/assets/academy.webp" width="1147" height="413" alt="Academy practice question about an extinguisher that has moved" loading="lazy" decoding="async">
+              </a>
+              <figcaption>EngineCore Academy · Fictional data</figcaption>
+            </figure>
           </article>
         </div>
-        <div class="explore-row">
-          <div><span>Company owner</span><a class="text-link" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=history">Review the café’s service history</a></div>
-          <div><span>Installer or designer</span><a class="text-link" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=documents">Open the site documents</a></div>
+      </div>
+    </section>
+
+    <section class="band light" id="visit" aria-labelledby="visit-title">
+      <div class="ec-wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">From the field to the office</p><h2 id="visit-title">Follow one service visit.</h2></div>
+          <p>Ember Table Hospitality is the customer. EngineCore Café is the site. Hood H-1 and the equipment under it give the crew a shared point of reference.</p>
+        </div>
+        <ol class="life">
+          <li><a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=site"><span class="step-num">01</span><strong>Site record <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></strong><span>Check the customer, contacts, systems and next scheduled service in WorkSpace.</span></a></li>
+          <li><a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=inspection"><span class="step-num">02</span><strong>Inspection <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></strong><span>Review the last layout in Semi-Annual Inspection. Open System Builder to mark the hood.</span></a></li>
+          <li><a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=finding"><span class="step-num">03</span><strong>Finding <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></strong><span>Describe the fryer’s position. Attach the sample photo and save your observation.</span></a></li>
+          <li><a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=evidence"><span class="step-num">04</span><strong>Evidence <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></strong><span>Use DEEB to mark up the photo, inspect the sketch and flag what still needs review.</span></a></li>
+          <li><a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=quote"><span class="step-num">05</span><strong>Proposal <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></strong><span>Compare two draft scopes and adjust the labor. Prices here are fictional.</span></a></li>
+          <li><a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=package"><span class="step-num">06</span><strong>Reports <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></strong><span>Read the inspection, evidence and proposal as a watermarked sample package.</span></a></li>
+          <li><a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=history"><span class="step-num">07</span><strong>Site history <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></strong><span>See the open item beside a separate lighting repair that was reviewed and closed.</span></a></li>
+        </ol>
+        <div class="step-start">
+          <a class="btn dark" href="https://enginecore-cafe-production.up.railway.app/showcase/?guide=1">Start the full visit <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <p class="micro">Each link opens a new temporary visit. Stay in the guided visit to carry edits forward. Refresh starts over. Use fictional details only.</p>
         </div>
       </div>
     </section>
 
-    <section class="collection" id="standalone" aria-labelledby="collection-title">
-      <div class="wrap collection-grid">
-        <div><p class="kicker">Your company’s tools</p><h2 id="collection-title">Open the tool for the job.</h2>
-          <p>A company WorkSpace brings customers, site records, appointments, work orders and invoices together. Try these selected tools with the café’s records.</p>
-          <a class="text-link" href="/tools-and-forms.html">Browse the tool directory</a>
-          <figure class="builder-capture">
-            <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=submittal" aria-label="Explore the café’s sample submittal project"><img src="/showcase/media/submittal.webp" width="1100" height="740" loading="lazy" decoding="async" alt="EngineCore Café project in Submittal Builder"></a>
-            <figcaption>Submittal Builder · Café project</figcaption>
-          </figure>
+    <section class="band" id="evidence" aria-labelledby="proof-title">
+      <div class="ec-wrap split top">
+        <div class="section-copy">
+          <p class="eyebrow">Evidence &amp; human review</p>
+          <h2 id="proof-title">What does the drawing actually prove?</h2>
+          <p>In the Deficiency Explanation &amp; Evidence Builder (DEEB), a technician’s note sits beside the supporting record. A reviewer can see where the evidence ends.</p>
+          <a class="text-link" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=evidence">Inspect the Café evidence <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </div>
-        <dl class="tool-rows">
-          <div><dt>Field inspections</dt><dd>Find a numbered unit on the <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=extinguishers">extinguisher floor plan</a> and record its condition. Open <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=lighting">emergency and exit lighting</a> to enter fixture and test details.</dd></div>
-          <div><dt>Drawings &amp; submittals</dt><dd>Explore the café’s <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=studio">drawing and pipe layout</a>, then review the equipment and drawings in its <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=submittal">sample submittal project</a>.</dd></div>
-          <div><dt>Technical knowledge</dt><dd>Read a <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=odek">saved ODEK answer and its source</a>, or try an <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=academy">Academy practice question</a> using the café inventory.</dd></div>
-        </dl>
+        <div class="evidence-file">
+          <div><span class="tiny-label">Café record / CFE-F01</span><a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=drawing">E-01 · Rev A · Sheet 1 <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+          <dl>
+            <div><dt>Observation</dt><dd>Fryer F-1 sits farther right than shown on the recorded layout.</dd></div>
+            <div><dt>Inference</dt><dd>The cleaning move mentioned in the manager’s note may explain the difference.</dd></div>
+            <div><dt>Unsupported conclusion</dt><dd>“The system fails.” A location change alone cannot establish that.</dd></div>
+            <div><dt>Still needed</dt><dd>Which approved design, field measurements, manufacturer criteria and local rules apply to this installation?</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="ec-wrap check-source">
+        <div>
+          <p class="eyebrow">A separate, verifiable requirement</p>
+          <h3>Check a saved ODEK answer.</h3>
+          <p>The sample cites NFPA 10, 2022 edition, Table 8.3.1, for a carbon dioxide extinguisher. You can independently check the five-year hydrostatic test interval in <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.157#1910.157(f)(2)">OSHA 29 CFR 1910.157(f)(2), Table L-1</a>, where that workplace rule applies. Read the exceptions with the table.</p>
+          <p class="micro">This is a saved example. It uses no live AI. A qualified person must check the equipment, applicable edition and jurisdiction. AI can be wrong. Local approval stays with the authority having jurisdiction.</p>
+        </div>
+        <a class="btn outline" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=odek">Open the cited answer <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
     </section>
 
-    <section class="commercial" id="community-hosting" aria-labelledby="commercial-title">
-      <div class="wrap">
-        <p class="kicker">Hosting &amp; services</p>
-        <h2 id="commercial-title">Free core software.<br>Shared hosting costs.</h2>
-        <div class="hosting-grid">
-          <div class="estimate">
-            <h3>Managed hosting estimate</h3>
-            <p class="amount">$50–$150</p><p class="units">per company / month · up to 10 users</p>
-            <p>An early planning range for ordinary forms, scheduling, invoices, photos and exports across field and office users. Larger teams or heavier usage require a custom quote.</p>
+    <section class="band graphite" id="standalone" aria-labelledby="extra-title">
+      <div class="ec-wrap split">
+        <figure class="screen-link">
+          <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=submittal" aria-label="Open the sample Submittal Builder project"><img src="/showcase/media/submittal.webp" width="1280" height="870" loading="lazy" decoding="async" alt="The Café project in Submittal Builder"></a>
+          <figcaption>Submittal Builder · Separate fictional project</figcaption>
+        </figure>
+        <div class="section-copy">
+          <p class="eyebrow">Beyond the kitchen</p>
+          <h2 id="extra-title">Open a tool on its own.</h2>
+          <p>Check the floor plan, try a drawing or review the Café’s sample submittal. A standalone design project can start before you have a site record.</p>
+          <div class="route-links">
+            <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=extinguishers">Extinguisher map <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=lighting">Emergency lights <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=studio">Drawing &amp; pipe layouts <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=submittal">Submittal Builder <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=documents">Sample documents <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
           </div>
-          <div class="scope">
-            <h3>How shared hosting works</h3>
-            <p>Participating companies share infrastructure costs and have separate workspaces and team access. As more companies participate, contributions may fall. The shared-cost model is still developing and actual costs depend on infrastructure and usage.</p>
-            <p>We review team size, locations, stored documents and AI usage with you. The estimate has no guaranteed ceiling. Hosting capacity, your company’s AI allowance and any additional charges are agreed before activation.</p>
+          <a class="text-link" href="/tools-and-forms.html">All tools and account access <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="community-hosting" aria-labelledby="commercial-title">
+      <div class="ec-wrap split top">
+        <div class="section-copy">
+          <p class="eyebrow">Hosting &amp; services</p>
+          <h2 id="commercial-title">Core software is free.</h2>
+          <p>Our early managed hosting estimate is <strong>$50–$150 per company per month</strong> for up to 10 users with ordinary usage. It’s a planning range, subject to review. Higher use, AI and professional work can add cost.</p>
+          <div class="actions">
+            <a class="btn hot" href="/costs.html#calculator"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM8 6h8v2H8zM8 12h.15M12 12h.15M16 12h.15M8 15h.15M12 15h.15M16 15v3M8 18h.15M12 18h.15"/></svg> Compare costs</a>
+            <a class="text-link" href="/costs.html">How pricing works <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
           </div>
         </div>
-        <div class="terms" id="additional-help">
+        <div class="disclosures" id="additional-help">
           <details>
             <summary>Our commercial principles</summary>
             <div><dl class="principles">
               <div><dt>Open Product</dt><dd>Try the software before deciding whether to talk with us.</dd></div>
               <div><dt>Open Pricing</dt><dd>Review anticipated costs before making a commitment.</dd></div>
-              <div><dt>Open Software</dt><dd>Free core software, an open-source philosophy and self-hosting opportunities preserve customer independence.</dd></div>
+              <div><dt>Open Software</dt><dd>See each tool’s <a href="/costs.html#licensing">license and distribution status</a> before planning a self-hosted installation.</dd></div>
               <div><dt>Open Feedback</dt><dd>Bring us the forms, workarounds and field experience that can make the tools better. <a href="/tools-and-forms.html#request-demo">Discuss your workflow with us.</a></dd></div>
               <div><dt>Sustainable Revenue</dt><dd>Managed hosting, support, onboarding, custom development and professional services sustain the work.</dd></div>
             </dl></div>
@@ -188,19 +319,46 @@
       </div>
     </section>
 
-    <section class="apply" id="intake" aria-labelledby="apply-title">
-      <div class="wrap apply-row">
-        <div><h2 id="apply-title">Set up your company’s WorkSpace.</h2><p>Tell us about your team. We’ll review access, hosting and any optional work with you before your company goes live.</p></div>
-        <div class="apply-actions"><a class="button primary" href="https://workspace.enginecore.org/companies/apply">Request Company Access</a><a class="text-link" href="/tools-and-forms.html#request-demo">Request a personal demonstration</a></div>
+    <section class="band graphite" id="intake" aria-labelledby="apply-title">
+      <div class="ec-wrap">
+        <p class="eyebrow">Company access</p>
+        <h2 id="apply-title">Bring your crew into WorkSpace.</h2>
+        <p class="lead">We’ll review company access, hosting, usage and optional services with you before activation.</p>
+        <div class="actions">
+          <a class="btn hot" href="https://workspace.enginecore.org/companies/apply">Request company access <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a class="text-link" href="/tools-and-forms.html#request-demo">Request a personal walkthrough <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+        <p class="micro">EngineCore is independent of equipment manufacturers. The Café cannot issue service documents, submit permits or certify an installation.</p>
       </div>
     </section>
   </main>
-  <footer>
-    <div class="wrap">
-      <div class="footer-nav"><a class="footer-brand" href="/">EngineCore</a>
-        <nav aria-label="Footer navigation"><a href="/about-enginecore.html">About</a><a href="/tools-and-forms.html">Tools &amp; forms</a><a href="/site-compliance-review.html">Site review</a><a href="/submittal-preparation.html">Submittals</a><a href="/pipe-verification.html">Pipe verification</a><a href="/review.html">Start a review</a></nav>
+  <footer class="ec-end">
+    <div class="ec-wrap">
+      <div class="ec-foot-main">
+        <div><a class="ec-word" href="/" aria-label="EngineCore home"><svg viewBox="0 0 36 40" fill="none" aria-hidden="true" width="36" height="40"><path d="M18 2 34 11v18L18 38 2 29V11z" stroke="#ff833e" stroke-width="3"/><path d="m18 11 8 4.5v9L18 29l-8-4.5v-9z" stroke="#fff6e8" stroke-width="2.5"/></svg>EngineCore</a><p>Field service software by David Gull.<br>Under active development.</p></div>
+        <nav aria-label="Explore EngineCore"><strong>Explore</strong>
+          <a href="/fire-protection.html">Fire Protection</a>
+          <a href="https://enginecore-cafe-production.up.railway.app/showcase/">EngineCore Café ↗</a>
+          <a href="/tools-and-forms.html">Tools &amp; forms</a>
+          <a href="/costs.html#calculator">Compare costs</a>
+          <a href="/costs.html#licensing">Licensing &amp; self-hosting</a>
+        </nav>
+        <nav aria-label="Services"><strong>Services</strong>
+          <a href="/site-compliance-review.html">Site Compliance Review</a>
+          <a href="/submittal-preparation.html">Submittal services</a>
+          <a href="/pipe-verification.html">Pipe verification</a>
+          <a href="/review.html">Start a review</a>
+          <a href="/#web-services">Websites &amp; hosting</a>
+        </nav>
+        <nav aria-label="Contact and access"><strong>Get in touch</strong>
+          <a href="/about-enginecore.html">About EngineCore</a>
+          <a href="/?topic=request-tool#request-demo">Request a custom tool</a>
+          <a href="mailto:david.gull@enginecore.org?subject=EngineCore%20feedback">Give feedback</a>
+          <a href="/#request-demo">Contact David</a>
+          <a href="https://workspace.enginecore.org/companies/apply">Request company access ↗</a>
+        </nav>
       </div>
-      <p>EngineCore provides documented technical reviews and submittal preparation. A Site Compliance Review is an independent system audit based on observed conditions and available records at the stated date and time. Required inspection, testing, maintenance and approval by the authority having jurisdiction remain part of the work. Manufacturer names are trademarks of their respective owners. EngineCore is independent of the manufacturers.</p>
+      <div class="ec-colophon"><span>© 2026 David Gull</span><a href="mailto:david.gull@enginecore.org">david.gull@enginecore.org</a><a href="https://workspace.enginecore.org/portal">Dashboard login ↗</a></div>
     </div>
   </footer>
 </body>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#111212">
+  <title>Software, Hosting Costs &amp; Comparison Calculator | EngineCore</title>
+  <meta name="description" content="See what’s free, what hosting covers and what changes with use. Compare monthly and annual software costs privately, with editable assumptions.">
+  <link rel="canonical" href="https://enginecore.org/costs.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Software, Hosting Costs &amp; Comparison Calculator | EngineCore">
+  <meta property="og:description" content="See what’s free, what hosting covers and what changes with use. Compare monthly and annual software costs privately, with editable assumptions.">
+  <meta property="og:url" content="https://enginecore.org/costs.html">
+  <meta property="og:image" content="https://enginecore.org/assets/technician-1672.webp">
+  <meta property="og:image:alt" content="Illustration of a field technician reviewing a tablet in a commercial kitchen">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/public.css?v=1">
+  <link rel="stylesheet" href="/assets/costs.css?v=1">
+  <script src="/assets/public.js?v=1" defer></script>
+  <script src="/assets/cost-model.js?v=1" defer></script>
+  <script src="/assets/calculator.js?v=1" defer></script>
+</head>
+<body class="discover">
+  <a class="ec-skip" href="#main">Skip to content</a>
+  <header class="ec-top">
+    <div class="ec-wrap ec-head">
+      <a class="ec-word" href="/" aria-label="EngineCore home"><svg viewBox="0 0 36 40" fill="none" aria-hidden="true" width="36" height="40"><path d="M18 2 34 11v18L18 38 2 29V11z" stroke="#ff833e" stroke-width="3"/><path d="m18 11 8 4.5v9L18 29l-8-4.5v-9z" stroke="#fff6e8" stroke-width="2.5"/></svg>EngineCore</a>
+      <button class="ec-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden><span>Menu</span><i aria-hidden="true"></i></button>
+      <nav class="ec-nav" id="main-nav" aria-label="Main navigation">
+        <a href="/fire-protection.html">Fire Protection</a>
+        <a href="/tools-and-forms.html">Tools &amp; forms</a>
+        <a href="/costs.html" aria-current="page">Costs</a>
+        <a href="/#web-services">Services</a>
+        <a href="/about-enginecore.html">About</a>
+        <a class="ec-small-access" href="https://workspace.enginecore.org/companies/apply">Request company access</a>
+      </nav>
+      <div class="ec-accounts">
+        <a class="ec-login-link" href="https://workspace.enginecore.org/portal">Sign in <span aria-hidden="true">↗</span></a>
+        <a class="ec-request" href="https://workspace.enginecore.org/companies/apply">Request access</a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="band cost-hero" aria-labelledby="cost-heading">
+      <div class="ec-wrap split">
+        <div>
+          <p class="eyebrow">Costs &amp; licensing</p>
+          <h1 id="cost-heading">Free software.<br><em>Real costs.</em></h1>
+          <p class="lead">A new technician doesn’t add a core license fee. More visits, photos and reports can still add to your hosting bill.</p>
+          <div class="actions">
+            <a class="btn hot" href="#calculator"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM8 6h8v2H8zM8 12h.15M12 12h.15M16 12h.15M8 15h.15M12 15h.15M16 15v3M8 18h.15M12 18h.15"/></svg> Compare your costs</a>
+            <a class="text-link" href="#examples">See examples <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+          </div>
+        </div>
+        <div class="estimate-sheet">
+          <span class="tiny-label">Managed hosting · Early estimate</span>
+          <p class="ticket-amount">$50–$150</p>
+          <p>Per company per month · Up to 10 users</p>
+          <p class="micro">For routine forms, scheduling, invoices, photos and exports. A planning range only. Actual usage and the time needed to run and support each company still need validation.</p>
+          <p class="micro">We’ll agree on capacity, AI allowances, extra charges and optional services before activation. No guaranteed ceiling.</p>
+          <span class="as-of">Reviewed December 15, 2026 · USD</span>
+        </div>
+      </div>
+    </section>
+    <nav class="cost-nav" aria-label="On this page">
+      <div class="ec-wrap">
+        <a href="#calculator">Calculator</a><a href="#where">Where it goes</a><a href="#examples">Examples</a><a href="#licensing">Licenses</a><a href="#services">Services</a>
+      </div>
+    </nav>
+
+    <section class="band light" id="calculator" aria-labelledby="calc-title">
+      <div class="ec-wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Cost calculator</p><h2 id="calc-title">Bring your own bill.</h2></div>
+          <p>Use monthly amounts in US dollars. No account or contact details. Your figures stay on this page.</p>
+        </div>
+        <p id="calc-fallback">Enable JavaScript for live totals. To compare by hand, multiply billable users by each seat’s monthly price. Add the other charges on each side, including hosting, then multiply each monthly total by 12.</p>
+        <div class="calc" id="cost-tool" hidden>
+          <div class="inputs">
+            <fieldset>
+              <legend>1 &nbsp; Your team</legend>
+              <div class="input-pair">
+                <label>Billable users<input id="users" type="text" inputmode="numeric" value="5" maxlength="8" autocomplete="off" aria-describedby="users-error"><small class="amount-error" id="users-error" hidden></small></label>
+                <label>Employees <small>(optional)</small><input type="text" id="staff" inputmode="numeric" placeholder="Same as users" maxlength="8" autocomplete="off" aria-describedby="staff-error"><small class="amount-error" id="staff-error" hidden></small></label>
+              </div>
+              <p class="micro">We compare the same number of users. Cost per employee uses your headcount, or the number of users if left blank.</p>
+            </fieldset>
+            <fieldset>
+              <legend>2 &nbsp; Software &amp; hosting</legend>
+              <div class="input-pair">
+                <label>Current fee per user <span class="money"><span aria-hidden="true">$</span><input type="text" id="license" inputmode="decimal" maxlength="20" autocomplete="off" aria-label="Current fee per user" placeholder="0.00" aria-describedby="license-error"></span><small class="amount-error" id="license-error" hidden></small></label>
+                <label>Current hosting <span class="money"><span aria-hidden="true">$</span><input type="text" id="hosting" inputmode="decimal" maxlength="20" autocomplete="off" aria-label="Current hosting" placeholder="0.00" aria-describedby="hosting-error"></span><small class="amount-error" id="hosting-error" hidden></small></label>
+              </div>
+              <p class="micro">Pay a flat subscription? Enter it under <a href="#other-expenses">Other software</a> and leave the per-user fee blank.</p>
+              <label class="mode-label">EngineCore hosting per company
+                <select id="mode" autocomplete="off">
+                  <option value="planning">Early range · $50–$150/month</option>
+                  <option value="custom">My estimate or quote</option>
+                </select>
+              </label>
+              <div class="input-pair" id="own-price" hidden>
+                <label>Amount or low end <span class="money"><span aria-hidden="true">$</span><input type="text" id="low" inputmode="decimal" maxlength="20" autocomplete="off" aria-label="Amount or low end of your hosting estimate" placeholder="Required" aria-describedby="low-error"></span><small class="amount-error" id="low-error" hidden></small></label>
+                <label>High end <small>(optional)</small> <span class="money"><span aria-hidden="true">$</span><input type="text" id="high" inputmode="decimal" maxlength="20" autocomplete="off" aria-label="High end of your hosting estimate" placeholder="Same" aria-describedby="high-error"></span><small class="amount-error" id="high-error" hidden></small></label>
+              </div>
+              <p class="micro" id="scope-hint">For ordinary use by up to 10 users. Use your own figure for a different workload or hosting arrangement.</p>
+            </fieldset>
+            <details class="cost-extras" id="other-expenses">
+              <summary><span>3 &nbsp; Other monthly costs<small id="extra-summary">Software, forms, storage, support, AI and more</small></span></summary>
+              <p class="micro">Enter company totals for each setup. Include tools you’ll keep, even with EngineCore. Blank entries count as zero. Count bundled charges only once.</p>
+              <div class="paired-costs" role="group" aria-label="Other monthly costs by category">
+                <div class="expense-labels" aria-hidden="true"><span>Per month</span><span>Today</span><span>EngineCore</span></div>
+                <div><span>Other software</span><div><span class="money"><span aria-hidden="true">$</span><input type="text" id="now_software" inputmode="decimal" maxlength="20" autocomplete="off" aria-label="Today · Other software" placeholder="0.00" aria-describedby="now_software-error"></span><small class="amount-error" id="now_software-error" hidden></small></div><div><span class="money"><span aria-hidden="true">$</span><input type="text" id="new_software" inputmode="decimal" maxlength="20" autocomplete="off" aria-label="EngineCore · Other software" placeholder="0.00" aria-describedby="new_software-error"></span><small class="amount-error" id="new_software-error" hidden></small></div></div>
+                <div><span>Form subscriptions</span><div><span class="money"><span aria-hidden="true">$</span><input type="text" id="now_forms" inputmode="decimal" maxlength="20" autocomplete="off" aria-label="Today · Form subscriptions" placeholder="0.00" aria-describedby="now_forms-error"></span><small class="amount-error" id="now_forms-error" hidden></small></div><div><span class="money"><span aria-hidden="true">$</span><input type="text" id="new_forms" inputmode="decimal" maxlength="20" autocomplete="off" aria-label="EngineCore · Form subscriptions" placeholder="0.00" aria-describedby="new_forms-error"></span><small class="amount-error" id="new_forms-error" hidden></small></div></div>
+                <div><span>Storage &amp; usage</span><div><span class="money"><span aria-hidden="true">$</span><input type="text" id="now_storage" inputmode="decimal" maxlength="20" autocomplete="off" aria-label="Today · Storage &amp; usage" placeholder="0.00" aria-describedby="now_storage-error"></span><small class="amount-error" id="now_storage-error" hidden></small></div><div><span class="money"><span aria-hidden="true">$</span><input type="text" id="new_storage" inputmode="decimal" maxlength="20" autocomplete="off" aria-label="EngineCore · Storage &amp; usage" placeholder="0.00" aria-describedby="new_storage-error"></span><small class="amount-error" id="new_storage-error" hidden></small></div></div>
+                <div><span>Optional support</span><div><span class="money"><span aria-hidden="true">$</span><input type="text" id="now_support" inputmode="decimal" maxlength="20" autocomplete="off" aria-label="Today · Optional support" placeholder="0.00" aria-describedby="now_support-error"></span><small class="amount-error" id="now_support-error" hidden></small></div><div><span class="money"><span aria-hidden="true">$</span><input type="text" id="new_support" inputmode="decimal" maxlength="20" autocomplete="off" aria-label="EngineCore · Optional support" placeholder="0.00" aria-describedby="new_support-error"></span><small class="amount-error" id="new_support-error" hidden></small></div></div>
+                <div><span>AI usage</span><div><span class="money"><span aria-hidden="true">$</span><input type="text" id="now_ai" inputmode="decimal" maxlength="20" autocomplete="off" aria-label="Today · AI usage" placeholder="0.00" aria-describedby="now_ai-error"></span><small class="amount-error" id="now_ai-error" hidden></small></div><div><span class="money"><span aria-hidden="true">$</span><input type="text" id="new_ai" inputmode="decimal" maxlength="20" autocomplete="off" aria-label="EngineCore · AI usage" placeholder="0.00" aria-describedby="new_ai-error"></span><small class="amount-error" id="new_ai-error" hidden></small></div></div>
+                <div><span>Other recurring costs</span><div><span class="money"><span aria-hidden="true">$</span><input type="text" id="now_other" inputmode="decimal" maxlength="20" autocomplete="off" aria-label="Today · Other recurring costs" placeholder="0.00" aria-describedby="now_other-error"></span><small class="amount-error" id="now_other-error" hidden></small></div><div><span class="money"><span aria-hidden="true">$</span><input type="text" id="new_other" inputmode="decimal" maxlength="20" autocomplete="off" aria-label="EngineCore · Other recurring costs" placeholder="0.00" aria-describedby="new_other-error"></span><small class="amount-error" id="new_other-error" hidden></small></div></div>
+              </div>
+            </details>
+            <div class="calc-buttons">
+              <a class="btn dark" href="#totals">View results <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+              <button type="button" id="reset-costs">Reset figures</button>
+            </div>
+          </div>
+          <aside class="result-dock" id="totals" tabindex="-1" aria-labelledby="result-title">
+            <span class="tiny-label">Monthly &amp; annual · USD</span>
+            <h3 id="result-title">Your comparison</h3>
+            <div id="result-content" aria-live="polite" aria-atomic="true"></div>
+            <p class="micro" id="pricing-note"></p>
+            <div class="results-actions"><button type="button" id="print-costs" hidden>Print comparison</button><a href="#calculator">Edit figures</a></div>
+          </aside>
+        </div>
+        <div class="assumptions">
+          <h3>What’s outside the totals?</h3>
+          <p>This compares recurring charges only. Exclude setup, migration, training and one-time development from both sides. Add any ongoing taxes, payment fees, subscriptions, support or admin time you want to count. Neither side assumes labor savings.</p>
+          <details>
+            <summary>How we calculate the difference</summary>
+            <div>
+              <p><strong>Today</strong> = users × monthly fee per user + hosting + other monthly expenses.</p>
+              <p><strong>EngineCore</strong> = $0 core license + the hosting amount you select + the costs you enter for this setup. A range shows both ends, with identical extras.</p>
+              <p><strong>Difference</strong> = today’s total minus EngineCore’s total. A positive difference is potential savings. A negative difference means EngineCore costs more. Annual amounts assume 12 identical months. We round the per-employee figure for display only.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="where" aria-labelledby="where-title">
+      <div class="ec-wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">The business model</p><h2 id="where-title">Where the money goes.</h2></div>
+          <p>You can use the core tools without paying for a license. EngineCore earns money by running systems, supporting teams and doing agreed professional work.</p>
+        </div>
+        <ol class="money-path">
+          <li><span>01 / Infrastructure</span><h3>Keep it available</h3><p>Servers run the apps. Databases hold records. Storage keeps photos, reports and backups.</p></li>
+          <li><span>02 / Management</span><h3>Keep it working</h3><p>A managed fee also pays EngineCore for upkeep, monitoring, updates and recovery work. That income helps sustain development.</p></li>
+          <li><span>03 / Optional work</span><h3>Choose extra help</h3><p>Onboarding, support, new forms and integrations have their own scope. Ask what’s included before adding any of them.</p></li>
+        </ol>
+        <div class="split top">
+          <div class="section-copy">
+            <h3>Which expenses apply to me?</h3>
+            <p>Several companies can share computing capacity while keeping separate accounts and records. Shared costs can fall per company if usage permits. More customers don’t guarantee lower prices.</p>
+            <p>Some services may already be part of your setup. Ask what’s bundled, who pays each provider and what happens if you exceed an allowance.</p>
+          </div>
+          <div class="disclosures">
+          <details><summary>A website and a business address</summary><div><p>A domain is the name people type. Registration and renewal can cost different amounts. DNS routes that name to your site. Your registrar or host may include DNS, static website hosting and an SSL/TLS certificate for encrypted connections.</p><p>Business email accounts can cost extra. Keep an existing mailbox or domain if it fits. A website design fee is separate from keeping the site online.</p></div></details>
+          <details><summary>Hosting, photos and traffic</summary><div><p>Activity uses computing power and memory. Site history needs a database. Photos, drawings and reports need storage. Sending them over the network uses bandwidth. Retention time, volume, downloads and busy periods all matter.</p><p>Shared capacity and provider allowances can reduce the incremental cost, but extra users may add load even when the license fee stays at zero.</p></div></details>
+          <details><summary>Security, maintenance and recovery</summary><div><p>Backups, restoring from them, monitoring, logs, protective services and updates to software and its dependencies take resources and staff time. Security reviews, administration, record retention and applicable compliance work depend on the company and the agreement.</p></div></details>
+          <details><summary>Messages, maps and AI</summary><div><p>Sending receipts, alerts, notifications and transactional emails uses delivery services. Maps, converting addresses to coordinates and other third-party API calls can be metered. AI processing depends on the model, input, output and volume. An included allowance may cover light use.</p><p>Confirm the allowance, what happens at the limit and any extra charges. An account does not include unlimited AI use. The Café uses a saved answer.</p></div></details>
+          <details><summary>Accounting and payments</summary><div><p>Accounting software may require a separate subscription, connector or integration project. Card and electronic payment providers may charge a percentage, a fixed amount per payment or other fees. Use your actual plan and payment volume.</p></div></details>
+          <details><summary>Support and professional time</summary><div><p>Migration, cleanup of older data, training, response commitments and custom development depend on the work involved. Confirm one-time work, recurring support, third-party subscriptions and who maintains changes separately.</p></div></details>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="band graphite" id="examples" aria-labelledby="examples-title">
+      <div class="ec-wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">Illustrations · December 15, 2026</p><h2 id="examples-title">Five ways to plan.</h2></div>
+          <p>Only the small managed example includes an EngineCore hosting estimate. The others show provider costs under stated assumptions, before labor and extras.</p>
+        </div>
+        <div class="examples disclosures">
+          <details><summary><span>Small business website</span><span>$0<small>Static requests</small></span></summary><div><p>A brochure site with a service list and contact link can use an existing domain and <a href="https://developers.cloudflare.com/pages/functions/pricing/">Cloudflare Pages static hosting</a> within its <a href="https://developers.cloudflare.com/pages/platform/limits/">plan limits</a>. No dynamic form handler or database here. Budget separately for domain renewal, mailboxes, design, updates and any backend.</p></div></details>
+          <details><summary><span>Running WorkSpace yourself</span><span>$20<small>Provider minimum</small></span></summary><div><p>Conditional example only for a team that already has a licensed WorkSpace copy and its required services. There is no public installer. An average 1 GB of memory, ¼ CPU, 10 GB of disk and 10 GB sent out totals $17 in metered resources. A dedicated $20 plan minimum applies. Your staff handles upkeep, security and recovery. This does not establish a complete deployment size or access to the other apps.</p></div></details>
+          <details><summary><span>Small managed company</span><span>$50–$150<small>Early hosting estimate</small></span></summary><div><p>A five-person team on shared infrastructure with everyday scheduling, inspections, invoices, photos and exports. Within the preliminary range for up to 10 users. The actual allocation, management time and allowances need review. Excludes custom work, migration, extra support, AI overages and separate providers.</p></div></details>
+          <details><summary><span>Growing service company</span><span>$50<small>Resources alone</small></span></summary><div><p>Consider 20 people across field and office. Suppose their workload averages 3 GB of memory, ½ CPU, 40 GB of disk and 80 GB sent out each month. That is $30 + $10 + $6 + $4 in provider resources. Management, recovery, support and outside services are additional. A managed total needs a quote.</p></div></details>
+          <details><summary><span>Higher-use operation</span><span>$160<small>Resources alone</small></span></summary><div><p>For a 50-person team with more photos, retained files and frequent exports, assume 8 GB of memory, 1½ CPUs, 200 GB of disk and 400 GB sent out. That is $80 + $30 + $30 + $20. Add any redundancy, off-site copies, AI, messaging, support and managed work. Actual capacity depends on usage.</p></div></details>
+        </div>
+        <details class="provider-note">
+          <summary>How the examples were priced</summary><div>
+          <p>Monthly USD examples use <a href="https://docs.railway.com/pricing/plans">Railway container rates</a> of $10 per GB of memory, $20 per CPU, $0.15 per GB of volume storage and $0.05 per GB sent out. The <a href="https://railway.com/pricing">Pro plan</a> includes $20 of usage against its $20 minimum, applied once per independent workspace.</p>
+          <p>The app and database share the example resource totals. These example loads illustrate how the arithmetic works. Actual usage varies by company. Provider figures exclude tax, domain, backup copies, paid add-ons and people’s time. They aren’t EngineCore prices. A managed estimate starts with the expected share of capacity and usage, then adds upkeep, agreed support and professional compensation.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="band" id="licensing" aria-labelledby="license-title">
+      <div class="ec-wrap split top">
+        <div class="section-copy">
+          <p class="eyebrow">Licensing &amp; independence</p>
+          <h2 id="license-title">What can I run myself?</h2>
+          <p>Free core access means no core software license fee. Source distribution, self-hosting, managed operations and third-party services are separate questions.</p>
+          <p>Before choosing a setup, confirm which software you’ll receive, who controls the domain, how to export records, who keeps backups and what happens if you move.</p>
+          <a class="text-link" href="mailto:david.gull@enginecore.org?subject=WorkSpace%20distribution%20and%20hosting">Ask David about distribution <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+        <div class="terms-list disclosures">
+          <details><summary>WorkSpace</summary><p>Free core access for approved companies. WorkSpace carries the <a href="https://opensource.org/license/mit">MIT License</a> for copies supplied under it. Keep the copyright and permission notices with those copies. There’s no public download or ready-to-install self-host package. Ask about availability and dependencies first.</p></details>
+          <details><summary>Semi-Annual Inspection &amp; FE Inspection</summary><p>Core inspection forms, including lighting, have no per-seat software fee for enabled accounts. No separate public source license or self-host distribution is offered here for either inspection app.</p></details>
+          <details><summary>Submittal Builder, Pipe Builder &amp; Drawing Studio</summary><p>Free core tools through your enabled account. Café previews are limited to selected features. No separate public self-host packages are available here.</p></details>
+          <details><summary>ODEK, Academy &amp; evidence tools</summary><p>Access depends on the company and its permissions. Confirm AI allowances, training access and evidence rights. A WorkSpace license alone does not provide hosted services, private records, standards or rights to third-party manuals.</p></details>
+          <details><summary>EngineCore Café &amp; field form drafts</summary><p>Free public exploration. The Café uses temporary fictional records. Draft HVAC and fire alarm forms save in your browser. Being able to try them does not grant a license to redistribute the website or its content.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="band graphite" id="services" aria-labelledby="service-title">
+      <div class="ec-wrap split top">
+        <div class="section-copy">
+          <p class="eyebrow">Separate services</p><h2 id="service-title">Agree on the work first.</h2>
+          <p>EngineCore charges for professional time. Tell us what you already have, what you want us to handle and how much support your team needs.</p>
+          <div class="actions">
+            <a class="btn hot" href="/?topic=managed-hosting#request-demo">Discuss hosting <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a class="text-link" href="https://workspace.enginecore.org/companies/apply">Request company access <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+        </div>
+        <div class="rows service-rates">
+          <a href="/submittal-preparation.html"><span><strong>Submittal Technical Review</strong><small>Payment arranged after intake. Full preparation is separate.</small></span><b>$99</b><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a href="/site-compliance-review.html"><span><strong>Site Compliance Review</strong><small>Scope, availability, conflicts and fees checked first.</small></span><b>By request</b><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a href="/pipe-verification.html"><span><strong>Measured pipe verification</strong></span><b>By quote</b><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a href="/#web-services"><span><strong>Websites, support &amp; custom work</strong></span><b>By quote</b><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="ec-end">
+    <div class="ec-wrap">
+      <div class="ec-foot-main">
+        <div><a class="ec-word" href="/" aria-label="EngineCore home"><svg viewBox="0 0 36 40" fill="none" aria-hidden="true" width="36" height="40"><path d="M18 2 34 11v18L18 38 2 29V11z" stroke="#ff833e" stroke-width="3"/><path d="m18 11 8 4.5v9L18 29l-8-4.5v-9z" stroke="#fff6e8" stroke-width="2.5"/></svg>EngineCore</a><p>Field service software by David Gull.<br>Under active development.</p></div>
+        <nav aria-label="Explore EngineCore"><strong>Explore</strong>
+          <a href="/fire-protection.html">Fire Protection</a>
+          <a href="https://enginecore-cafe-production.up.railway.app/showcase/">EngineCore Café ↗</a>
+          <a href="/tools-and-forms.html">Tools &amp; forms</a>
+          <a href="/costs.html#calculator">Compare costs</a>
+          <a href="/costs.html#licensing">Licensing &amp; self-hosting</a>
+        </nav>
+        <nav aria-label="Services"><strong>Services</strong>
+          <a href="/site-compliance-review.html">Site Compliance Review</a>
+          <a href="/submittal-preparation.html">Submittal services</a>
+          <a href="/pipe-verification.html">Pipe verification</a>
+          <a href="/review.html">Start a review</a>
+          <a href="/#web-services">Websites &amp; hosting</a>
+        </nav>
+        <nav aria-label="Contact and access"><strong>Get in touch</strong>
+          <a href="/about-enginecore.html">About EngineCore</a>
+          <a href="/?topic=request-tool#request-demo">Request a custom tool</a>
+          <a href="mailto:david.gull@enginecore.org?subject=EngineCore%20feedback">Give feedback</a>
+          <a href="/#request-demo">Contact David</a>
+          <a href="https://workspace.enginecore.org/companies/apply">Request company access ↗</a>
+        </nav>
+      </div>
+      <div class="ec-colophon"><span>© 2026 David Gull</span><a href="mailto:david.gull@enginecore.org">david.gull@enginecore.org</a><a href="https://workspace.enginecore.org/portal">Dashboard login ↗</a></div>
+    </div>
+  </footer>
+</body>
+</html>
