@@ -25,7 +25,11 @@ try {
     async function textIn(selector,text){await page.waitForFunction((s,t)=>document.querySelector(s)?.innerText.includes(t),{},selector,text);}
     async function route(name,selector){await page.select('#mobile-route',name).catch(()=>{});await page.waitForSelector(selector,{visible:true});}
     // These actions follow the same visible buttons on phone, tablet and desktop.
-    await click('#guide');await click('#step-next');await click('[data-oim-status="Deficient"]');await click('[data-next]');await click('[data-sample]');
+    await click('#guide');await click('#step-next');
+    await page.waitForSelector('.cafe-field-module summary');
+    const targets=await page.$$eval('.cafe-field-module summary',rows=>rows.map(row=>row.getBoundingClientRect().height));
+    assert(targets.length && targets.every(size=>size>=44),'Checklist must open with its full touch targets');
+    await click('[data-oim-status="Deficient"]');await click('[data-next]');await click('[data-sample]');
     await page.type('[name="measurement"]','4 in right');await click('[data-photo]');await click('#record form [type=submit]');
     await textIn('#record','From your semi-annual inspection');await page.waitForSelector('.cafe-figure svg');
     // Keep the separate save actions and the combined save-and-continue paths covered.

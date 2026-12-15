@@ -94,6 +94,31 @@ function menu() {
     $('mobile-route').append(group);
   }
 }
+// Load a tool's controls and its scoped styles together. The data attributes
+// let the standalone renderers reuse the sheet instead of requesting it again.
+const styles=new Map();
+function loadStyle(key,file) {
+  if (styles.has(key)) return styles.get(key);
+  const pending=new Promise((resolve,reject)=>{
+    const link=document.createElement('link');
+    link.rel='stylesheet';
+    link.href=new URL(file,import.meta.url).href;
+    link.dataset[key]='';
+    link.onload=()=>resolve();
+    link.onerror=()=>{
+      link.remove();
+      styles.delete(key);
+      reject(new Error('Unable to load this tool’s styles.'));
+    };
+    document.head.append(link);
+  });
+  styles.set(key,pending);
+  return pending;
+}
+async function styled(module,entry,key,css) {
+  const [tool]=await Promise.all([module,loadStyle(key,css)]);
+  return tool[entry];
+}
 async function show(name,focus=true) {
   if (!session) return;
   const view=routeName(name);
@@ -107,12 +132,18 @@ async function show(name,focus=true) {
   record.textContent='Opening '+$('mobile-route').selectedOptions[0].textContent+'…';
   try {
     let mount;
-    if (['inspection','finding','lighting'].includes(view)) ({mountInspection:mount}=await import('./inspection/inspection.js'));
+    if (['inspection','finding','lighting'].includes(view)) {
+      mount=await styled(import('./inspection/inspection.js'),'mountInspection','cafeField','./inspection/field.css');
+    }
     else if (view==='system-builder') ({mountSystemBuilder:mount}=await import('./inspection/builder/index.js'));
-    else if (view==='extinguishers') ({mountExtinguishers:mount}=await import('./extinguishers/index.js'));
-    else if (view==='submittal') ({mountSubmittal:mount}=await import('./submittal/index.js'));
+    else if (view==='extinguishers') {
+      mount=await styled(import('./extinguishers/index.js'),'mountExtinguishers','feCafe','./extinguishers/extinguishers.css');
+    }
+    else if (view==='submittal') {
+      mount=await styled(import('./submittal/index.js'),'mountSubmittal','cafeSubmittal','./submittal/builder.css');
+    }
     else if (['academy','odek','studio'].includes(view)) ({mountExtra:mount}=await import('./tools.js'));
-    else ({mountSite:mount}=await import('./site/index.js'));
+    else mount=await styled(import('./site/index.js'),'mountSite','cafeSiteStyle','./site/site.css');
     if (ticket!==renderId || !session) return;
     record.replaceChildren();
     const setAdvance=handler=>{
