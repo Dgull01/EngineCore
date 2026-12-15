@@ -6,28 +6,31 @@ const sections = [
   ['Technician learning',[['odek','ODEK reference'],['academy','Academy practice']]]
 ];
 const steps = [
-  ['site','Open the site record','Locate Hood H-1 and the kitchen service history. This site stays with the customer across visits.','Start inspection'],
+  ['site','Find the kitchen under Systems','The manager says the fryer moved during cleaning. Check the service notes and find Hood H-1 before opening the inspection.','Start inspection'],
   ['inspection','Inspect the installed system','Open System Builder to place a device on Hood H-1. Back in the inspection, choose a checklist result and continue to the finding.',''],
   ['finding','Record what changed','Enter your observation or use the Café example. Attach the site photograph and save the finding.',''],
-  ['evidence','Prepare the supporting evidence','Open the drawing reference, position a callout or edit the review note. Your finding travels with the document.','Review repair quote'],
-  ['quote','Review the proposed scope','Compare the illustrative options and adjust the labor allowance. A reviewer still needs to confirm the scope.','Review package'],
+  ['evidence','Check the evidence','Compare the observation with sketch E-01. Position a callout and save the review note before continuing. The sketch alone cannot establish coverage.','Review repair quote'],
+  ['quote','Review the proposed scope','Compare the options and save your labor allowance before opening the package. All amounts here are fictional.','Review package'],
   ['package','Read the complete package','Review or download the watermarked sample built from this visit.','Return to site history'],
   ['history','Return to the site','Find this visit beside the earlier corrective work. The new observation stays open for review.','Finish guided visit']
 ];
 let session=null, current='site', guided=false, teardown, timer, queue=Promise.resolve(), renderId=0;
+let saveBeforeNext=null;
 const params=new URLSearchParams(location.search);
 const requested=params.get('view');
 function notice(text='') {$('status').textContent=text;}
 function loseSession(message) {
-  session=null;renderId++;clearTimeout(timer);teardown?.();teardown=null;$('record').replaceChildren();
+  session=null;saveBeforeNext=null;renderId++;clearTimeout(timer);teardown?.();teardown=null;$('record').replaceChildren();
   delete document.body.dataset.activeView;
   for (const id of ['workbench','guide-panel','guide','reset']) $(id).hidden=true;
   if ($('confirm-reset').open) $('confirm-reset').close();
+  $('session-info').textContent='Use fictional details. Demo edits are temporary.';
+  $('record').removeAttribute('aria-busy');
   $('restart').hidden=false;notice(message);
 }
 async function request(url,method,data,token) {
   const response=await fetch(url,{method,credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(data)});
-  const result=await response.json();
+  const result=await response.json().catch(()=>{throw new Error('The Café is temporarily unavailable. Please try again.');});
   if (!response.ok) {
     if (response.status===401 && token===session?.token) loseSession(result.error);
     throw new Error(result.error || 'The demo could not save this change.');
@@ -47,6 +50,10 @@ function change(url,method,patch) {
 }
 const update=patch=>change('/api/session','PATCH',{patch});
 const routeName=v=>v==='documents'?'package':v;
+function nextLabel() {
+  if (saveBeforeNext) return current==='quote'?'Save & review package':'Save & review quote';
+  return steps.find(s=>s[0]===current)?.[3]||'';
+}
 function controls() {
   for (const button of $('routes').querySelectorAll('button')) {
     if (button.dataset.view===current) button.setAttribute('aria-current','page');
@@ -56,7 +63,10 @@ function controls() {
   const inBuilder=current==='system-builder';
   const index=steps.findIndex(s=>s[0]===(inBuilder?'inspection':current));
   const canGuide=session.config.guided && steps.every(s=>session.config.views.includes(s[0]));
+  $('guide').textContent=index>0?'Guide from here':'Start guided visit';
   $('guide').hidden=guided || !canGuide;$('guide-panel').hidden=!guided;
+  const position=index<0?steps.findIndex(s=>s[0]==='evidence'):index;
+  $('guide-panel').querySelectorAll('.visit-track li').forEach((li,n)=>li.classList.toggle('current',position===n));
   if (guided && index<0) {
     $('step-count').textContent='Guided visit · Supporting record';
     $('step-title').textContent='Review the site drawing';
@@ -68,7 +78,7 @@ function controls() {
     $('step-title').textContent=inBuilder?'Place a device on Hood H-1':steps[index][1];
     $('step-copy').textContent=inBuilder?'Choose a device, tap its position on the hood, then save the layout to return to the inspection.':steps[index][2];
     if (current==='inspection' && !session.config.views.includes('system-builder')) $('step-copy').textContent='Choose a checklist result for the appliance layout and continue to the finding.';
-    $('step-next').textContent=steps[index][3];$('step-next').hidden=!steps[index][3];
+    $('step-next').textContent=nextLabel();$('step-next').hidden=!steps[index][3];
   }
 }
 function menu() {
@@ -89,9 +99,12 @@ async function show(name,focus=true) {
   const view=routeName(name);
   if (!session.config.views.includes(view)) {notice('That tool is currently closed in the public demo.');return;}
   const ticket=++renderId;
-  teardown?.();teardown=null;current=view;document.body.dataset.activeView=view;
+  teardown?.();teardown=null;saveBeforeNext=null;current=view;document.body.dataset.activeView=view;
   if (!steps.some(s=>s[0]===view) && !['drawing','studio','system-builder'].includes(view)) guided=false;
   controls();notice();
+  const record=$('record');
+  record.setAttribute('aria-busy','true');
+  record.textContent='Opening '+$('mobile-route').selectedOptions[0].textContent+'…';
   try {
     let mount;
     if (['inspection','finding','lighting'].includes(view)) ({mountInspection:mount}=await import('./inspection/inspection.js'));
@@ -101,15 +114,29 @@ async function show(name,focus=true) {
     else if (['academy','odek','studio'].includes(view)) ({mountExtra:mount}=await import('./tools.js'));
     else ({mountSite:mount}=await import('./site/index.js'));
     if (ticket!==renderId || !session) return;
-    const record=$('record');
     record.replaceChildren();
-    const cleanup=mount(record,{view,state:session.state,views:session.config.views,update,navigate});
+    const setAdvance=handler=>{
+      if(ticket!==renderId || !session) return;
+      saveBeforeNext=handler;
+      $('step-next').textContent=nextLabel();
+    };
+    const cleanup=mount(record,{view,state:session.state,views:session.config.views,update,navigate,setAdvance});
     if (typeof cleanup==='function') teardown=cleanup;
     if (focus) {
       record.focus({preventScroll:true});
       (guided && view!=='system-builder'?$('guide-panel'):record).scrollIntoView({block:'start',behavior:'instant'});
     }
-  } catch {if (ticket===renderId) {notice('This view could not open. Choose another tool or reload the demo.');$('record').replaceChildren();}}
+  } catch {
+    if (ticket===renderId) {
+      const retry=document.createElement('button');
+      retry.type='button';retry.textContent='Retry this tool';
+      retry.onclick=()=>show(view);
+      record.replaceChildren('This view could not open. ',retry);
+      notice('Retry this view or choose another tool. Your saved entries are still in this visit.');
+    }
+  } finally {
+    if(ticket===renderId) record.removeAttribute('aria-busy');
+  }
 }
 function navigate(name,focus=true,replace=false) {
   const view=routeName(name);
@@ -117,14 +144,32 @@ function navigate(name,focus=true,replace=false) {
   const url=new URL(location.href);url.search='';url.searchParams.set('view',view);if (guided) url.searchParams.set('guide','1');
   history[replace?'replaceState':'pushState'](null,'',url);return show(view,focus);
 }
-function enableGuide() {guided=true;navigate('site',false);$('guide-panel').scrollIntoView({block:'start'});}
+// Toggling guidance on the current record must not rebuild its form or lose edits.
+function toggleGuide(enabled) {
+  if (!session) return;
+  guided=enabled;
+  const inVisit=current==='system-builder'||steps.some(([name])=>name===current);
+  if (enabled && !inVisit) {
+    navigate('site',false);
+  } else {
+    const url=new URL(location.href);
+    if (enabled) url.searchParams.set('guide','1');
+    else url.searchParams.delete('guide');
+    history.replaceState(null,'',url);
+    controls();
+  }
+  if (enabled) {
+    $('guide-panel').focus({preventScroll:true});
+    $('guide-panel').scrollIntoView({block:'start'});
+  } else $('guide').focus({preventScroll:true});
+}
 $('mobile-route').onchange=e=>{guided=false;navigate(e.target.value);};
-$('guide').onclick=enableGuide;
-$('leave-guide').onclick=()=>{guided=false;navigate(current,false,true);};
+$('guide').onclick=()=>toggleGuide(true);
+$('leave-guide').onclick=()=>toggleGuide(false);
 $('step-next').onclick=()=>{
   const index=steps.findIndex(s=>s[0]===current);
   if (index<0) navigate('evidence');
-  else if (index<steps.length-1) navigate(steps[index+1][0]);
+  else if (index<steps.length-1) (saveBeforeNext || navigate)(steps[index+1][0]);
   else {guided=false;navigate('history',false,true);notice('Guided visit complete. Explore another tool or request company access.');}
 };
 $('reset').onclick=()=>{$('confirm-reset').showModal();$('keep').focus();};
@@ -145,7 +190,7 @@ async function start(first=false) {
   try {
     session=await request('/api/session','POST',{});
     menu();$('reset').hidden=false;$('workbench').hidden=false;
-    $('session-info').textContent='This visit lasts '+Math.ceil(session.remainingMs/60000)+' minutes. Refreshing starts a new visit. Use fictional details.';
+    $('session-info').textContent=Math.ceil(session.remainingMs/60000)+'-minute visit. Use fictional details. Refresh starts over.';
     timer=setTimeout(()=>loseSession('Your temporary visit ended and its edits have expired.'),session.remainingMs);
     const view=first && session.config.views.includes(routeName(requested))?routeName(requested):'site';
     guided=Boolean(first && params.get('guide')==='1' && session.config.guided && steps.every(s=>session.config.views.includes(s[0])));

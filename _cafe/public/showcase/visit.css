@@ -1,0 +1,67 @@
+/* Only the public Café frame is branded. Leave each native form in its own theme. */
+@media screen {
+  :root{background:#f1f1ed;color:#1a211f}
+  .mast{background:#101111;color:#f8f6f0;border-bottom:2px solid #f78a43}
+  .mast .width{min-height:64px}
+  .mast .wordmark{gap:.52rem;letter-spacing:-.045em;font-size:1.38rem}
+  .mast .division{border-color:#66696a;color:#d5d7d4}
+  .mast .return{color:#ffae77;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+  .introduction{padding-block:1.5rem 1.2rem}
+  .introduction h1{font-size:clamp(1.9rem,3.3vw,2.85rem);letter-spacing:-.045em}
+  .introduction .kicker,#guide-panel .kicker{color:#9b410d;font-size:.76rem}
+  .introduction #session-info{display:block;color:#45504c;line-height:1.4;font-size:.94rem}
+  .introduction .session-actions{flex:none}
+  .introduction #guide,#guide-panel #step-next,#restart.primary{color:#151410;background:#ff924b;border-color:#d37230}
+  .introduction #guide:hover,#guide-panel #step-next:hover,#restart.primary:hover{background:#ffaa6d}
+  #guide-panel{display:grid;grid-template-columns:1fr auto;background:white;gap:1rem 1.3rem;border:1px solid #bfc4c0;padding:1rem 1.25rem}
+  #guide-panel .guide-actions{justify-content:flex-end;gap:.62rem}
+  .visit-track{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.4rem;grid-column:1/-1}
+  .visit-track li{border-top:.23rem solid #d8dbd9;padding-top:.45rem;font-size:.875rem;font-weight:550;color:#535e58}
+  .visit-track li.current{color:#933603;font-weight:720;border-color:#ef792d}
+  .guide-panel h2{font-size:1.3rem;margin:.22rem 0}
+  #guide-panel p{margin:0;max-width:68ch}
+  #guide-panel:focus-visible{outline:3px solid #913604}
+  #routes .aside-label{color:#4f5855}
+  #routes button{color:#2c3836}
+  #routes button[aria-current=page]{background:#f8deca;color:#652a0c;box-shadow:inset 3px 0 #c95c12}
+  #routes button:hover{background:#e2e3dc}
+  .aside-note{color:#535d58}
+  .record-pane{border-color:#c4c9c5}
+  #record[aria-busy=true]{min-height:10rem;display:grid;place-items:center;font-size:1.1rem}
+  #fieldBuilder.workbench-mode #fieldWorkTabs .field-workbench-tab [data-workbench-hint]{color:#405248;font-size:.7rem}
+  .demo-foot{gap:1.15rem;flex-wrap:wrap}
+  .demo-foot p{margin-right:auto}
+  .demo-foot a{display:flex;align-items:center;font-size:1rem}
+  :is(.mast,.demo-foot,.introduction,.guide-panel,aside) :focus-visible{outline-color:#9b410d}
+  .mast :focus-visible{outline-color:#ffae77}
+  @media(max-width:960px){
+    #guide-panel{grid-template-columns:minmax(0,1fr)}
+    #guide-panel .guide-actions{justify-content:start}
+    .introduction .session-actions{flex:0 1 auto}
+  }
+  @media(max-width:720px){
+    .mast .width{min-height:54px}
+    .mast .wordmark{font-size:1.18rem}
+    .mast .wordmark img{width:26px;height:28px}
+    .introduction{padding-block:1rem .7rem}
+    .introduction .kicker{font-size:.7rem;letter-spacing:.06em}
+    .introduction #session-info{font-size:.875rem}
+    #guide-panel{gap:.7rem;padding:.88rem}
+    #guide-panel .guide-actions{margin:0}
+    #guide-panel p{font-size:.95rem}
+    .guide-panel h2{font-size:1.12rem}
+    .visit-track{gap:.24rem}
+    .visit-track li{font-size:0;padding:0}
+    .session-actions button,.guide-actions button,#restart{padding:.6rem .78rem}
+    .demo-foot{gap:.7rem}
+    body[data-active-view="system-builder"] .introduction #session-info{display:block;font-size:.815rem;max-width:27rem}
+  }
+  @media(max-width:370px){
+    .session-actions,.guide-actions{gap:.44rem}
+    .session-actions button,.guide-actions button{font-size:.875rem;padding-inline:.6rem}
+    .mast .width{gap:.3rem}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}

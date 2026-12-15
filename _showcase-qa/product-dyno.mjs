@@ -28,9 +28,21 @@ try {
     await click('#guide');await click('#step-next');await click('[data-oim-status="Deficient"]');await click('[data-next]');await click('[data-sample]');
     await page.type('[name="measurement"]','4 in right');await click('[data-photo]');await click('#record form [type=submit]');
     await textIn('#record','From your semi-annual inspection');await page.waitForSelector('.cafe-figure svg');
-    await page.select('[name=annotation]','highlight');await click('#record form button[type=submit]');await textIn('.cafe-status','saved');
-    await click('#step-next');await page.waitForSelector('[name=quoteOption]');await page.select('[name=quoteOption]','survey');await click('#record form button[type=submit]');await textIn('.cafe-status','saved');
-    await click('#step-next');await textIn('#record','4 in right');await textIn('#record','115.00');await textIn('#record','ENGINECORE DEMONSTRATION');
+    // Keep the separate save actions and the combined save-and-continue paths covered.
+    async function advance(target,inline) {
+      await textIn('#step-next','Save & review '+target);
+      if (width===1440) {
+        await click('#record form button[type=submit]');
+        await textIn('.cafe-status','saved');
+      }
+      await click(width===390?'#record [data-go="'+inline+'"]':'#step-next');
+    }
+    await page.select('[name=annotation]','highlight');
+    await advance('quote','quote');
+    await page.waitForSelector('[name=quoteOption]');
+    await page.select('[name=quoteOption]','survey');
+    await advance('package','package');
+    await textIn('#record','4 in right');await textIn('#record','115.00');await textIn('#record','ENGINECORE DEMONSTRATION');
     const pdf=await page.$eval('a[download]',a=>a.href);const documentResponse=await fetch(pdf);assert.equal(documentResponse.status,200);assert.match(documentResponse.headers.get('content-type'),/pdf/);
     await click('#step-next');await textIn('#record','This session · Repair quote draft');await click('#step-next');await textIn('#status','Guided visit complete');
     const guidedClicks=clicks;const tools=[];
