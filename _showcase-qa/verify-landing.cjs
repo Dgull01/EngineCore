@@ -32,11 +32,11 @@ assert(html.includes('Inquire for details on hosting costs')&&!html.includes('$5
 for(const price of ['$99']) assert(html.includes(price),'Missing approved price '+price);
 for(const principle of ['Open Product','Open Pricing','Open Software','Open Feedback','Sustainable Revenue']) assert(html.includes(principle));
 const captures=[...html.matchAll(/<img\b[^>]*src="(\/showcase\/media\/[\w.-]+\.webp)"/g)].map(match=>match[1]);
-assert.deepEqual(new Set(captures),new Set(['site','inspection','system-builder','evidence','submittal'].map(name=>'/showcase/media/'+name+'.webp')));
+assert.deepEqual(new Set(captures),new Set(['visit-site','visit-checklist','visit-builder','evidence','submittal'].map(name=>'/showcase/media/'+name+'.webp')));
 const builder=html.match(/<article id="system-builder"[\s\S]*?<\/article>/)?.[0];
 assert(builder?.includes('?view=system-builder') && builder.includes('Try tap-to-place'));
-assert(builder.includes('srcset="/showcase/media/system-builder-phone.webp"'));
-for(const capture of [...captures,'/showcase/media/system-builder-phone.webp']) {
+assert(builder.includes('srcset="/showcase/media/visit-builder-phone.webp"'));
+for(const capture of [...captures,'/showcase/media/visit-builder-phone.webp','/showcase/media/visit-site-phone.webp','/showcase/media/visit-checklist-phone.webp','/showcase/media/visit-map.webp','/showcase/media/visit-entry.webp']) {
   const buffer=fs.readFileSync(path.join(directory,...capture.split('/').filter(Boolean)));
   assert(buffer.toString('ascii',0,4)==='RIFF' && buffer.toString('ascii',8,12)==='WEBP','Invalid WebP: '+capture);
 }

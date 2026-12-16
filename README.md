@@ -68,10 +68,10 @@ Current work includes:
 
 ## Public site and demonstration
 
-[EngineCore](https://enginecore.org/) is a static GitHub Pages site. Its [Fire Protection experience](https://enginecore.org/fire-protection.html) links into one isolated, temporary [Café demonstration](https://enginecore-cafe-production.up.railway.app/showcase/?guide=1). The [cost comparison](https://enginecore.org/costs.html#calculator) runs entirely in the browser.
+[EngineCore](https://enginecore.org/) is a static GitHub Pages site. Its [Fire Protection experience](https://enginecore.org/fire-protection.html) links into one isolated, temporary [Café demonstration](https://enginecore-cafe-production.up.railway.app/showcase/?view=extinguishers). The [cost comparison](https://enginecore.org/costs.html#calculator) runs entirely in the browser using a visitor’s own hosting quote.
 
 - Public HTML and the `assets/` directory contain the discovery experience. No site build or third-party analytics is required.
-- `_cafe/` contains the separate, limited demonstration. See [Café operations](./_showcase-qa/operations.md) for release checks and recovery controls.
+- `_cafe/` contains the public shell and the isolated session service. The release image also needs the reviewed private client build. See [Café operations](./_showcase-qa/operations.md) for release checks and recovery controls.
 - See the [Founding Charter](./FOUNDING_CHARTER.md), [commercial principles](./COMMERCIAL_PRINCIPLES.md) and [copyright notice](./COPYRIGHT.md). The public site and the products have distinct distribution terms. The two self-hosted typefaces have their own notices in `assets/fonts/`.
 
 From the repository root, run `node --test tests/*.test.cjs _cafe/tests/session.test.mjs` and `node _showcase-qa/verify-landing.cjs`. To verify the actual public journeys, serve the site on loopback and run `node _showcase-qa/discovery.cjs PATH_TO_PLAYWRIGHT RECEIPT_FOLDER http://127.0.0.1:4397 chrome`. Use an output folder outside the published site. The same script supports WebKit and Firefox, intercepts all form writes, and checks that the calculator makes no requests.

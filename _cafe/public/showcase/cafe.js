@@ -1,3 +1,5 @@
+import {openForm,resetApps,canOpen,hide} from './forms.js';
+let openingExtra=null;
 const $ = id => document.getElementById(id);
 const sections = [
   ['WorkSpace',[['site','Site overview'],['history','Service history'],['package','Document package']]],
@@ -18,8 +20,10 @@ let session=null, current='site', guided=false, teardown, timer, queue=Promise.r
 let saveBeforeNext=null;
 const params=new URLSearchParams(location.search);
 const requested=params.get('view');
+let tableView=requested==='extinguishers' && params.get('tab')==='form';
 function notice(text='') {$('status').textContent=text;}
 function loseSession(message) {
+  resetApps();
   session=null;saveBeforeNext=null;renderId++;clearTimeout(timer);teardown?.();teardown=null;$('record').replaceChildren();
   delete document.body.dataset.activeView;
   for (const id of ['workbench','guide-panel','guide','reset']) $(id).hidden=true;
@@ -63,7 +67,8 @@ function controls() {
   const inBuilder=current==='system-builder';
   const index=steps.findIndex(s=>s[0]===(inBuilder?'inspection':current));
   const canGuide=session.config.guided && steps.every(s=>session.config.views.includes(s[0]));
-  $('guide').textContent=index>0?'Guide from here':'Start guided visit';
+  $('guide').textContent=index>0?'Guide from here':'Start short example';
+  if(session.config.clients?.length)$('session-info').textContent=guided?'Short example with separate sample records. Open full tools to use the inspection forms.':'Fictional practice visit. Full inspection forms are in the tool menu. Refresh starts over.';
   $('guide').hidden=guided || !canGuide;$('guide-panel').hidden=!guided;
   const position=index<0?steps.findIndex(s=>s[0]==='evidence'):index;
   $('guide-panel').querySelectorAll('.visit-track li').forEach((li,n)=>li.classList.toggle('current',position===n));
@@ -74,7 +79,7 @@ function controls() {
     $('step-next').textContent='Return to evidence';$('step-next').hidden=false;
   }
   if (guided && index>=0) {
-    $('step-count').textContent='Guided visit · '+(index+1)+' of '+steps.length;
+    $('step-count').textContent='Short example · '+(index+1)+' of '+steps.length;
     $('step-title').textContent=inBuilder?'Place a device on Hood H-1':steps[index][1];
     $('step-copy').textContent=inBuilder?'Choose a device, tap its position on the hood, then save the layout to return to the inspection.':steps[index][2];
     if (current==='inspection' && !session.config.views.includes('system-builder')) $('step-copy').textContent='Choose a checklist result for the appliance layout and continue to the finding.';
@@ -127,6 +132,18 @@ async function show(name,focus=true) {
   teardown?.();teardown=null;saveBeforeNext=null;current=view;document.body.dataset.activeView=view;
   if (!steps.some(s=>s[0]===view) && !['drawing','studio','system-builder'].includes(view)) guided=false;
   controls();notice();
+  const nativeView=view==='extinguishers'&&tableView?'inventory':view;
+  const extra=openingExtra;openingExtra=null;
+  if (!guided && canOpen(nativeView,session)) {
+    $('record').replaceChildren();
+    return openForm(nativeView,session,request,(target,options)=>{
+      guided=target==='guide';
+      tableView=target==='inventory';
+      openingExtra=options||null;
+      return navigate(guided?'site':tableView?'extinguishers':target);
+    },extra);
+  }
+  hide();
   const record=$('record');
   record.setAttribute('aria-busy','true');
   record.textContent='Opening '+$('mobile-route').selectedOptions[0].textContent+'…';
@@ -136,9 +153,7 @@ async function show(name,focus=true) {
       mount=await styled(import('./inspection/inspection.js'),'mountInspection','cafeField','./inspection/field.css');
     }
     else if (view==='system-builder') ({mountSystemBuilder:mount}=await import('./inspection/builder/index.js'));
-    else if (view==='extinguishers') {
-      mount=await styled(import('./extinguishers/index.js'),'mountExtinguishers','feCafe','./extinguishers/extinguishers.css');
-    }
+    else if (view==='extinguishers') {record.textContent='The full FE form is unavailable in this build.';return;}
     else if (view==='submittal') {
       mount=await styled(import('./submittal/index.js'),'mountSubmittal','cafeSubmittal','./submittal/builder.css');
     }
@@ -172,13 +187,14 @@ async function show(name,focus=true) {
 function navigate(name,focus=true,replace=false) {
   const view=routeName(name);
   if (!session?.config.views.includes(view)) {notice('That tool is currently closed in the public demo.');return;}
-  const url=new URL(location.href);url.search='';url.searchParams.set('view',view);if (guided) url.searchParams.set('guide','1');
+  const url=new URL(location.href);url.search='';url.searchParams.set('view',view);if(view==='extinguishers'&&tableView)url.searchParams.set('tab','form');if (guided) url.searchParams.set('guide','1');
   history[replace?'replaceState':'pushState'](null,'',url);return show(view,focus);
 }
 // Toggling guidance on the current record must not rebuild its form or lose edits.
 function toggleGuide(enabled) {
   if (!session) return;
   guided=enabled;
+  if(canOpen(current,session)){navigate(current);return;}
   const inVisit=current==='system-builder'||steps.some(([name])=>name===current);
   if (enabled && !inVisit) {
     navigate('site',false);
@@ -196,7 +212,10 @@ function toggleGuide(enabled) {
 }
 $('mobile-route').onchange=e=>{guided=false;navigate(e.target.value);};
 $('guide').onclick=()=>toggleGuide(true);
-$('leave-guide').onclick=()=>toggleGuide(false);
+$('leave-guide').onclick=()=>{
+  if(session?.config.clients?.length){guided=false;return navigate(canOpen(current,session)?current:'site');}
+  toggleGuide(false);
+};
 $('step-next').onclick=()=>{
   const index=steps.findIndex(s=>s[0]===current);
   if (index<0) navigate('evidence');
@@ -207,12 +226,13 @@ $('reset').onclick=()=>{$('confirm-reset').showModal();$('keep').focus();};
 $('keep').onclick=()=>$('confirm-reset').close();
 $('confirm').onclick=async()=>{
   $('confirm').disabled=true;
-  try {await change('/api/reset','POST',{});$('confirm-reset').close();guided=false;await navigate('site',false,true);notice('Demo reset. The original site records are ready.');}
+  try {await change('/api/reset','POST',{});$('confirm-reset').close();resetApps();guided=false;tableView=false;await navigate('site',false,true);notice('Demo reset. The original site records are ready.');}
   catch(error) {if ($('confirm-reset').open) $('confirm-reset').close();notice(error.message);}
   finally {$('confirm').disabled=false;}
 };
 window.onpopstate=()=>{
   if (!session) return;const params=new URLSearchParams(location.search);
+  tableView=params.get('tab')==='form';
   guided=params.get('guide')==='1' && session.config.guided;
   show(session.config.views.includes(routeName(params.get('view')))?routeName(params.get('view')):'site');
 };

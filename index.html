@@ -18,6 +18,8 @@
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/public.css?v=3">
 
+  <link rel="stylesheet" href="/assets/field-visit.css?v=1">
+  <script src="/assets/field-visit.js?v=1" defer></script>
   <script src="/assets/public.js?v=3" defer></script>
   <script src="/homepage.js?v=1" defer></script>
   <script src="/homepage-demo.js?v=1" defer></script>
@@ -51,12 +53,12 @@
         <div class="hero-writing">
           <p class="eyebrow">Field service software</p>
           <h1 id="home-title">Built in the field.<br><em>Free at the core.</em></h1>
-          <p class="lead">Keep equipment, inspections and repairs together at each site. See how a fire protection crew takes a finding from the kitchen to a quote.</p>
+          <p class="lead">Try the tools your crew would use on a service call. Map an extinguisher, inspect a kitchen and pick up the same draft in WorkSpace.</p>
           <div class="actions">
-            <a class="btn hot" href="https://enginecore-cafe-production.up.railway.app/showcase/?guide=1">Try the live demo <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            <a class="btn outline" href="/costs.html#calculator"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM8 6h8v2H8zM8 12h.15M12 12h.15M16 12h.15M8 15h.15M12 15h.15M16 15v3M8 18h.15M12 18h.15"/></svg> Compare costs</a>
+            <a class="btn hot" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=extinguishers">Try the floor map <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a class="btn outline" href="/costs.html"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM8 6h8v2H8zM8 12h.15M12 12h.15M16 12h.15M8 15h.15M12 15h.15M16 15v3M8 18h.15M12 18h.15"/></svg> Hosting &amp; costs</a>
           </div>
-          <p class="micro">No sign-up to explore. <a href="/costs.html">Hosting and services cost extra.</a></p>
+          <p class="micro">Fictional site. No sign-up. <a href="/costs.html">Hosting and services cost extra.</a></p>
         </div>
         <a class="photo-link" href="/fire-protection.html">
           <span class="circle"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1v5m0 12v5M1 12h5m12 0h5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg></span>
@@ -65,22 +67,25 @@
       </div>
     </section>
 
-    <section class="band tour-home" id="services" aria-labelledby="visit-title">
-      <div class="ec-wrap split">
-        <div>
-          <p class="eyebrow">Fire protection · Interactive demo</p>
-          <h2 id="visit-title">Step inside<br>EngineCore Café.</h2>
-          <p class="lead">The fryer has moved. The drawing hasn’t. Compare the two, record what you see and follow your note all the way to a repair proposal.</p>
-          <div class="actions">
-            <a class="btn hot" href="/fire-protection.html">Explore Fire Protection <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-            <a class="text-link" href="https://enginecore-cafe-production.up.railway.app/showcase/?view=inspection">Start an inspection <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-          </div>
-          <p class="micro">Fictional restaurant. Working tools. Reset your visit anytime.</p>
+    <section class="visit-show" id="services" aria-labelledby="visit-title">
+      <div class="ec-wrap visit-layout">
+        <div class="visit-index">
+          <p class="eyebrow">EngineCore Café · Practice site</p>
+          <h2 id="visit-title">Inspect the Café.</h2>
+          <p>Choose a starting point. Once inside, switch between the forms and the site record in the same tab.</p>
+          <nav class="visit-list" aria-label="Open a tool in the Café">
+            <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=extinguishers" data-screen="map" data-alt="Floor plan with four extinguishers and three lights in the FE fullscreen editor" class="is-preview"><span aria-hidden="true">01</span><span><strong>FE floor map</strong><small>Place or move a numbered pin on the Café plan.</small></span><span aria-hidden="true">↗</span></a>
+            <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=extinguishers&amp;tab=form" data-screen="entry" data-alt="Add Fire Extinguisher drawer in the FE inventory"><span aria-hidden="true">02</span><span><strong>FE inspection</strong><small>Use Add FE to enter a fifth unit, then place it on the map.</small></span><span aria-hidden="true">↗</span></a>
+            <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=inspection" data-screen="checklist" data-alt="Semi-Annual manufacturer checklist showing a sample result"><span aria-hidden="true">03</span><span><strong>Semi-Annual</strong><small>Work through 34 checks for the sample hood, or open System Details.</small></span><span aria-hidden="true">↗</span></a>
+            <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=system-builder" data-screen="builder" data-alt="System Builder with the hood, two ducts, a griddle and a fryer"><span aria-hidden="true">04</span><span><strong>System Builder</strong><small>Edit the hood layout inside the inspection.</small></span><span aria-hidden="true">↗</span></a>
+            <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=site" data-screen="site" data-alt="WorkSpace Sites overview with service notes and inspection activity"><span aria-hidden="true">05</span><span><strong>WorkSpace</strong><small>Open a site, start an inspection or resume an edited draft.</small></span><span aria-hidden="true">↗</span></a>
+          </nav>
         </div>
-        <a class="model-preview" href="/fire-protection.html#kitchen" aria-label="Fryer F-1 · Explore the interactive kitchen at EngineCore Café">
-          <img src="/assets/kitchen-1536.webp" srcset="/assets/kitchen-768.webp 768w, /assets/kitchen-1536.webp 1536w" sizes="(max-width: 760px) 94vw, 52vw" width="1536" height="1024" decoding="async" alt="Illustrated café cooking line with exhaust hood, griddle, fryer, extinguisher and emergency light">
-          <span class="tagged"><span class="focus-dot"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span> Fryer F-1</span>
-        </a>
+        <figure class="visit-photo">
+          <a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=extinguishers" aria-label="Open FE floor map"><img width="1260" height="844" src="/showcase/media/visit-map.webp" alt="Floor plan with four extinguishers and three lights in the FE fullscreen editor" loading="eager" decoding="async"></a>
+          <figcaption><span>Demo screen · <b>FE floor map</b></span><a href="https://enginecore-cafe-production.up.railway.app/showcase/?view=extinguishers">Open tool <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+        <p class="visit-limits">Fictional records. Changes stay in this tab until you reset, refresh or the 30-minute visit ends. Uploads, live AI, signatures and filing are off.</p>
       </div>
     </section>
 

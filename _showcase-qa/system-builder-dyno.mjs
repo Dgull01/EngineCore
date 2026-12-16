@@ -169,7 +169,7 @@ async function exercise(browser,origin,target) {
     assert.match(await page.$eval('.inspection-builder figcaption',e=>e.innerText),/2 placed · 1 awaiting placement/);
     assert.equal(await nozzleShape(page,'[data-builder-preview] svg',notes),movedShape,'The form preview must draw the saved device in its true location');
     passed('Moving and editing preserves device identity and saves alongside the existing inspection answers');
-    const second=await newVisit(browser,origin,viewport,'view=system-builder',issues);
+    const second=await newVisit(browser,origin,viewport,'view=system-builder&guide=1',issues);
     try {
       await second.page.waitForSelector(canvas,{visible:true});
       assert.deepEqual(await namesOfPlacedNozzles(second.page),seed);
@@ -222,7 +222,7 @@ async function exercise(browser,origin,target) {
       passed('Desktop keyboard operates the placement tool and saves a link without pointer input on the drawing');
     }
     await click(page,'#reset',touch);await click(page,'#confirm',touch);
-    await page.waitForSelector('.site-drawer',{visible:true});
+    await page.waitForSelector('.site-drawer, #app-pages iframe[data-ready]',{visible:true});
     await click(page,'[data-go="inspection"]',touch);await page.waitForSelector(openBuilder,{visible:true});
     assert.equal(await page.$eval(checkResult,b=>b.getAttribute('aria-pressed')),'false');
     assert.match(await page.$eval('.inspection-builder figcaption',e=>e.innerText),/1 placed · 1 awaiting placement/);
