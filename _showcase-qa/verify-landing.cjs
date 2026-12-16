@@ -28,7 +28,8 @@ for(const view of ['entry','site','inspection','system-builder','evidence','quot
 assert(links.filter(url=>url==='https://workspace.enginecore.org/companies/apply').length>=2);
 assert(!links.some(url=>url.includes('/companies/apply?')));
 assert(links.includes('/tools-and-forms.html#request-demo'));
-for(const price of ['$50–$150','$99']) assert(html.includes(price),'Missing approved price '+price);
+assert(html.includes('Inquire for details on hosting costs')&&!html.includes('$50–$150'),'Hosting by inquiry only');
+for(const price of ['$99']) assert(html.includes(price),'Missing approved price '+price);
 for(const principle of ['Open Product','Open Pricing','Open Software','Open Feedback','Sustainable Revenue']) assert(html.includes(principle));
 const captures=[...html.matchAll(/<img\b[^>]*src="(\/showcase\/media\/[\w.-]+\.webp)"/g)].map(match=>match[1]);
 assert.deepEqual(new Set(captures),new Set(['site','inspection','system-builder','evidence','submittal'].map(name=>'/showcase/media/'+name+'.webp')));
