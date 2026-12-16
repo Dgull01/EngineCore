@@ -4,7 +4,6 @@
 // The only fractional-cent result is the displayed monthly cost per employee.
 const costModel = (() => {
   const categories = ['software', 'forms', 'storage', 'support', 'ai', 'other'];
-  const planning = Object.freeze({low: 5000, high: 15000, users: 10});
 
   function cents(raw, required = false) {
     const text = String(raw ?? '').trim();
@@ -38,11 +37,8 @@ const costModel = (() => {
     const current = users * read('license') + read('hosting')
       + categories.reduce((total, key) => total + read('now_' + key), 0);
     const extras = categories.reduce((total, key) => total + read('new_' + key), 0);
-    const custom = values.mode === 'custom' || users > planning.users;
-    const missing = custom && !String(values.low ?? '').trim();
-    const low = custom ? read('low') : planning.low;
-    const high = custom ? (String(values.high ?? '').trim() ? read('high') : low) : planning.high;
-    if (!errors.high && !errors.low && high < low) errors.high = 'Use a high estimate at least as large as the low one, or leave it blank.';
+    const missing = !String(values.quote ?? '').trim();
+    const quote = read('quote');
     if (Object.keys(errors).length) return {errors};
     const totals = monthly => ({monthly, annual: monthly * 12, perEmployee: monthly / staff});
     const scenario = hosting => {
@@ -51,11 +47,11 @@ const costModel = (() => {
       return {hosting, ...total, difference};
     };
     return {
-      users, staff, custom, missing, hasBill, extras,
+      users, staff, missing, hasBill, extras,
       current: hasBill ? totals(current) : null,
-      options: missing ? [] : low === high ? [scenario(low)] : [scenario(low), scenario(high)]
+      options: missing ? [] : [scenario(quote)]
     };
   }
-  return {categories, planning, cents, count, compare};
+  return {categories, cents, count, compare};
 })();
 if (typeof module !== 'undefined') module.exports = costModel;

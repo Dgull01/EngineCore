@@ -4,14 +4,11 @@
   const tool = document.getElementById('cost-tool');
   const get = id => document.getElementById(id);
   const controls = [...tool.querySelectorAll('input, select')];
-  const mode = get('mode');
-  const planning = mode.querySelector('[value=planning]');
   const content = get('result-content');
   const money = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
   const usd = cents => money.format(cents / 100);
   const extraSummary = get('extra-summary');
   const initialSummary = extraSummary.textContent;
-  const initialHint = get('scope-hint').textContent;
   const create = (tag, text, className) => {
     const node = document.createElement(tag);
     if (text) node.textContent = text;
@@ -56,7 +53,7 @@
       if (total) row.className = 'print-total';
     };
     const headers = table.createTHead().insertRow();
-    const titles = options.length === 2 ? ['EngineCore low', 'EngineCore high'] : ['EngineCore'];
+    const titles = ['EngineCore'];
     for (const heading of ['Monthly expenses', 'Today', ...titles]) headers.append(create('th', heading));
     table.createTBody();
     const fee = costModel.cents(values.license);
@@ -76,23 +73,13 @@
     sheet.replaceChildren(
       create('h2', 'Software cost comparison'),
       create('p', 'Billable users · ' + users + '     /     Employees · ' + staff + '     /     ' +
-        (result.custom ? 'Custom hosting assumption' : 'Preliminary managed hosting range')),
+        'Your monthly hosting quote'),
       table,
       create('p', 'The difference shows how much less or more EngineCore would cost compared with today. Annual totals assume twelve identical months. Blank charges count as zero. Confirm usage, allowances and service scope before activation.')
     );
   }
 
   function render() {
-    const users = costModel.count(get('users').value);
-    const large = users > costModel.planning.users;
-    planning.disabled = large;
-    if (large) mode.value = 'custom';
-    const custom = mode.value === 'custom';
-    get('own-price').hidden = !custom;
-    get('scope-hint').textContent = large
-      ? 'Over 10 users? The early range does not apply. Enter your own monthly estimate or quote. Include management and upkeep.'
-      : custom ? 'Use an all-in amount or a low and high estimate. Include management and upkeep, or enter them separately below.'
-        : initialHint;
     const values = Object.fromEntries(controls.map(control => [control.id, control.value]));
     const result = costModel.compare(values);
     sheet.replaceChildren();
@@ -124,7 +111,7 @@
     const maximum = Math.max(result.current?.monthly || 0, ...result.options.map(x => x.monthly));
     if (result.hasBill) nodes.push(entry('Today', result.current, maximum, true));
     else nodes.push(create('p', 'Enter a current expense to compare. If you pay nothing today, type 0.'));
-    if (result.missing) nodes.push(create('p', 'Add your monthly hosting estimate to see the EngineCore total.'));
+    if (result.missing) nodes.push(create('p', 'Enter your hosting quote to compare totals.'));
     for (const option of result.options) {
       const label = 'EngineCore · ' + usd(option.hosting).replace(/\.00$/, '') + ' hosting';
       nodes.push(entry(label, option, maximum, false));
@@ -132,14 +119,13 @@
     content.replaceChildren(...nodes);
     note.textContent = result.users + (result.users === 1 ? ' user' : ' users') + ' · ' +
       result.staff + (result.staff === 1 ? ' employee' : ' employees') + ' · ' +
-      (custom ? 'Your hosting assumption' : 'Preliminary hosting range') +
+      'Your hosting quote' +
       ' + ' + usd(result.extras) + ' monthly extras with EngineCore. Planning only.';
   }
 
   tool.addEventListener('input', render);
-  mode.addEventListener('change', render);
   get('reset-costs').addEventListener('click', () => {
-    for (const control of controls) control.value = control === mode ? 'planning' : control.defaultValue;
+    for (const control of controls) control.value = control.defaultValue;
     get('other-expenses').open = false;
     render();
     get('users').focus();

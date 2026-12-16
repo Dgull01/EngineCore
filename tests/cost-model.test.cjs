@@ -2,49 +2,40 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const {compare, cents, count} = require('../assets/cost-model.js');
 
-test('an empty bill gives no verdict and explicit zero can cost less', () => {
-  const blank = compare({users: '5'});
-  assert.equal(blank.hasBill, false);
-  assert.equal(blank.current, null);
-  assert.deepEqual(blank.options.map(x => x.difference), [null, null]);
-  const zero = compare({users: '5', license: '0'});
-  assert.equal(zero.hasBill, true);
-  assert.deepEqual(zero.options.map(x => x.difference), [-5000, -15000]);
+test('no price, zero, or savings inferred without a quote or bill', () => {
+  for (const users of [1,3,10,11,15,10000]) {
+    const blank = compare({users, license:'0'});
+    assert.equal(blank.missing,true);
+    assert.deepEqual(blank.options,[]);
+    assert.equal(blank.current.monthly,0);
+    const onlyQuote = compare({users,quote:88});
+    assert.equal(onlyQuote.current,null);
+    assert.equal(onlyQuote.options[0].difference,null);
+    assert.equal(onlyQuote.options[0].monthly,8800);
+  }
 });
 
-test('both endpoints, exact ties and a mixed result keep their signs', () => {
-  for (const [hosting, deltas] of [[50,[0,-10000]],[150,[10000,0]],[100,[5000,-5000]],[210,[16000,6000]]]) {
-    const result = compare({users: 10, hosting});
-    assert.deepEqual(result.options.map(x => x.difference), deltas);
+test('user-entered quotes preserve higher, equal and lower costs', () => {
+  for(const [hosting,delta] of [[0,-12000],[120,0],[140,2000]]) {
+    assert.equal(compare({users:5,hosting,quote:120}).options[0].difference,delta);
   }
 });
 
 test('seats multiply only the license, headcount divides both totals, cents survive', () => {
-  const r = compare({users:3, staff:4, license:'12.34', hosting:'0.02',
+  const r = compare({users:3, staff:4, quote:50, license:'12.34', hosting:'0.02',
     now_software:5, now_forms:6, now_storage:7, now_support:8, now_ai:9, now_other:10,
     new_software:1, new_forms:2, new_storage:3, new_support:4, new_ai:5, new_other:6});
   assert.deepEqual(r.current,{monthly:8204,annual:98448,perEmployee:2051});
   assert.deepEqual(r.options[0], {hosting:5000,monthly:7100,annual:85200,perEmployee:1775,difference:1104});
-  assert.equal(r.options[1].annual,205200);
+  assert.equal(r.options.length,1);
 });
 
-test('larger teams need their own assumption, including an explicit zero', () => {
-  const missing = compare({users:11,license:'1.50',mode:'planning'});
-  assert.deepEqual(missing.options, []);
-  assert.equal(missing.missing,true);
-  assert.equal(missing.current.monthly,1650);
-  const free = compare({users:99,low:0,now_forms:10});
-  assert.equal(free.options.length,1);
-  assert.equal(free.options[0].difference,1000);
-});
-
-test('custom range, single quote and small fractional amounts', () => {
-  const r = compare({users:1,staff:3,mode:'custom',low:'.01',high:'.10',now_other:'0.02'});
-  assert.deepEqual(r.options.map(x=>x.difference),[1,-8]);
+test('zero is explicit, malformed prices are rejected and pennies survive', () => {
+  assert.equal(compare({users:4,quote:0,now_forms:10}).options[0].difference,1000);
+  const r=compare({users:1,staff:3,quote:'.01',now_other:'.02'});
   assert.equal(r.options[0].perEmployee,1/3);
-  assert.equal(r.options[0].annual,12);
-  assert.equal(compare({users:4,mode:'custom',low:83}).options.length,1);
-  assert.ok(compare({users:4,mode:'custom',low:120,high:100}).errors.high);
+  assert.equal(r.options[0].difference,1);
+  assert.ok(compare({users:4,quote:'-10'}).errors.quote);
 });
 
 test('reject silent rounding, malformed numbers and impossible headcounts', () => {
@@ -57,7 +48,7 @@ test('reject silent rounding, malformed numbers and impossible headcounts', () =
 });
 
 test('maximum annual amount stays within safe integer arithmetic', () => {
-  const r = compare({users:10000, license:'9,999,999.99', low:'0'});
+  const r = compare({users:10000, license:'9,999,999.99', quote:'0'});
   assert.ok(Number.isSafeInteger(r.current.annual));
   assert.equal(r.current.annual, 119999999880000);
 });

@@ -50,25 +50,23 @@
         <div>
           <p class="eyebrow">Costs &amp; licensing</p>
           <h1 id="cost-heading">Free software.<br><em>Real costs.</em></h1>
-          <p class="lead">A new technician doesn’t add a core license fee. More visits, photos and reports can still add to your hosting bill.</p>
+          <p class="lead">Use the core tools without a per-user license fee. Your company shares one hosting allowance across unlimited users.</p>
           <div class="actions">
-            <a class="btn hot" href="#calculator"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h14a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM8 6h8v2H8zM8 12h.15M12 12h.15M16 12h.15M8 15h.15M12 15h.15M16 15v3M8 18h.15M12 18h.15"/></svg> Compare your costs</a>
-            <a class="text-link" href="#examples">See examples <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
+            <a class="btn hot" href="/?topic=managed-hosting#request-demo">Inquire for details on hosting costs</a>
+            <a class="text-link" href="#calculator">Compare your costs <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a>
           </div>
         </div>
         <div class="estimate-sheet">
-          <span class="tiny-label">Managed hosting · Early estimate</span>
-          <p class="ticket-amount">$50–$150</p>
-          <p>Per company per month · Up to 10 users</p>
-          <p class="micro">For routine forms, scheduling, invoices, photos and exports. A planning range only. Actual usage and the time needed to run and support each company still need validation.</p>
-          <p class="micro">We’ll agree on capacity, AI allowances, extra charges and optional services before activation. No guaranteed ceiling.</p>
-          <span class="as-of">Reviewed December 15, 2026 · USD</span>
+          <span class="tiny-label">Company hosting</span>
+          <h2>One monthly bill.</h2>
+          <p>Your hosting quote covers the usage your company needs. Adding a technician doesn’t add a seat charge.</p>
+          <p class="micro">Manage the application yourself or request maintenance separately. Custom features get their own quote.</p>
         </div>
       </div>
     </section>
     <nav class="cost-nav" aria-label="On this page">
       <div class="ec-wrap">
-        <a href="#calculator">Calculator</a><a href="#where">Where it goes</a><a href="#examples">Examples</a><a href="#licensing">Licenses</a><a href="#services">Services</a>
+        <a href="#calculator">Calculator</a><a href="#where">Where it goes</a><a href="#licensing">Licenses</a><a href="#services">Services</a>
       </div>
     </nav>
 
@@ -82,12 +80,12 @@
         <div class="calc" id="cost-tool" hidden>
           <div class="inputs">
             <fieldset>
-              <legend>1 &nbsp; Your team</legend>
+              <legend>1 &nbsp; Your current subscription</legend>
               <div class="input-pair">
-                <label>Billable users<input id="users" type="text" inputmode="numeric" value="5" maxlength="8" autocomplete="off" aria-describedby="users-error"><small class="amount-error" id="users-error" hidden></small></label>
+                <label>Current billable users<input id="users" type="text" inputmode="numeric" value="5" maxlength="8" autocomplete="off" aria-describedby="users-error"><small class="amount-error" id="users-error" hidden></small></label>
                 <label>Employees <small>(optional)</small><input type="text" id="staff" inputmode="numeric" placeholder="Same as users" maxlength="8" autocomplete="off" aria-describedby="staff-error"><small class="amount-error" id="staff-error" hidden></small></label>
               </div>
-              <p class="micro">We compare the same number of users. Cost per employee uses your headcount, or the number of users if left blank.</p>
+              <p class="micro">Your current provider may charge by user. This number never changes your EngineCore quote. Employees are used only for the per-employee comparison.</p>
             </fieldset>
             <fieldset>
               <legend>2 &nbsp; Software &amp; hosting</legend>
@@ -96,17 +94,8 @@
                 <label>Current hosting <span class="money"><span aria-hidden="true">$</span><input type="text" id="hosting" inputmode="decimal" maxlength="20" autocomplete="off" aria-label="Current hosting" placeholder="0.00" aria-describedby="hosting-error"></span><small class="amount-error" id="hosting-error" hidden></small></label>
               </div>
               <p class="micro">Pay a flat subscription? Enter it under <a href="#other-expenses">Other software</a> and leave the per-user fee blank.</p>
-              <label class="mode-label">EngineCore hosting per company
-                <select id="mode" autocomplete="off">
-                  <option value="planning">Early range · $50–$150/month</option>
-                  <option value="custom">My estimate or quote</option>
-                </select>
-              </label>
-              <div class="input-pair" id="own-price" hidden>
-                <label>Amount or low end <span class="money"><span aria-hidden="true">$</span><input type="text" id="low" inputmode="decimal" maxlength="20" autocomplete="off" aria-label="Amount or low end of your hosting estimate" placeholder="Required" aria-describedby="low-error"></span><small class="amount-error" id="low-error" hidden></small></label>
-                <label>High end <small>(optional)</small> <span class="money"><span aria-hidden="true">$</span><input type="text" id="high" inputmode="decimal" maxlength="20" autocomplete="off" aria-label="High end of your hosting estimate" placeholder="Same" aria-describedby="high-error"></span><small class="amount-error" id="high-error" hidden></small></label>
-              </div>
-              <p class="micro" id="scope-hint">For ordinary use by up to 10 users. Use your own figure for a different workload or hosting arrangement.</p>
+              <label class="mode-label">Your monthly EngineCore hosting quote <span class="money"><span aria-hidden="true">$</span><input type="text" id="quote" inputmode="decimal" maxlength="20" autocomplete="off" placeholder="Enter a quote" aria-describedby="quote-error"></span><small class="amount-error" id="quote-error" hidden></small></label>
+              <p class="micro" id="scope-hint"><a href="/?topic=managed-hosting#request-demo">Request a hosting quote</a>.</p>
             </fieldset>
             <details class="cost-extras" id="other-expenses">
               <summary><span>3 &nbsp; Other monthly costs<small id="extra-summary">Software, forms, storage, support, AI and more</small></span></summary>
@@ -141,7 +130,7 @@
             <summary>How we calculate the difference</summary>
             <div>
               <p><strong>Today</strong> = users × monthly fee per user + hosting + other monthly expenses.</p>
-              <p><strong>EngineCore</strong> = $0 core license + the hosting amount you select + the costs you enter for this setup. A range shows both ends, with identical extras.</p>
+              <p><strong>EngineCore</strong> = $0 core license + the monthly hosting quote you enter + any additional costs you enter.</p>
               <p><strong>Difference</strong> = today’s total minus EngineCore’s total. A positive difference is potential savings. A negative difference means EngineCore costs more. Annual amounts assume 12 identical months. We round the per-employee figure for display only.</p>
             </div>
           </details>
@@ -157,7 +146,7 @@
         </div>
         <ol class="money-path">
           <li><span>01 / Infrastructure</span><h3>Keep it available</h3><p>Servers run the apps. Databases hold records. Storage keeps photos, reports and backups.</p></li>
-          <li><span>02 / Management</span><h3>Keep it working</h3><p>A managed fee also pays EngineCore for upkeep, monitoring, updates and recovery work. That income helps sustain development.</p></li>
+          <li><span>02 / Optional maintenance</span><h3>Choose who maintains it</h3><p>You can handle application upkeep or pay EngineCore for an agreed scope of work. Service revenue helps sustain development.</p></li>
           <li><span>03 / Optional work</span><h3>Choose extra help</h3><p>Onboarding, support, new forms and integrations have their own scope. Ask what’s included before adding any of them.</p></li>
         </ol>
         <div class="split top">
@@ -177,28 +166,6 @@
         </div>
       </div>
     </section>
-    <section class="band graphite" id="examples" aria-labelledby="examples-title">
-      <div class="ec-wrap">
-        <div class="section-head">
-          <div><p class="eyebrow">Illustrations · December 15, 2026</p><h2 id="examples-title">Five ways to plan.</h2></div>
-          <p>Only the small managed example includes an EngineCore hosting estimate. The others show provider costs under stated assumptions, before labor and extras.</p>
-        </div>
-        <div class="examples disclosures">
-          <details><summary><span>Small business website</span><span>$0<small>Static requests</small></span></summary><div><p>A brochure site with a service list and contact link can use an existing domain and <a href="https://developers.cloudflare.com/pages/functions/pricing/">Cloudflare Pages static hosting</a> within its <a href="https://developers.cloudflare.com/pages/platform/limits/">plan limits</a>. No dynamic form handler or database here. Budget separately for domain renewal, mailboxes, design, updates and any backend.</p></div></details>
-          <details><summary><span>Running WorkSpace yourself</span><span>$20<small>Provider minimum</small></span></summary><div><p>Conditional example only for a team that already has a licensed WorkSpace copy and its required services. There is no public installer. An average 1 GB of memory, ¼ CPU, 10 GB of disk and 10 GB sent out totals $17 in metered resources. A dedicated $20 plan minimum applies. Your staff handles upkeep, security and recovery. This does not establish a complete deployment size or access to the other apps.</p></div></details>
-          <details><summary><span>Small managed company</span><span>$50–$150<small>Early hosting estimate</small></span></summary><div><p>A five-person team on shared infrastructure with everyday scheduling, inspections, invoices, photos and exports. Within the preliminary range for up to 10 users. The actual allocation, management time and allowances need review. Excludes custom work, migration, extra support, AI overages and separate providers.</p></div></details>
-          <details><summary><span>Growing service company</span><span>$50<small>Resources alone</small></span></summary><div><p>Consider 20 people across field and office. Suppose their workload averages 3 GB of memory, ½ CPU, 40 GB of disk and 80 GB sent out each month. That is $30 + $10 + $6 + $4 in provider resources. Management, recovery, support and outside services are additional. A managed total needs a quote.</p></div></details>
-          <details><summary><span>Higher-use operation</span><span>$160<small>Resources alone</small></span></summary><div><p>For a 50-person team with more photos, retained files and frequent exports, assume 8 GB of memory, 1½ CPUs, 200 GB of disk and 400 GB sent out. That is $80 + $30 + $30 + $20. Add any redundancy, off-site copies, AI, messaging, support and managed work. Actual capacity depends on usage.</p></div></details>
-        </div>
-        <details class="provider-note">
-          <summary>How the examples were priced</summary><div>
-          <p>Monthly USD examples use <a href="https://docs.railway.com/pricing/plans">Railway container rates</a> of $10 per GB of memory, $20 per CPU, $0.15 per GB of volume storage and $0.05 per GB sent out. The <a href="https://railway.com/pricing">Pro plan</a> includes $20 of usage against its $20 minimum, applied once per independent workspace.</p>
-          <p>The app and database share the example resource totals. These example loads illustrate how the arithmetic works. Actual usage varies by company. Provider figures exclude tax, domain, backup copies, paid add-ons and people’s time. They aren’t EngineCore prices. A managed estimate starts with the expected share of capacity and usage, then adds upkeep, agreed support and professional compensation.</p>
-          </div>
-        </details>
-      </div>
-    </section>
-
     <section class="band" id="licensing" aria-labelledby="license-title">
       <div class="ec-wrap split top">
         <div class="section-copy">
@@ -223,7 +190,7 @@
           <p class="eyebrow">Separate services</p><h2 id="service-title">Agree on the work first.</h2>
           <p>EngineCore charges for professional time. Tell us what you already have, what you want us to handle and how much support your team needs.</p>
           <div class="actions">
-            <a class="btn hot" href="/?topic=managed-hosting#request-demo">Discuss hosting <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a class="btn hot" href="/?topic=managed-hosting#request-demo">Ask about hosting <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
             <a class="text-link" href="https://workspace.enginecore.org/companies/apply">Request company access <svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
           </div>
         </div>

@@ -3,8 +3,8 @@
 .cost-hero .split{grid-template-columns:1fr .91fr}
 .discover .cost-hero .lead{max-width:39ch}
 .estimate-sheet{background:#1e2020;border-top:3px solid var(--orange);padding:clamp(1.5rem,3vw,3rem)}
-.discover main .ticket-amount{font-size:clamp(3.3rem,5.6vw,5.85rem);font-weight:655;line-height:1.05;color:var(--off);letter-spacing:-.05em;margin-top:1.4rem}
-.discover main .ticket-amount+p{margin-top:.6rem;color:var(--off);font-weight:525}
+.discover main .estimate-sheet h2{font-size:clamp(2.2rem,3.8vw,3.6rem);margin:1rem 0 1.25rem}
+.discover main .estimate-sheet h2+p{color:var(--off);font-weight:525}
 .discover main .estimate-sheet .micro{font-size:.975rem}
 .as-of{display:block;font-size:.85rem;color:var(--mist);border-top:1px dashed #606262;margin-top:1.2rem;padding-top:1rem}
 .cost-nav{background:var(--graphite);border-top:1px solid var(--divider)}
