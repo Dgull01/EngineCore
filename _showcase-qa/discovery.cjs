@@ -66,8 +66,8 @@ async function experience(browser, width, height) {
 
   try {
     await go('/');
-    assert.equal(await href('.home-hero .hot'),cafe+'?guide=1');
-    assert.equal(await href('.home-hero .outline'),'/costs.html#calculator');
+    assert.equal(await href('.home-hero .hot'),cafe+'?view=extinguishers');
+    assert.equal(await href('.home-hero .outline'),'/costs.html');
     assert.equal(await href('.ec-accounts .ec-request'),apply);
     if (width < 976) {
       await click('.ec-toggle');
@@ -101,7 +101,7 @@ async function experience(browser, width, height) {
     assert.equal(await p.inputValue('[name="topic"]'),'managed-hosting');
 
     await go('/fire-protection.html');
-    for (const [pin,key] of Object.entries({hood:'system-builder',griddle:'inspection',fryer:'finding',unit:'extinguishers',light:'lighting'})) {
+    for (const [pin,key] of Object.entries({hood:'system-builder',griddle:'inspection',fryer:'inspection',unit:'extinguishers',light:'lighting'})) {
       const selector='.pin-'+pin;
       if (mobile) await click(selector);
       else await p.locator(selector).press('Enter');

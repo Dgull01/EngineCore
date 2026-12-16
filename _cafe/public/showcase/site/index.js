@@ -1,4 +1,6 @@
-import {cafeExtinguishers, cafeExtinguisherLocations} from '../extinguishers/index.js';
+// The short example only needs an inventory list. All map links open the FE client.
+const cafeExtinguisherLocations={front:{label:'Main entry'},dining:{label:'Dining room'},kitchen:{label:'Cook line · H-1'},rear:{label:'Service hall'}};
+const cafeExtinguishers=Object.keys(cafeExtinguisherLocations).map((location,index)=>({location,number:index+1,type:index===2?'WET CHEM 6L':'ABC 5#'}));
 import {cafeFixtures} from '../inspection/lighting.js';
 import {drawerMarkup, vaultText as esc, protectedAssetSummary, systemCardSummary, contactMarkup, renderBlock, projectPoint30, projectPointUnfolded} from './vendor/workspace.js';
 import {site, records, photoRecord, dollars, reference, watermark} from './records.js';

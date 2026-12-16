@@ -6,14 +6,37 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#111212">
 <link rel="icon" href="/showcase/mark.svg">
-<title>EngineCore Café · Live WorkSpace Demo</title>
+<title>EngineCore Café · Practice visit</title>
 <link rel="stylesheet" href="/showcase/cafe.css">
 <link rel="stylesheet" href="/showcase/inspection/builder/native-tabs.css">
 <link rel="stylesheet" href="/showcase/inspection/builder/workbench.css">
 <link rel="stylesheet" href="/showcase/visit.css">
+<link rel="stylesheet" href="/showcase/forms.css">
 <script type="module" src="/showcase/cafe.js"></script>
 </head>
 <body>
+<section id="apps" hidden aria-label="Café inspection practice">
+  <header id="app-head">
+    <a href="https://enginecore.org/fire-protection.html" id="app-logo" title="Return to EngineCore"><img src="/showcase/mark.svg" alt="" width="24" height="26"><span>EngineCore Café</span></a>
+    <span class="trial">Demo</span>
+    <nav aria-label="Visit tools">
+      <button data-go="site">WorkSpace</button>
+      <button data-go="extinguishers">FE map</button>
+      <button data-go="inventory">FE form</button>
+      <button data-go="inspection">Semi-Annual</button>
+    </nav>
+    <button id="app-menu" aria-haspopup="dialog">More <span aria-hidden="true">⌄</span></button>
+    <button id="app-reset">Reset</button>
+  </header>
+  <div id="app-pages"><p id="app-opening" role="status"></p></div>
+  <div id="app-foot"><span id="visit-context">Fictional records · No signing, filing or sending</span><button id="app-activity">This visit</button></div>
+</section>
+<dialog id="app-options" aria-labelledby="app-heading">
+  <form method="dialog"><button class="app-close">Close</button></form>
+  <h2 id="app-heading">EngineCore Café</h2>
+  <p id="app-disclosure">Use fictional details here. The forms keep changes in this tab for this visit. Refreshing or resetting clears them. Uploads, AI, signatures and filing are off.</p>
+  <div id="app-choices"></div>
+</dialog>
 <a class="skip" href="#record">Skip to the current record</a>
 <header class="mast">
   <div class="width">
@@ -30,7 +53,7 @@
       <p id="session-info">Use fictional details. No live messages or official reports.</p>
     </div>
     <div class="session-actions">
-      <button id="guide" class="primary" hidden>Start guided visit</button>
+      <button id="guide" class="primary" hidden>Try short example</button>
       <button id="reset" hidden>Reset demo</button>
     </div>
   </div>
@@ -43,7 +66,7 @@
     </div>
     <div class="guide-actions">
       <button id="step-next" class="primary"></button>
-      <button id="leave-guide">Explore freely</button>
+      <button id="leave-guide">Open full tools</button>
     </div>
   </div>
   <div class="body-grid" id="workbench" hidden>

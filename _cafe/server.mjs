@@ -1,4 +1,5 @@
 import http from 'node:http';
+import {gzipSync} from 'node:zlib';
 import {createHash, randomBytes} from 'node:crypto';
 import {readdir, readFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -64,6 +65,7 @@ async function loadAssets(dir,base='') {
   for (const entry of await readdir(dir,{withFileTypes:true})) {
     const url=base+'/'+entry.name, file=path.join(dir,entry.name);
     if (entry.isDirectory()) {
+      if (url==='/showcase/extinguishers')continue;
       for (const [key,value] of await loadAssets(file,url)) assets.set(key,value);
     } else if (entry.isFile() && types[path.extname(file)]) {
       const bytes=await readFile(file);
@@ -84,12 +86,41 @@ async function body(req) {
   catch {throw failure(400,'Enter a valid demo record.');}
 }
 
+// Only the release image has these reviewed browser bundles. They are outside
+// public/, include no runtime services and require a current demonstration token.
+const fieldViews={fe:['extinguishers','lighting'],sa:['inspection','system-builder'],ws:['site']};
+async function loadFieldClients(views) {
+  const forms=new Map();
+  for (const [name,required] of Object.entries(fieldViews)) {
+    if (!required.every(v=>views.includes(v))) continue;
+    const bytes=await readFile(new URL('./clients/'+name+'.json',import.meta.url)).catch(error=>{
+      if(error.code==='ENOENT')return null;
+      throw error;
+    });
+    if(!bytes)continue;
+    const {html}=JSON.parse(bytes);
+    const script=html.match(/<script>([\s\S]*?)<\/script>/);
+    if (!script || bytes.length>5_000_000)throw Error('Invalid field client.');
+    const hash="'sha256-"+createHash('sha256').update(script[1]).digest('base64')+"'";
+    if(!html.includes('script-src '+hash)||!html.includes("connect-src 'none'"))throw Error('Missing client isolation.');
+    forms.set(name,{bytes,gzip:gzipSync(bytes,{level:8}),hash});
+  }
+  return forms;
+}
+
 export async function createCafe({env=process.env,now=Date.now}={}) {
   const assets=await loadAssets(publicDir);
   const enabled=env.DEMO_ENABLED !== 'false';
   const views=(env.DEMO_VIEWS||allViews.join(',')).split(',').map(v=>v.trim()).filter(v=>allViews.includes(v));
   if (!views.includes('site')) throw Error('The site is the entry point and must be enabled.');
-  const config={views,guided:env.DEMO_GUIDED!=='false',seedVersion:'cafe-1',aiQueries:0};
+  const forms=await loadFieldClients(views);
+  if (env.RAILWAY_PUBLIC_DOMAIN && Object.entries(fieldViews).some(([key,required])=>required.every(view=>views.includes(view))&&!forms.has(key))) {
+    throw Error('Release image lacks a required practice client.');
+  }
+  const hashes=Array.from(forms.values(),f=>f.hash).join(' ');
+  const shell=assets.get('/showcase/index.html');
+  if(shell) shell.etag='"'+createHash('sha256').update(shell.bytes).update(hashes).digest('hex')+'"';
+  const config={views,guided:env.DEMO_GUIDED!=='false',seedVersion:forms.size?'cafe-2':'cafe-1',aiQueries:0,clients:[...forms.keys()]};
   const ttl=numberSetting(env,'DEMO_SESSION_SECONDS',1800,2,7200)*1000;
   const maxSessions=numberSetting(env,'DEMO_MAX_SESSIONS',256,1,1500);
   const createLimit=numberSetting(env,'DEMO_STARTS_PER_10_MIN',24,1,100);
@@ -135,12 +166,28 @@ export async function createCafe({env=process.env,now=Date.now}={}) {
     res.setHeader('X-Frame-Options','DENY');
     res.setHeader('Cross-Origin-Resource-Policy','same-origin');
     res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=(), payment=()');
-    res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'");
+    res.setHeader('Content-Security-Policy',`default-src 'none'; script-src 'self' ${hashes}; frame-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'`);
     try {
       const route=new URL(req.url,'http://cafe.invalid').pathname;
       if (route==='/health' && req.method==='GET') return send(res,200,{status:'ok',release:config.seedVersion});
       if(now()-traffic.start>=60000) traffic={start:now(),count:0};
       if(++traffic.count>6000) limit();
+      if (route.startsWith('/api/forms/')) {
+        if (!enabled || req.method!=='GET') throw failure(405,'This demo action is unavailable.');
+        const session=sessionFor(req);
+        const file=forms.get(route.slice('/api/forms/'.length));
+        if(!file)throw failure(404,'This tool is unavailable.');
+        if((session.formReads=(session.formReads||0)+1)>18)limit();
+        const compressed=/\bgzip\b(?!\s*;\s*q=0(?:\.0*)?\b)/i.test(req.headers['accept-encoding']||'');
+        const bytes=compressed?file.gzip:file.bytes;
+        chargeBytes(bytes.length);
+        res.setHeader('Content-Type','application/json; charset=utf-8');
+        res.setHeader('Cache-Control','private, no-store');
+        res.setHeader('Vary','Authorization, Accept-Encoding');
+        if(compressed)res.setHeader('Content-Encoding','gzip');
+        res.setHeader('Content-Length',bytes.length);
+        return res.end(bytes);
+      }
       if (route==='/api/session' || route==='/api/reset') {
         if (!enabled) throw failure(503,'The Café is closed for a demo update. Please visit again soon.');
         const t=now();
